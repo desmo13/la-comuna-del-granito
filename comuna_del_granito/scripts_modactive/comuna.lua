@@ -2,6 +2,8 @@
 --@ module=true
 
 local campaign = reqscript('internal/comuna/campaign')
+local cargo = reqscript('internal/comuna/cargo')
+local supplies = reqscript('internal/comuna/abastecimiento')
 local beliefs = reqscript('modtools/set-belief')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
@@ -43,6 +45,7 @@ local function seasonId()
 end
 
 local function updateCalendar()
+    cargo.rename()
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()
         announce('La corona exige publicar su edicto sobre la cerveza. Abre «comuna» en DFHack.')
@@ -55,10 +58,13 @@ local function updateCalendar()
         end
     end
     if state.secretariat then
-        local message = campaign.reviewMandate(state, seasonId(), currentAgent(state.secretariat.id))
+        local titular = currentAgent(state.secretariat.id)
+        local message = campaign.reviewMandate(state, seasonId(), titular and dfhack.units.isAlive(titular))
         if message then
             save()
             announce(message)
+        elseif titular then
+            cargo.appoint(titular)
         end
     end
 end
@@ -177,7 +183,8 @@ local function partyCongress(onReturn)
                     for _, candidate in ipairs(roll) do
                         if candidate.id == id then
                             candidate.name = name
-                            local result = campaign.electSecretary(state, seasonId(), candidate, roll)
+                            local result = campaign.electSecretary(state, seasonId(), candidate, roll,
+                                function() return cargo.appoint(currentAgent(id)) end)
                             if result then
                                 save()
                                 announce(result)
@@ -258,6 +265,7 @@ local function assembly()
         if campaign.decide(state, option) then save() end
         assembly()
     end
+    add('Secretaría del partido', function() supplies.panel(state,chooseCitizen,assembly) end)
     if campaign.inquiryStatus(state) ~= 'unavailable' then
         add('Congreso del partido', function() partyCongress(assembly) end)
         add('Expediente: Las actas desaparecidas', function() openDossier(assembly) end)
@@ -291,4 +299,9 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-assembly()
+if (...) == 'secretario' then
+    updateCalendar()
+    supplies.panel(state,chooseCitizen,assembly)
+else
+    assembly()
+end

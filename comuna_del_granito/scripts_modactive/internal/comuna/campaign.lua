@@ -60,7 +60,7 @@ function canNominate(s, season)
 end
 
 -- Una candidatura se somete a ratificación por los adultos presentes.
-function electSecretary(s, season, candidate, voters)
+function electSecretary(s, season, candidate, voters, appoint)
     if not canNominate(s, season) then return end
     local yes, nominated = 0, false
     for _, voter in ipairs(voters) do
@@ -73,6 +73,9 @@ function electSecretary(s, season, candidate, voters)
     end
     if not nominated then return end
     local no = #voters - yes
+    if yes > no and appoint and not appoint() then
+        return 'El puesto o la candidatura ya no están disponibles. El congreso puede repetir la votación.'
+    end
     s.last_nomination = {name=candidate.name, season=season, yes=yes, no=no}
     if yes > no then
         s.secretariat = {id=candidate.id, name=candidate.name, until_season=season+4, manifesto='unused'}
@@ -85,7 +88,7 @@ function reviewMandate(s, season, present)
     local office = s.secretariat
     if not office or (present and season < office.until_season) then return end
     s.secretariat = nil
-    return 'La secretaría queda vacante. La asamblea puede presentar una candidatura.'
+    return 'Termina el mandato electo. La secretaría vuelve a ser provisional hasta el próximo congreso.'
 end
 
 function commissionManifesto(s)

@@ -58,6 +58,7 @@ dfhack = {
     units={
         getCitizens=function(exclude_residents) assert(exclude_residents) return citizens end,
         isAdult=function(unit) return unit.adult end,
+        isAlive=function(unit) return not unit.dead end,
         isActive=function(unit) return df.unit.find(unit.id) ~= nil end,
         isCitizen=function(unit) return not unit.visitor end,
         getVisibleName=function(unit) return unit.name or ('Ciudadano ' .. unit.id) end,
@@ -80,8 +81,16 @@ local deps = {
         showMessage=function(title, text) message = text end,
     },
 }
+local appointed, acceptAppointment = {}, true
+local openedSecretary
 local api = {
     ['internal/comuna/campaign']=campaign,
+    ['internal/comuna/cargo']={rename=function() end, appoint=function(u)
+        if not u or not acceptAppointment then return false end
+        appointed[currentSite] = u.id
+        return true
+    end},
+    ['internal/comuna/abastecimiento']={panel=function(s) openedSecretary=s end},
     ['modtools/set-belief']={getUnitBelief=function(u, v) return u.beliefs[v] end},
 }
 local function fresh()
@@ -122,6 +131,9 @@ assert(hooks.onReactionComplete[key] and day)
 printJob('MAKE_QUIRE', {1})
 printJob('COMUNA_IMPRIMIR_HOJA', {})
 assert(not data[101])
+run(false)
+pressChoice('Secretaría del partido')
+assert(openedSecretary.local_editions == 0)
 df.global.cur_season = 3
 day()
 assert(data[101].petition == 'pending')
@@ -166,7 +178,7 @@ assert(shown.text:find('Última acta: 2 por la comuna, 0 por el reino.', 1, true
 assert(data[101].winter_year == 100)
 print('OK: panel, trabajos de imprenta, ambas opciones, censo, acta y aislamiento entre fortalezas.')
 
--- Una fortaleza de la versión 0.1.0 con periódico puede abrir el expediente.
+-- A saved 0.1.0 fort with a printed newspaper can start the case immediately.
 local old = campaign.newCampaign()
 old.local_editions, old.petition = 1, 'royal_due'
 data[303] = clone(old)
@@ -244,13 +256,20 @@ local function nominate(name)
     pressChoice('Presentar una candidatura')
     pressChoice(name)
 end
+appointed[505] = 2
 nominate('Ciudadano 1')
 assert(data[505].last_nomination.yes == 1 and data[505].last_nomination.no == 1)
+assert(appointed[505] == 2)
 assert(not data[505].secretariat and not campaign.canNominate(data[505], 408))
 df.global.cur_season = 1
 table.insert(citizens, {id=4, adult=true, status={current_soul=true}, beliefs={48,2}})
+acceptAppointment = false
+nominate('Ciudadano 1')
+assert(not data[505].secretariat and appointed[505] == 2 and campaign.canNominate(data[505],409))
+acceptAppointment = true
 nominate('Ciudadano 1')
 assert(data[505].secretariat.id == 1 and data[505].last_nomination.yes == 2)
+assert(appointed[505] == 1)
 run(false)
 pressChoice('Congreso del partido')
 pressChoice('Encargar un manifiesto')
@@ -270,6 +289,7 @@ assert(not campaign.commissionManifesto(data[505]))
 df.global.cur_year, df.global.cur_season = 103, 1
 day()
 assert(not data[505].secretariat and campaign.canNominate(data[505], 413))
+assert(appointed[505] == 1)
 nominate('Ciudadano 1')
 table.remove(citizens, 1)
 day()

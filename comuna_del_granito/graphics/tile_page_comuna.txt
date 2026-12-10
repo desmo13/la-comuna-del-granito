@@ -1,0 +1,8 @@
+tile_page_comuna
+
+[OBJECT:TILE_PAGE]
+
+[TILE_PAGE:COMUNA_MILICIA]
+    [FILE:images/milicia.png]
+    [TILE_DIM:32:32]
+    [PAGE_DIM:4:2]

@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.3.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.4.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -19,6 +19,16 @@ Versión 0.3.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r
 - **Convoca la asamblea** después de resolver el edicto y publicar al menos un número obrero. Votan los ciudadanos adultos presentes que devuelve el censo de DFHack. El recuento tiene en cuenta sus valores de cooperación y tradición, la postura personal que les asigna el mod y las ediciones del periódico. Puedes consultar la intención de voto antes de decidir.
 - **Obtén mayoría absoluta** para proclamar la comuna. Un empate mantiene la colonia en el reino. Tras una derrota puedes volver a imprimir y convocar otra votación la estación siguiente. Mientras sigas bajo la corona, cada invierno podrá llegar otro edicto cuando hayas resuelto el anterior.
 - **Consulta el acta al volver a cargar**. El régimen local, las decisiones, el último escrutinio y las tiradas se guardan por fortaleza. Al independizarte, la imprenta vuelve a ser de uso local y dejan de llegar edictos.
+
+## Mantener reservas de comida y bebida
+
+Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R**. Si prefieres usar el lanzador de DFHack, selecciona el taller y ejecuta `comuna-reservas`. Puedes empezar desde el primer día de la colonia. Cada receta conserva su propio ajuste por taller y fortaleza.
+
+- **Cocina.** Elige comida sencilla (dos ingredientes), elaborada (tres) o suntuosa (cuatro). El mínimo cuenta todos los platos preparados disponibles en la fortaleza. Por ejemplo, con **comida sencilla** y **30**, al bajar a 29 el gestor puede encargar una tanda de comida sencilla. Si activas varias recetas de cocina, cada una compara su mínimo con el mismo total.
+- **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
+- **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
+
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un gerente que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar las dos recetas nuevas de vino y cerveza, crea un mundo con la versión 0.4.0 activa.
 
 ## Equipar a la milicia
 

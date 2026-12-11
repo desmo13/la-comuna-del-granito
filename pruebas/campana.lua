@@ -91,6 +91,7 @@ local api = {
         return true
     end},
     ['internal/comuna/abastecimiento']={panel=function(s) openedSecretary=s end},
+    ['internal/comuna/memoria']={},
     ['modtools/set-belief']={getUnitBelief=function(u, v) return u.beliefs[v] end},
 }
 local function fresh()

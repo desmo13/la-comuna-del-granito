@@ -4,6 +4,7 @@
 local campaign = reqscript('internal/comuna/campaign')
 local cargo = reqscript('internal/comuna/cargo')
 local supplies = reqscript('internal/comuna/abastecimiento')
+local memoria = reqscript('internal/comuna/memoria')
 local beliefs = reqscript('modtools/set-belief')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
@@ -266,6 +267,7 @@ local function assembly()
         assembly()
     end
     add('Secretaría del partido', function() supplies.panel(state,chooseCitizen,assembly) end)
+    add('Casa de la Memoria', function() memoria.open(state,save,assembly) end)
     if campaign.inquiryStatus(state) ~= 'unavailable' then
         add('Congreso del partido', function() partyCongress(assembly) end)
         add('Expediente: Las actas desaparecidas', function() openDossier(assembly) end)
@@ -299,7 +301,10 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...) == 'secretario' then
+if (...) == 'memoria' then
+    updateCalendar()
+    memoria.open(state,save,assembly)
+elseif (...) == 'secretario' then
     updateCalendar()
     supplies.panel(state,chooseCitizen,assembly)
 else

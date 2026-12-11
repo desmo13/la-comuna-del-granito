@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.5.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.6.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -20,6 +20,15 @@ Desde el embarque puedes **nombrar un titular provisional**. Si la fortaleza ya 
 | **Ordeño** | Pulsa para activar o pausar los trabajos. Hace falta un animal apto, un taller de granjero y un cubo vacío. Puedes activar el ordeño aunque ya uses la esquila de DFHack. |
 | **Cubos y barriles vacíos** | Elige un mínimo para cada recipiente. Por ejemplo, 3 cubos y 5 barriles. Cada orden revisa a diario las existencias de la fortaleza y puede encargar una unidad de madera en la carpintería si hay troncos. El 0 desactiva esa reserva. |
 | **Órdenes manuales** | Abre el gestor habitual para encargar cualquier trabajo, ajustar su cantidad o darle prioridad. La secretaría conserva la responsabilidad de validar las órdenes y necesita despacho cuando el juego lo exige. |
+
+## Casa de la Memoria
+
+1. Abre **Casa de la Memoria** en el libro de actas o ejecuta `comuna memoria` en DFHack. Elige un dirigente actual o anterior de tu fortaleza. El archivo incluye a los provisionales y recupera nombramientos que ya figuren en la historia local.
+2. Pulsa **Encargar una estatua de piedra**. Un taller de cantería necesita piedra y un trabajador disponible. Puedes consultar o cancelar el encargo en las órdenes de trabajo. Mientras esté pendiente, la ficha te lo indica. Cuando termine podrás encargar otra copia.
+3. Dibuja una **zona de reunión** en la sala que quieres dedicar. Desde la ficha del dirigente, pulsa **Dedicar una sala a este dirigente**, elige la zona y confirma su nuevo nombre. Solo aparecen zonas libres de otra institución. La sala puede dedicarse mientras el cantero trabaja.
+4. Cuando la estatua esté tallada, constrúyela como mobiliario dentro de esa zona. En la selección de objetos puedes consultar a quién representa. La ficha de la Casa de la Memoria muestra el nombre de la sala, el año de la dedicatoria y **Retrato instalado en la sala** cuando encuentra allí una estatua del dirigente elegido.
+
+La Casa funciona como espacio de reunión de la fortaleza. Puedes dedicar varias salas y consultar a un secretario después de que termine su mandato. Para volver a dedicar una sala, elígela desde la ficha del nuevo homenajeado y confirma el cambio.
 
 ## Jugar la primera campaña
 
@@ -41,7 +50,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.5.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.6.0 activa.
 
 ## Equipar a la milicia
 

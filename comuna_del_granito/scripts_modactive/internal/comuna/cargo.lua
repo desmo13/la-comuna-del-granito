@@ -1,7 +1,7 @@
 -- Titular del puesto local que valida las órdenes de trabajo.
 --@ module=true
 
-local function manager()
+function manager()
     local entity = df.global.plotinfo.main.fortress_entity
     if not entity then return end
     for _,pos in ipairs(entity.positions.own) do

@@ -75,7 +75,7 @@ local function profileFormat(profile,reading)
     return result
 end
 
-function census(state,day,save,event)
+function census(state,day,save,event,assessment)
     local data=state.politics or {version=1,profiles={},events={}}
     local roll,changed={},false
     local apply=event and data.events[event]~=day
@@ -94,7 +94,11 @@ function census(state,day,save,event)
             if observe then
                 p=model.observe(p,signals(unit,day),day,state)
             end
-            if apply then model.react(p,event,day) end
+            if apply and assessment then
+                local previous=p.satisfaction
+                p.satisfaction=math.max(0,math.min(100,previous+assessment(p,unit)))
+                p.last_event,p.event_day,p.event_effect=event,day,p.satisfaction-previous
+            elseif apply then model.react(p,event,day) end
             if observe or apply then
                 data.profiles[key]=profileFormat(p,false)
                 p=profileFormat(data.profiles[key],true)

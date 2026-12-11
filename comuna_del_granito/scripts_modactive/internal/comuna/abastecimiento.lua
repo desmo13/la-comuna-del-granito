@@ -123,8 +123,8 @@ local function openOrders(notice)
     step(4)
 end
 
-function panel(state, chooseCitizen, leave)
-    local function refresh() panel(state,chooseCitizen,leave) end
+function panel(state, chooseCitizen, leave, openPlan)
+    local function refresh() panel(state,chooseCitizen,leave,openPlan) end
     local function notice(text) dialogs.showMessage(enc('Secretaría del partido'),enc(text),COLOR_WHITE,refresh) end
     local choices = {}
     local function add(label,fn) table.insert(choices,{text=enc(label),on_select=fn}) end
@@ -143,6 +143,9 @@ function panel(state, chooseCitizen, leave)
         end)
     end
     add('Órdenes manuales',function() openOrders(notice) end)
+    if state.regime=='commune' and openPlan then
+        add('Comisión Estatal de Planificación',function() openPlan(refresh) end)
+    end
     local fish, milk = fishSettings(), milkSettings()
     local fishText = fish.enabled and ('reanudar < %d, parar en %d'):format(fish.s_minFish,fish.s_maxFish) or 'desactivada'
     add('Pesca: ' .. fishText,function() fishing(refresh) end)

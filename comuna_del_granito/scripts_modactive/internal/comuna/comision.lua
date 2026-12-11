@@ -1,0 +1,80 @@
+-- Un controlador por fortaleza. El diario de producción es pequeño e independiente del censo.
+--@ module=true
+local model=reqscript('internal/comuna/quinquenio')
+local native=reqscript('internal/comuna/economia_df')
+local orders=reqscript('internal/comuna/ordenes_plan')
+local ui=reqscript('internal/comuna/actas_plan')
+local eventful=require('plugins.eventful')
+local key='comuna_del_granito/diario_quinquenal'
+
+function attach(state,dayNumber,save,assess,announce)
+    local site=dfhack.world.getCurrentSite().id
+    local controller={}
+    local log,reactions
+    local function present()
+        local current=dfhack.isMapLoaded() and dfhack.world.getCurrentSite()
+        return current and current.id==site and state.regime=='commune'
+    end
+    local function flush() dfhack.persistent.saveSiteData(key,log) end
+    local function watch(plan)
+        log=dfhack.persistent.getSiteData(key,{})
+        if log.start~=plan.start then log=model.ledger(plan.start) end
+        reactions=native.reactionMap()
+        eventful.enableEvent(eventful.eventType.JOB_COMPLETED,0)
+        eventful.onJobCompleted[key]=function(job)
+            if not present() then return end
+            local day=dayNumber()
+            local tick=df.global.cur_year*403200+df.global.cur_year_tick
+            if model.count(plan,log,day,tick,job.id,native.sector(job,reactions)) then flush() end
+        end
+    end
+    function controller.close()
+        eventful.onJobCompleted[key]=nil
+        log,reactions=nil,nil
+    end
+    function controller.tick()
+        local book=state.planning
+        if not book or not book.active or not present() then return end
+        local p=book.active
+        if not log then watch(p) end
+        local day=dayNumber()
+        local y=model.year(p,day)
+        local changed=false
+        while #p.years<math.min(5,y-1) do
+            local r=model.evaluate(p,log,#p.years+1)
+            table.insert(p.years,r)
+            -- La evaluación modifica a los presentes en su aniversario. No se
+            -- inventan reacciones retrospectivas tras una fortaleza retirada.
+            if day==p.start+r.year*336 and r.days>0 then assess(p,r,day) end
+            announce(('Plan %d, año %d: %s.'):format(p.number,r.year,r.verdict))
+            changed=true
+        end
+        if y>5 then
+            model.archive(book)
+            controller.close()
+            announce('El informe quinquenal está listo. La comisión admite un nuevo plan.')
+            save()
+            return
+        end
+        if changed then save() end
+        if day<=log.lastDay or y<1 then return end
+        local stock=native.stocks()
+        model.sample(p,log,day,stock)
+        log.status=orders.dispatch(p,log,day,stock,reactions)
+        flush()
+    end
+    function controller.open(back)
+        if not present() then return end
+        controller.tick()
+        local book=state.planning or {history={}}
+        local function edit() state.planning=book; save() end
+        local function approve()
+            if not present() or not model.approve(book,state.regime,dayNumber()) then return false end
+            edit()
+            controller.tick()
+            return true
+        end
+        ui.open(book,log,dayNumber(),edit,approve,function() controller.open(back) end,back,native.stocks)
+    end
+    return controller
+end

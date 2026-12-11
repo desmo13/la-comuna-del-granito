@@ -97,6 +97,8 @@ function pop.signals(u)
     return {values=values,traits=traits,mood=3,unmet=0,needs=1,loss=0,comfort=0}
 end
 local api = {
+    ['internal/comuna/comision']={attach=function() return {open=function() end,tick=function() end,close=function() end} end},
+    ['internal/comuna/quinquenio']={},['internal/comuna/economia_df']={},
     ['internal/comuna/campaign']=campaign,
     ['internal/comuna/cargo']={rename=function() end, holder=function() return df.unit.find(appointed[currentSite]) end, appoint=function(u)
         if not u or not acceptAppointment then return false end

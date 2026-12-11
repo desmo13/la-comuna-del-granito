@@ -172,3 +172,15 @@ selected=nil
 click()
 assert(last.message:find('Selecciona'))
 print('OK: ocho recetas, órdenes nativas de DFHack, mínimos, pausa, cambios manuales y aislamiento por taller y fortaleza.')
+local production=loadOverlay()
+local previous=#orders.all
+local meal=production.planBatch(11,'campo')
+workorder.create_orders({meal},true)
+local brew=production.planBatch(12,'bebidas')
+workorder.create_orders({brew},true)
+assert(#orders.all==previous+2 and orders.all[previous+1].frequency==df.workquota_frequency_type.OneTime)
+assert(orders.all[previous+1].mat_type==2 and #orders.all[previous+1].item_conditions==2)
+local planBrew=orders.all[previous+2]
+assert(planBrew.reaction_name=='BREW_DRINK_FROM_PLANT' and planBrew.item_conditions[1].flags2.empty)
+assert(planBrew.item_conditions[2].has_material_reaction_product=='DRINK_MAT' and limit.compare_val==10)
+print('OK: las tandas del plan conservan los requisitos nativos y los mínimos de los talleres.')

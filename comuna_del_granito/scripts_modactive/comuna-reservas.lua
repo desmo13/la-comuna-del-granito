@@ -73,6 +73,15 @@ local function orderSpec(id, recipe, minimum)
 end
 
 -- Solo se edita la condición de existencias de una orden que creó este taller.
+-- La comisión pide una sola tanda con los mismos requisitos de ingredientes.
+function planBatch(workshopId,sector)
+    local recipe=sector=='campo' and recipes.Kitchen[1] or recipes.Still[4]
+    local spec=orderSpec(workshopId,recipe,1)
+    table.remove(spec.item_conditions,1)
+    spec.frequency='OneTime'
+    return spec
+end
+
 local function stockCondition(orderId, id, recipe)
     if not orderId then return end
     for _,order in ipairs(df.global.world.manager_orders.all) do

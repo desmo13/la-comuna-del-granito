@@ -8,6 +8,9 @@ local memoria = reqscript('internal/comuna/memoria')
 local politics = reqscript('internal/comuna/ideologia')
 local population = reqscript('internal/comuna/poblacion')
 local politicalBook = reqscript('internal/comuna/actas_politicas')
+local commission = reqscript('internal/comuna/comision')
+local planModel = reqscript('internal/comuna/quinquenio')
+local economy = reqscript('internal/comuna/economia_df')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
 local dialogs = require('gui.dialogs')
@@ -55,6 +58,7 @@ end
 
 local function updateCalendar()
     cargo.rename()
+    if planner then planner.tick() end
     local roll = voters()
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()
@@ -95,6 +99,11 @@ local function attach()
     if not current or attached_site == current.id then return end
     state = dfhack.persistent.getSiteData(key, campaign.newCampaign())
     attached_site = current.id
+    planner=commission.attach(state,dayNumber,save,function(plan,report,day)
+        population.census(state,day,function() end,'balance_plan',function(p,u)
+            return planModel.impact(p,economy.occupation(u),report,plan)
+        end)
+    end,announce)
     eventful.onReactionComplete[key] = printed
     repeatutil.scheduleEvery(key, 1, 'days', updateCalendar)
 end
@@ -104,6 +113,7 @@ dfhack.onStateChange[key] = function(change)
         attach()
     elseif change == SC_MAP_UNLOADED or change == SC_WORLD_UNLOADED then
         repeatutil.cancel(key)
+        if planner then planner.close(); planner=nil end
         eventful.onReactionComplete[key] = nil
         state, attached_site = nil, nil
         dfhack.onStateChange[key] = nil
@@ -274,7 +284,8 @@ local function assembly()
         end
         assembly()
     end
-    add('Secretaría del partido', function() supplies.panel(state,chooseCitizen,assembly) end)
+    add('Secretaría del partido', function() supplies.panel(state,chooseCitizen,assembly,planner.open) end)
+    if independent then add('Comisión Estatal de Planificación',function() planner.open(assembly) end) end
     add('Estado político de la población', function() politicalBook.open(voters,assembly) end)
     add('Casa de la Memoria', function() memoria.open(state,save,assembly) end)
     if campaign.inquiryStatus(state) ~= 'unavailable' then
@@ -311,14 +322,17 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...) == 'politica' then
+if (...) == 'plan' then
+    if state.regime~='commune' then qerror(enc('La comisión se constituye tras proclamar la independencia.')) end
+    planner.open(assembly)
+elseif (...) == 'politica' then
     politicalBook.open(voters,assembly)
 elseif (...) == 'memoria' then
     updateCalendar()
     memoria.open(state,save,assembly)
 elseif (...) == 'secretario' then
     updateCalendar()
-    supplies.panel(state,chooseCitizen,assembly)
+    supplies.panel(state,chooseCitizen,assembly,planner.open)
 else
     assembly()
 end

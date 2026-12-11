@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.7.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.8.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -20,7 +20,7 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta. Al abrir una campaña anterior con los scripts actualizados se crean las fichas a partir de la situación presente y se conservan el régimen, los mandatos y las votaciones registradas.
 
-**Para actualizar un mundo que ya tenía el mod**, si el libro sigue mostrando la versión antigua, ejecuta `lua print(dfhack.findScript('comuna'))` con esa fortaleza abierta. Localiza la carpeta `scripts_modactive` que contiene el archivo indicado. Cierra el juego, copia ahí el contenido de `scripts_modactive` del ZIP y vuelve a cargar la fortaleza. Esta actualización política solo necesita los scripts. DFHack carga los scripts de la versión activa en cada mundo. [Guía de DFHack](https://docs.dfhack.org/en/stable/docs/Core.html#scripts-in-installed-mods)
+**Para actualizar un mundo que ya tenía el mod**, si el libro sigue mostrando la versión antigua, ejecuta `lua print(dfhack.findScript('comuna'))` con esa fortaleza abierta. Localiza la carpeta `scripts_modactive` que contiene el archivo indicado. Cierra el juego, copia ahí el contenido de `scripts_modactive` del ZIP y vuelve a cargar la fortaleza. Esta actualización económica y política solo necesita los scripts. DFHack carga los scripts de la versión activa en cada mundo. [Guía de DFHack](https://docs.dfhack.org/en/stable/docs/Core.html#scripts-in-installed-mods)
 
 ## Secretaría del partido
 
@@ -34,6 +34,31 @@ Desde el embarque puedes **nombrar un titular provisional**. Si la fortaleza ya 
 | **Ordeño** | Pulsa para activar o pausar los trabajos. Hace falta un animal apto, un taller de granjero y un cubo vacío. Puedes activar el ordeño aunque ya uses la esquila de DFHack. |
 | **Cubos y barriles vacíos** | Elige un mínimo para cada recipiente. Por ejemplo, 3 cubos y 5 barriles. Cada orden revisa a diario las existencias de la fortaleza y puede encargar una unidad de madera en la carpintería si hay troncos. El 0 desactiva esa reserva. |
 | **Órdenes manuales** | Abre el gestor habitual para encargar cualquier trabajo, ajustar su cantidad o darle prioridad. La secretaría conserva la responsabilidad de validar las órdenes y necesita despacho cuando el juego lo exige. |
+
+## Comisión Estatal de Planificación
+
+Tras proclamar la independencia, abre **Secretaría del partido → Comisión Estatal de Planificación**. También puedes entrar desde el libro de actas o con `comuna plan`. Una fortaleza que ya era independiente puede preparar su primer plan al actualizar los scripts.
+
+1. Consulta las existencias antes de redactar el borrador. En **Elaborar un plan quinquenal**, fija una meta total y una prioridad baja, media o alta para cada sector. Una meta de cero permite seguir la producción sin exigir una cuota.
+2. Aprueba el borrador. Empiezan cinco ejercicios de 336 días completos. Por ejemplo, una meta de 50 tandas de bebida tiene hitos acumulados de 10, 20, 30, 40 y 50. Las prioridades ponderan la evaluación y dan preferencia al sector al repartir trabajo. Las metas y prioridades quedan fijadas al aprobarlas.
+3. Entra en cada sector para activar o desactivar sus encargos automáticos. Cada día la comisión comprueba el avance, los talleres y las órdenes. Cede el turno a las reservas activas, las órdenes manuales y los trabajos pendientes de ese sector. Puede encargar tandas finitas en talleres distintos a la vez. Ante un taller compartido atiende primero la prioridad más alta y, a igual prioridad, el sector más rezagado. Una orden ya emitida sigue disponible en el gestor habitual.
+
+| Sector | Qué suma una unidad de producción | Encargo opcional |
+|---|---|---|
+| Agricultura y alimentación | Una cosecha, captura de pesca o tanda alimentaria terminada, incluida la cocina | Comida sencilla |
+| Producción de bebidas | Una tanda que produce bebida | Bebida de plantas |
+| Minería | Una excavación o extracción de arena o arcilla | Recogida de arcilla en una zona designada |
+| Metalurgia | Una fundición o trabajo de metal, como fabricar un yunque | Fundición de una mena disponible |
+| Industria y artesanía | Una tanda de manufactura, decoración o artesanía | Barril de madera |
+| Construcción y vivienda | Una construcción o instalación terminada, o una cama fabricada | Cama de madera |
+| Sanidad | Un acto clínico o una tanda de férulas, muletas o bancos de tracción | Férula de madera |
+| Producción militar | Una tanda de armas, armadura, munición u otro equipo militar | Carcaj de cuero |
+
+El panel cuenta los trabajos que DFHack comunica como terminados desde la aprobación, incluidos los que encargues a mano. Una tanda de cerveza suma un trabajo aunque produzca varias raciones. Las compras y el consumo aparecen en las existencias. La cocina y la destilería usan los mismos requisitos de ingredientes y recipientes que las reservas de los talleres.
+
+**Balance anual.** El acta conserva la producción del ejercicio, el acumulado frente al hito y las existencias de la última observación. Cada sector puede aportar hasta el 100 % de su peso al balance. Un día cuenta como escasez si hay menos de una ración de alimento o bebida por ciudadano, o si alguien sufre hambre o sed graves. Si ocurre durante al menos una cuarta parte de los días observados, el resultado es **Crisis de abastecimiento**, incluso con toda la producción industrial cumplida. La ficha de cada adulto recoge cómo influyó el balance en su satisfacción según su corriente, su profesión y sus necesidades.
+
+**Cierre del quinquenio.** El quinto aniversario archiva los cinco balances, los días con escasez, los totales y el informe final. Puedes consultarlos en **Historial de planes anteriores** y aprobar otro plan. Las actas indican cuántos días se observaron cuando la fortaleza estuvo retirada o los scripts permanecieron inactivos.
 
 ## Casa de la Memoria
 
@@ -64,7 +89,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.7.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.8.0 activa.
 
 ## Equipar a la milicia
 

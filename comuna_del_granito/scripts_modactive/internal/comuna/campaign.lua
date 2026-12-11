@@ -60,14 +60,13 @@ function canNominate(s, season)
 end
 
 -- Una candidatura se somete a ratificación por los adultos presentes.
-function electSecretary(s, season, candidate, voters, appoint)
+function electSecretary(s, season, candidate, voters, appoint, supports)
     if not canNominate(s, season) then return end
     local yes, nominated = 0, false
     for _, voter in ipairs(voters) do
         if voter.id == candidate.id then
             yes, nominated = yes + 1, true
-        elseif math.abs(voter.cooperation - candidate.cooperation) +
-                math.abs(voter.tradition - candidate.tradition) <= 35 then
+        elseif supports(voter) then
             yes = yes + 1
         end
     end
@@ -101,36 +100,21 @@ function printEdition(s)
     if s.petition == 'royal_due' then
         s.royal_editions = s.royal_editions + 1
         s.petition = 'royal'
-        return 'La imprenta ha publicado el edicto real. La siguiente tirada vuelve al comité.'
+        return 'La imprenta ha publicado el edicto real. La siguiente tirada vuelve al comité.', 'real_impreso'
     end
     if inquiryStatus(s) == 'appeal' then
         s.inquiry.status = 'public'
-        return 'Sale la circular. Un testigo entrega las actas, guardadas por error en el almacén.'
+        return 'Sale la circular. Un testigo entrega las actas, guardadas por error en el almacén.', 'publico'
     end
     if s.secretariat and s.secretariat.manifesto == 'queued' then
         s.secretariat.manifesto = 'printed'
-        return 'Sale el manifiesto de autogobierno firmado por ' .. s.secretariat.name .. '.'
+        return 'Sale el manifiesto de autogobierno firmado por ' .. s.secretariat.name .. '.', 'manifiesto'
     end
     s.local_editions = s.local_editions + 1
     if s.local_editions == 1 then
-        return 'Sale el primer número de La Voz del Granito. Faltan las actas originales. Abre «comuna».'
+        return 'Sale el primer número de La Voz del Granito. Faltan las actas originales. Abre «comuna».', 'prensa'
     end
-    return 'Sale el número ' .. s.local_editions .. ' de La Voz del Granito.'
-end
-
-function favorsCommune(s, unit_id, cooperation, tradition)
-    local convictions = math.max(-24, math.min(24, cooperation - tradition))
-    local inclination = (unit_id * 7) % 23 - 11
-    local press = math.min(60, s.local_editions * 6)
-    local policy = 0
-    if s.petition == 'local' then policy = 8 end
-    if s.petition == 'royal' or s.petition == 'royal_due' then policy = -8 end
-    local case_support = 0
-    local outcome = inquiryStatus(s)
-    if outcome == 'public' and cooperation >= tradition then case_support = 8 end
-    if outcome == 'sealed' and tradition > cooperation then case_support = 8 end
-    local manifesto = s.secretariat and s.secretariat.manifesto == 'printed' and 6 or 0
-    return convictions + inclination + press + policy + case_support + manifesto > 0
+    return 'Sale el número ' .. s.local_editions .. ' de La Voz del Granito.', 'prensa'
 end
 
 function votingBlock(s, season_id, voters)

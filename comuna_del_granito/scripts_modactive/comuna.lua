@@ -5,12 +5,16 @@ local campaign = reqscript('internal/comuna/campaign')
 local cargo = reqscript('internal/comuna/cargo')
 local supplies = reqscript('internal/comuna/abastecimiento')
 local memoria = reqscript('internal/comuna/memoria')
-local beliefs = reqscript('modtools/set-belief')
+local politics = reqscript('internal/comuna/ideologia')
+local population = reqscript('internal/comuna/poblacion')
+local politicalBook = reqscript('internal/comuna/actas_politicas')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
 local dialogs = require('gui.dialogs')
 local key = 'comuna_del_granito'
-local enc = dfhack.utf2df
+local function enc(text)
+    return (text:gsub('[^\n]+',dfhack.utf2df))
+end
 
 local function site()
     if dfhack.isMapLoaded() and dfhack.world.isFortressMode() then
@@ -34,6 +38,10 @@ local function eligible(unit)
     return unit and unit.status.current_soul and dfhack.units.isAdult(unit)
 end
 
+local function voters(event)
+    return population.census(state, dayNumber(), save, event)
+end
+
 local function currentAgent(id)
     local unit = df.unit.find(id)
     if eligible(unit) and dfhack.units.isActive(unit) and dfhack.units.isCitizen(unit) then
@@ -47,6 +55,7 @@ end
 
 local function updateCalendar()
     cargo.rename()
+    local roll = voters()
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()
         announce('La corona exige publicar su edicto sobre la cerveza. Abre «comuna» en DFHack.')
@@ -54,6 +63,7 @@ local function updateCalendar()
     if campaign.inquiryStatus(state) == 'investigating' then
         local message = campaign.advanceInvestigation(state, dayNumber(), currentAgent(state.inquiry.agent_id))
         if message then
+            if campaign.inquiryStatus(state) == 'sealed' then roll=voters('reservado') end
             save()
             announce(message)
         end
@@ -68,12 +78,14 @@ local function updateCalendar()
             cargo.appoint(titular)
         end
     end
+    return roll
 end
 
 local function printed(reaction, product, worker, inputs, reagents, outputs)
     if reaction.code ~= 'COMUNA_IMPRIMIR_HOJA' or #outputs == 0 then return end
     updateCalendar()
-    local message = campaign.printEdition(state)
+    local message, event = campaign.printEdition(state)
+    voters(event)
     save()
     announce(message)
 end
@@ -98,24 +110,10 @@ dfhack.onStateChange[key] = function(change)
     end
 end
 
-local function voters()
-    local present = {}
-    for _, unit in ipairs(dfhack.units.getCitizens(true)) do
-        if eligible(unit) then
-            table.insert(present, {
-                id=unit.id,
-                cooperation=beliefs.getUnitBelief(unit, df.value_type.COOPERATION),
-                tradition=beliefs.getUnitBelief(unit, df.value_type.TRADITION),
-            })
-        end
-    end
-    return present
-end
-
-local function countVotes()
+local function countVotes(roll)
     local yes, no = 0, 0
-    for _, voter in ipairs(voters()) do
-        if campaign.favorsCommune(state, voter.id, voter.cooperation, voter.tradition) then
+    for _, voter in ipairs(roll) do
+        if politics.favorsCommune(voter.profile, state) then
             yes = yes + 1
         else
             no = no + 1
@@ -136,13 +134,14 @@ local function lineOfVotes(yes, no)
     return ('%d por la comuna, %d por el reino.'):format(yes, no)
 end
 
-local function chooseCitizen(title, notice, onPick, onReturn)
+local function chooseCitizen(title, notice, onPick, onReturn, currents)
     local choices = {}
     for _, unit in ipairs(dfhack.units.getCitizens(true)) do
         if eligible(unit) then
             local name = dfhack.translation.translateName(dfhack.units.getVisibleName(unit))
             if name == '' then name = ('Ciudadano %d'):format(unit.id) end
-            table.insert(choices, {id=unit.id, text=name})
+            local label = currents and currents[unit.id]
+            table.insert(choices, {id=unit.id, name=name, text=label and (name..enc(' · '..label)) or name})
         end
     end
     if #choices == 0 then
@@ -153,7 +152,7 @@ local function chooseCitizen(title, notice, onPick, onReturn)
     dialogs.showListPrompt(enc(title), enc(notice), COLOR_WHITE,
         choices, function(_, choice)
             local unit = currentAgent(choice.id)
-            if unit then onPick(unit.id, dfhack.df2utf(choice.text)) else onReturn() end
+            if unit then onPick(unit.id, dfhack.df2utf(choice.name)) else onReturn() end
         end, onReturn)
 end
 
@@ -176,17 +175,23 @@ local function partyCongress(onReturn)
             table.insert(lines, 'El manifiesto circula por la fortaleza hasta el fin del mandato.')
         end
     elseif campaign.canNominate(state, seasonId()) then
-        table.insert(lines, 'Propón un nombre para la secretaría. Cada adulto vota según\nsu afinidad con los valores de la candidatura.')
+        table.insert(lines, 'El congreso valora la corriente de la candidatura. La convicción\ny la satisfacción con el titular también influyen en el voto.')
         table.insert(choices, {text='Presentar una candidatura', on_select=function()
+            local currents = {}
+            for _,v in ipairs(voters()) do currents[v.id]=politics.label(v.profile.ideology) end
             chooseCitizen('Candidatura a la secretaría', 'Al elegir un nombre se celebra la votación.',
                 function(id, name)
                     local roll = voters()
                     for _, candidate in ipairs(roll) do
                         if candidate.id == id then
                             candidate.name = name
+                            local holder = cargo.holder()
+                            local incumbent = holder and holder.id == id
                             local result = campaign.electSecretary(state, seasonId(), candidate, roll,
-                                function() return cargo.appoint(currentAgent(id)) end)
+                                function() return cargo.appoint(currentAgent(id)) end,
+                                function(v) return politics.supportsCandidate(v,candidate,incumbent) end)
                             if result then
+                                if state.secretariat then voters('congreso') end
                                 save()
                                 announce(result)
                                 dialogs.showMessage('Acta del congreso', enc(result), COLOR_WHITE, onReturn)
@@ -195,7 +200,7 @@ local function partyCongress(onReturn)
                         end
                     end
                     onReturn()
-                end, onReturn)
+                end, onReturn, currents)
         end})
     else
         table.insert(lines, 'Se admitirán candidaturas la próxima estación.')
@@ -233,7 +238,7 @@ local function openDossier(onReturn)
     elseif status == 'sealed' then
         body = 'Informe reservado de ' .. state.inquiry.agent_name .. '\n' ..
             'Las actas aparecieron entre los libros de entregas del almacén.\n' ..
-            'La discreción gana apoyo entre quienes valoran más la tradición.'
+            'La reacción depende del valor que cada ciudadano dé a la ley, al poder y a la independencia.'
     elseif status == 'public' then
         body = 'Testimonio publicado en la imprenta obrera\n' ..
             'Un testigo devolvió las actas que se habían archivado en el almacén.\n' ..
@@ -246,14 +251,14 @@ local function openDossier(onReturn)
 end
 
 local function assembly()
-    updateCalendar()
+    local roll = updateCalendar()
     local independent = state.regime == 'commune'
     local lines = {
         independent and 'Gobierno local: Comuna del Granito' or 'Gobierno local: colonia del reino',
         ('Tiradas del comité: %d    Tiradas reales: %d'):format(state.local_editions, state.royal_editions),
     }
     if not independent then table.insert(lines, petitionText[state.petition]) end
-    local yes, no = countVotes()
+    local yes, no = countVotes(roll)
     if not independent then table.insert(lines, 'Intención de voto: ' .. lineOfVotes(yes, no)) end
     if state.last_vote_season >= 0 then
         table.insert(lines, 'Última acta: ' .. lineOfVotes(state.yes, state.no))
@@ -263,10 +268,14 @@ local function assembly()
         table.insert(choices, {text=enc(label), on_select=callback})
     end
     local function decision(option)
-        if campaign.decide(state, option) then save() end
+        if campaign.decide(state, option) then
+            voters(option == 'local' and 'local_edicto' or 'real_edicto')
+            save()
+        end
         assembly()
     end
     add('Secretaría del partido', function() supplies.panel(state,chooseCitizen,assembly) end)
+    add('Estado político de la población', function() politicalBook.open(voters,assembly) end)
     add('Casa de la Memoria', function() memoria.open(state,save,assembly) end)
     if campaign.inquiryStatus(state) ~= 'unavailable' then
         add('Congreso del partido', function() partyCongress(assembly) end)
@@ -281,9 +290,10 @@ local function assembly()
     local block = campaign.votingBlock(state, seasonId(), yes + no)
     if not block then
         add('Votar la independencia de la colonia', function()
-            local ballotYes, ballotNo = countVotes()
+            local ballotYes, ballotNo = countVotes(voters())
             local voted, result = campaign.vote(state, seasonId(), ballotYes, ballotNo)
             if voted then
+                voters(state.regime == 'commune' and 'independencia' or 'reino')
                 save()
                 announce(result)
                 result = result .. '\n' .. lineOfVotes(ballotYes, ballotNo)
@@ -301,7 +311,9 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...) == 'memoria' then
+if (...) == 'politica' then
+    politicalBook.open(voters,assembly)
+elseif (...) == 'memoria' then
     updateCalendar()
     memoria.open(state,save,assembly)
 elseif (...) == 'secretario' then

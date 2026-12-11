@@ -83,16 +83,31 @@ local deps = {
 }
 local appointed, acceptAppointment = {}, true
 local openedSecretary
+local model = scriptEnv()
+assert(loadfile(base .. 'internal/comuna/ideologia.lua', 't', model))()
+local pop = scriptEnv()
+pop.reqscript = function() return model end
+assert(loadfile(base .. 'internal/comuna/poblacion.lua', 't', pop))()
+function pop.signals(u)
+    local coop,trad = table.unpack(u.beliefs)
+    local values = {COOPERATION=coop,TRADITION=trad,LOYALTY=trad,POWER=trad/2,LAW=0,
+        FAIRNESS=coop/2,INDEPENDENCE=coop/2,HARMONY=0}
+    local traits = {}
+    for k in pairs(pop.traitNames) do traits[k]=50 end
+    return {values=values,traits=traits,mood=3,unmet=0,needs=1,loss=0,comfort=0}
+end
 local api = {
     ['internal/comuna/campaign']=campaign,
-    ['internal/comuna/cargo']={rename=function() end, appoint=function(u)
+    ['internal/comuna/cargo']={rename=function() end, holder=function() return df.unit.find(appointed[currentSite]) end, appoint=function(u)
         if not u or not acceptAppointment then return false end
         appointed[currentSite] = u.id
         return true
     end},
     ['internal/comuna/abastecimiento']={panel=function(s) openedSecretary=s end},
     ['internal/comuna/memoria']={},
-    ['modtools/set-belief']={getUnitBelief=function(u, v) return u.beliefs[v] end},
+    ['internal/comuna/poblacion']=pop,
+    ['internal/comuna/ideologia']=model,
+    ['internal/comuna/actas_politicas']={},
 }
 local function fresh()
     local env = scriptEnv()
@@ -150,9 +165,9 @@ assert(data[101].royal_editions == 1 and data[101].local_editions == 0)
 printJob('COMUNA_IMPRIMIR_HOJA', {2})
 assert(data[101].royal_editions == 1 and data[101].local_editions == 1)
 citizens = {
-    {id=1, adult=true, status={current_soul=true}, beliefs={50,0}},
-    {id=2, adult=true, status={current_soul=true}, beliefs={0,50}},
-    {id=3, adult=false, status={current_soul=true}, beliefs={50,0}},
+    {id=1, hist_figure_id=101, adult=true, status={current_soul=true}, beliefs={50,0}},
+    {id=2, hist_figure_id=102, adult=true, status={current_soul=true}, beliefs={0,50}},
+    {id=3, hist_figure_id=103, adult=false, status={current_soul=true}, beliefs={50,0}},
 }
 run(false)
 pressChoice('Votar la independencia')
@@ -161,13 +176,15 @@ assert(data[101].regime == 'colony')
 run(false)
 assert(shown.text:find('próxima estación', 1, true))
 df.global.cur_year, df.global.cur_season = 101, 0
-for _=1,9 do printJob('COMUNA_IMPRIMIR_HOJA', {2}) end
+citizens[3].adult = true
 run(false)
 pressChoice('Votar la independencia')
-assert(data[101].regime == 'commune' and data[101].yes == 2 and data[101].no == 0)
+assert(data[101].regime == 'commune' and data[101].yes == 2 and data[101].no == 1)
+citizens[3].adult = false
 reload(202)
 run(false)
-assert(shown.text:find('colonia del reino', 1, true) and not data[202])
+assert(shown.text:find('colonia del reino', 1, true) and data[202].last_vote_season == -1)
+assert(data[202].politics.profiles.h101 and not data[202].politics.events.independencia)
 df.global.cur_season = 3
 day()
 run(false)
@@ -175,7 +192,7 @@ pressChoice('Rechazar el edicto')
 assert(data[202].petition == 'local')
 reload(101)
 run(false)
-assert(shown.text:find('Última acta: 2 por la comuna, 0 por el reino.', 1, true))
+assert(shown.text:find('Última acta: 2 por la comuna, 1 por el reino.', 1, true))
 assert(data[101].winter_year == 100)
 print('OK: panel, trabajos de imprenta, ambas opciones, censo, acta y aislamiento entre fortalezas.')
 
@@ -237,16 +254,8 @@ run(false)
 pressChoice('Expediente:')
 assert(shown.text:find('Informe reservado de Ciudadano 1', 1, true))
 assert(data[303].inquiry.status == 'public' and data[101].regime == 'commune')
-local marginal = campaign.newCampaign()
-marginal.local_editions = 1
-assert(not campaign.favorsCommune(marginal, 17, 0, 0))
-assert(not campaign.favorsCommune(marginal, 1, 0, 6))
-marginal.inquiry = {status='public'}
-assert(campaign.favorsCommune(marginal, 17, 0, 0))
-assert(not campaign.favorsCommune(marginal, 1, 0, 6))
-marginal.inquiry.status = 'sealed'
-assert(not campaign.favorsCommune(marginal, 17, 0, 0))
-assert(campaign.favorsCommune(marginal, 1, 0, 6))
+assert(data[303].politics.events.publico and not data[303].politics.events.reservado)
+assert(data[404].politics.events.reservado and not data[404].politics.events.publico)
 print('OK: partida anterior, prioridad real, testigos, agente, relevo, cambio de año, expediente persistente y voto.')
 
 data[505] = clone(old)
@@ -263,7 +272,7 @@ assert(data[505].last_nomination.yes == 1 and data[505].last_nomination.no == 1)
 assert(appointed[505] == 2)
 assert(not data[505].secretariat and not campaign.canNominate(data[505], 408))
 df.global.cur_season = 1
-table.insert(citizens, {id=4, adult=true, status={current_soul=true}, beliefs={48,2}})
+table.insert(citizens, {id=4, hist_figure_id=104, adult=true, status={current_soul=true}, beliefs={48,2}})
 acceptAppointment = false
 nominate('Ciudadano 1')
 assert(not data[505].secretariat and appointed[505] == 2 and campaign.canNominate(data[505],409))

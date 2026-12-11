@@ -1,12 +1,26 @@
 # La Comuna del Granito
 
-Versión 0.6.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.7.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
 1. Extrae el ZIP de la versión en la carpeta `mods` de Dwarf Fortress. Si usas **Code → Download ZIP** de GitHub, abre la carpeta del repositorio extraído y copia la subcarpeta `comuna_del_granito` dentro de `mods`. El archivo debe quedar en `Dwarf Fortress\mods\comuna_del_granito\info.txt`.
 2. Al crear un **mundo nuevo**, abre **Mods**, activa **La Comuna del Granito** y colócalo después de los módulos del juego base. Embarca con una civilización enana.
 3. En la fortaleza, abre el lanzador de DFHack con **Ctrl + Mayús + P**, escribe `comuna` y pulsa Entrar. El libro de actas muestra el estado de la colonia y las decisiones disponibles.
+
+## Estado político de la población
+
+Abre el libro de actas con `comuna` y elige **Estado político de la población**, o ejecuta `comuna politica`. Está disponible desde el embarque. Verás cuántos adultos se identifican con el comunismo consejista, el comunismo centralista, el anarcocomunismo, el socialismo reformista, el monarquismo y el apoliticismo. Elige un nombre para ver su ficha. En fortalezas con más de doce adultos puedes buscar por nombre o corriente.
+
+- **Convicción** mide hasta qué punto una corriente destaca entre las preferencias personales. **Conciencia política** mide la implicación del ciudadano. Alguien puede seguir con atención los asuntos públicos y dudar entre dos corrientes.
+- **Satisfacción** expresa cómo valora al gobierno en funciones. De 56 a 100 cuenta como apoyo, de 0 a 44 como descontento y de 45 a 55 como posición intermedia. Las actas muestran los porcentajes sobre el censo adulto presente y la conciencia media en una escala de 0 a 100.
+- **La ficha** muestra los valores y rasgos más marcados, el estado de ánimo, las necesidades desatendidas y las señales individuales de hambre y sed graves. También recoge experiencias de la última estación, como dormir sobre piedra, disfrutar de un dormitorio o presenciar una muerte. El último acontecimiento político indica cuánto cambió la satisfacción en aquel momento.
+
+El censo lee los valores personales de Dwarf Fortress y completa los que falten con los de la cultura o la civilización. Las afinidades y los pesos son reglas de la campaña. Una requisa puede agradar a quien valora la autoridad y disgustar a quien prefiere la autonomía. En condiciones estables, la satisfacción recorre la mitad del cambio en siete días, la conciencia en catorce y las afinidades en veintiocho. Los edictos, los resultados electorales y las publicaciones producen reacciones inmediatas. Consultar el libro varias veces el mismo día conserva las cifras.
+
+Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta. Al abrir una campaña anterior con los scripts actualizados se crean las fichas a partir de la situación presente y se conservan el régimen, los mandatos y las votaciones registradas.
+
+**Para actualizar un mundo que ya tenía el mod**, si el libro sigue mostrando la versión antigua, ejecuta `lua print(dfhack.findScript('comuna'))` con esa fortaleza abierta. Localiza la carpeta `scripts_modactive` que contiene el archivo indicado. Cierra el juego, copia ahí el contenido de `scripts_modactive` del ZIP y vuelve a cargar la fortaleza. Esta actualización política solo necesita los scripts. DFHack carga los scripts de la versión activa en cada mundo. [Guía de DFHack](https://docs.dfhack.org/en/stable/docs/Core.html#scripts-in-installed-mods)
 
 ## Secretaría del partido
 
@@ -33,12 +47,12 @@ La Casa funciona como espacio de reunión de la fortaleza. Puedes dedicar varias
 ## Jugar la primera campaña
 
 - **Construye la imprenta obrera** con un tronco y un mecanismo. Para sacar un número de *La Voz del Granito*, añade el trabajo **imprimir una hoja para la colonia**. Consume una hoja de papel, papiro o pergamino, produce una hoja impresa y cuenta una tirada. Conviene preparar varias hojas. Puedes fabricar papel con plantas aptas para papel, un molino y una prensa de tornillo.
-- **Elige la secretaría del partido.** Tras el primer número, abre **Congreso del partido** y presenta a un ciudadano adulto. La candidatura vota a favor de sí misma. Los demás adultos la apoyan según lo cerca que estén sus valores de cooperación y tradición de los de la persona propuesta. Hace falta más de la mitad de los votos. Si pierde, se admite otra candidatura la estación siguiente. El mandato dura cuatro estaciones y queda vacante si su titular deja de estar disponible.
+- **Elige la secretaría del partido.** Tras el primer número, abre **Congreso del partido**. Junto al nombre de cada candidato aparece su corriente. La candidatura vota a favor de sí misma. Los demás ponderan su afinidad con esa corriente, su propia convicción y su satisfacción con el titular. Hace falta más de la mitad de los votos. Si pierde, se admite otra candidatura la estación siguiente. El mandato dura cuatro estaciones y queda vacante si su titular deja de estar disponible.
 - **Firma un manifiesto de autogobierno.** La secretaría puede encargar uno por mandato. Ordena imprimir una hoja. Los edictos reales comprometidos y los llamamientos a testigos pendientes salen primero. El manifiesto publicado aumenta el apoyo al autogobierno mientras dure el mandato.
 - **Investiga la desaparición de las actas** tras el primer número. En `comuna`, abre **Expediente: Las actas desaparecidas**. Puedes confiar el caso a la policía secreta, elegir un ciudadano adulto por su nombre y leer su informe tres días después. Si el agente deja de estar disponible, la asamblea puede nombrar a otro. También puedes reservar la próxima tirada libre para pedir testigos. Ordena imprimir otra hoja para publicar la circular. Un edicto real ya comprometido conserva la prioridad.
-- **Decide qué tipo de apoyo buscas.** El informe reservado convence a parte de quienes dan más peso a la tradición. El llamamiento público favorece a quienes valoran tanto o más la cooperación. El expediente se conserva en las actas y puedes celebrar la votación aunque la investigación siga abierta.
+- **Decide cómo informar al pueblo.** Un informe reservado puede agradar a quien valora el poder y la ley. El llamamiento público puede ganar apoyo entre quienes valoran la cooperación y la equidad. El expediente se conserva en las actas y puedes celebrar la votación aunque la investigación siga abierta.
 - **Responde al edicto de invierno** desde `comuna`. El rey quiere utilizar la imprenta para publicar su orden de requisar cerveza. Si aceptas, la siguiente tirada será para la corona. Si rechazas, el comité conserva la prensa y gana apoyo. La disputa afecta al uso de la imprenta. El inventario de bebida se gestiona por los medios habituales del juego.
-- **Convoca la asamblea** después de resolver el edicto y publicar al menos un número obrero. Votan los ciudadanos adultos presentes que devuelve el censo de DFHack. El recuento tiene en cuenta sus valores de cooperación y tradición, la postura personal que les asigna el mod y las ediciones del periódico. Puedes consultar la intención de voto antes de decidir.
+- **Convoca la asamblea** después de resolver el edicto y publicar al menos un número obrero. Votan los ciudadanos adultos presentes. Cada papeleta combina la postura de su corriente ante la independencia, la convicción personal, la satisfacción con el gobierno colonial y el manifiesto vigente. Puedes consultar la intención de voto antes de decidir.
 - **Obtén mayoría absoluta** para proclamar la comuna. Un empate mantiene la colonia en el reino. Tras una derrota puedes volver a imprimir y convocar otra votación la estación siguiente. Mientras sigas bajo la corona, cada invierno podrá llegar otro edicto cuando hayas resuelto el anterior.
 - **Consulta el acta al volver a cargar**. El régimen local, las decisiones, el último escrutinio y las tiradas se guardan por fortaleza. Al independizarte, la imprenta vuelve a ser de uso local y dejan de llegar edictos.
 
@@ -50,7 +64,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.6.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.7.0 activa.
 
 ## Equipar a la milicia
 

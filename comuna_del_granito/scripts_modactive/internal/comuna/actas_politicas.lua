@@ -1,0 +1,67 @@
+-- Página del libro de actas y fichas individuales.
+--@ module=true
+local model=reqscript('internal/comuna/ideologia')
+local population=reqscript('internal/comuna/poblacion')
+local dialogs=require('gui.dialogs')
+local enc=dfhack.utf2df
+local title=enc('Estado político de la población')
+local mood={'miserable','infeliz','disgustado','conforme','satisfecho','feliz','eufórico'}
+
+local function strongest(values,labels,center)
+    local rows={}
+    for key,value in pairs(values) do table.insert(rows,{label=labels[key],value=value}) end
+    table.sort(rows,function(a,b)
+        local x,y=math.abs(a.value-center),math.abs(b.value-center)
+        if x==y then return a.label<b.label end
+        return x>y
+    end)
+    return ('%s %d, %s %d'):format(rows[1].label,rows[1].value,rows[2].label,rows[2].value)
+end
+
+local function sheet(v,name,back)
+    local p,s=v.profile,v.profile.signals
+    local lines={
+        model.label(p.ideology),
+        ('Convicción %d/100 · Conciencia %d/100'):format(model.rounded(p.conviction),model.rounded(p.awareness)),
+        ('Satisfacción con el gobierno %d/100'):format(model.rounded(p.satisfaction)),
+        '', 'Valores: '..strongest(s.values,population.valueNames,0),
+        'Personalidad: '..strongest(s.traits,population.traitNames,50),
+        ('Estado de ánimo: %s. Necesidades desatendidas: %d de %d.'):format(mood[s.mood+1],s.unmet,s.needs),
+        'Hambre grave: '..(s.hungry and 'sí' or 'no')..'. Sed grave: '..(s.thirsty and 'sí' or 'no')..'.',
+    }
+    if s.goodLabel then table.insert(lines,'Experiencia favorable: '..s.goodLabel..'.') end
+    if s.badLabel then table.insert(lines,'Experiencia desfavorable: '..s.badLabel..'.') end
+    if s.lossLabel then table.insert(lines,'Recuerdo adverso: '..s.lossLabel..'.') end
+    if p.last_event then
+        table.insert(lines,('Hecho político reciente: %s.'):format(model.eventNames[p.last_event]))
+        table.insert(lines,('Cambio de satisfacción en aquel momento: %+.1f.'):format(p.event_effect))
+    end
+    for i,line in ipairs(lines) do lines[i]=enc(line) end
+    dialogs.showMessage(enc(name),table.concat(lines,'\n'),COLOR_WHITE,back)
+end
+
+function open(getRoll,leave)
+    local roll=getRoll()
+    local s=model.summary(roll)
+    local function refresh() open(getRoll,leave) end
+    local function percent(n) return model.rounded(n*100/math.max(1,s.total)) end
+    local lines={('Ciudadanos adultos presentes: %d'):format(s.total)}
+    for _,c in ipairs(model.currents) do
+        local n=s.distribution[c.key]
+        table.insert(lines,('%s: %d (%d%%)'):format(c.label,n,percent(n)))
+    end
+    table.insert(lines,('Apoyo al gobierno: %d (%d%%)'):format(s.support,percent(s.support)))
+    table.insert(lines,('Descontento social: %d (%d%%)'):format(s.unhappy,percent(s.unhappy)))
+    table.insert(lines,('Posición intermedia: %d'):format(s.total-s.unhappy-s.support))
+    table.insert(lines,('Conciencia política media: %s'):format(s.total>0 and (model.rounded(s.awareness)..'/100') or 'sin censo'))
+    local choices={}
+    for _,v in ipairs(roll) do
+        local name=dfhack.df2utf(dfhack.translation.translateName(dfhack.units.getVisibleName(v.unit)))
+        if name=='' then name='Ciudadano '..v.id end
+        table.insert(choices,{text=enc(name..' · '..model.label(v.profile.ideology)),on_select=function() sheet(v,name,refresh) end})
+    end
+    table.sort(choices,function(a,b) return a.text<b.text end)
+    table.insert(choices,{text='Volver a la asamblea',on_select=leave})
+    for i,line in ipairs(lines) do lines[i]=enc(line) end
+    dialogs.showListPrompt(title,table.concat(lines,'\n'),COLOR_WHITE,choices,nil,leave,nil,#roll>12)
+end

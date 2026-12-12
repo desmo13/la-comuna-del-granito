@@ -35,7 +35,7 @@ local function sheet(v,name,back)
     if p.last_event then
         local label=p.last_event=='balance_plan' and 'Evaluación económica anual'
             or p.last_event=='consejo' and 'Resolución del consejo obrero'
-            or p.last_event=='ley' and 'Votación legislativa' or model.eventNames[p.last_event]
+            or p.last_event=='ley' and 'Votación legislativa' or p.last_event:match('^ciencia_') and 'Descubrimiento científico' or model.eventNames[p.last_event]
         table.insert(lines,('Hecho político reciente: %s.'):format(label))
         table.insert(lines,('Cambio de satisfacción en aquel momento: %+.1f.'):format(p.event_effect))
     end

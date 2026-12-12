@@ -1,4 +1,4 @@
-"""Genera los tres iconos políticos y textiles originales a resolución nativa."""
+"""Genera los iconos políticos, científicos y textiles originales a resolución nativa."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -108,3 +108,98 @@ stroke([(26,8),(28,4)],blue,2)
 stroke([(20,14),(23,11),(24,7),(27,6),(30,9),(29,16),(26,18),(27,23),(24,26)],red,2)
 stroke([(21,13),(24,9),(24,7),(26,6)],coral)
 save('textil')
+
+# Observatorio de la Academia. Cúpula de cobre y telescopio sobre el pórtico.
+canvas()
+draw.ellipse((5,5,26,25),blue,dark)
+draw.arc((7,6,24,24),182,330,cyan,2)
+draw.arc((11,5,21,24),175,350,teal,2)
+stroke([(16,16),(27,4)],dark,6)
+stroke([(16,16),(27,4)],gold,4)
+stroke([(15,15),(26,4)],light)
+stroke([(23,2),(29,8)],dark,3)
+stroke([(23,2),(29,8)],cyan)
+rect(3,14,28,18,iron,dark)
+rect(4,15,27,15,light)
+rect(5,18,26,27,brown,dark)
+for x in (6,10,19,23):
+    rect(x,18,x+2,26,grey)
+    rect(x,18,x,25,shine)
+rect(13,17,18,25,ruby)
+stroke([(13,17),(17,17),(17,22)],red)
+poly([(15,18),(17,20),(15,22),(14,20)],light)
+rect(3,26,28,28,grey,dark)
+rect(1,28,30,30,iron,dark)
+stroke([(3,29),(25,29)],steel)
+for x,y in [(4,5),(12,2)]:
+    stroke([(x-1,y),(x+1,y)],light)
+    stroke([(x,y-1),(x,y+1)],paper)
+save('academia')
+
+
+def badge():
+    canvas()
+    poly([(3,8),(16,1),(29,8),(29,22),(16,30),(3,22)],dark,dark)
+    poly([(4,9),(16,2),(28,9),(28,21),(16,29),(4,21)],blue,gold)
+    poly([(6,20),(16,25),(26,20),(16,28)],maroon)
+    stroke([(7,21),(16,26),(25,21)],red)
+
+
+badge()
+for x,y in [(8,19),(17,19),(12,13)]:
+    poly([(x-2,y),(x,y-5),(x+6,y-5),(x+8,y),(x+6,y+2),(x,y+2)],iron,dark)
+    poly([(x,y-4),(x+5,y-4),(x+7,y-1),(x-1,y-1)],steel)
+    stroke([(x,y-4),(x+5,y-4)],paper)
+    stroke([(x,y),(x+6,y)],coral)
+save('rama_metal')
+
+badge()
+for i in range(3):
+    x=11+4*i
+    stroke([(x,21),(x+1,9)],gold,2)
+    for y in range(11-i,19,3):
+        stroke([(x,y),(x-3,y-3)],light,2)
+        stroke([(x+1,y),(x+3,y-3)],gold,2)
+stroke([(10,18),(22,18)],red,3)
+stroke([(11,17),(20,17)],coral)
+save('rama_campo')
+
+badge()
+rect(8,11,24,21,paper,dark)
+rect(11,10,21,11,steel,dark)
+rect(14,7,18,9,light,dark)
+rect(14,12,17,19,red)
+rect(12,14,19,17,red)
+stroke([(15,12),(15,18)],coral)
+save('rama_sanidad')
+
+badge()
+for x,y in [(8,17),(17,17),(12,12),(17,7)]:
+    rect(x,y,x+7,y+4,grey,dark)
+    stroke([(x+1,y+3),(x+1,y+1),(x+6,y+1)],shine)
+stroke([(8,9),(21,22)],dark,4)
+stroke([(8,9),(21,22)],oak,2)
+stroke([(6,12),(13,5)],dark,5)
+stroke([(6,12),(13,5)],steel,3)
+stroke([(5,11),(12,4)],shine)
+save('rama_vivienda')
+
+badge()
+poly([(6,11),(12,10),(16,12),(21,10),(26,11),(26,21),(16,23),(6,21)],ruby,dark)
+for x in [7,17]:
+    rect(x,11,x+7,19,paper)
+    for y in [13,15,17]:
+        stroke([(x+1,y),(x+5,y)],oak)
+stroke([(15,13),(15,19)],gold)
+stroke([(16,6),(16,9)],light)
+stroke([(14,7),(18,7)],paper)
+save('rama_ciencia')
+
+badge()
+rect(7,8,24,22,brown,dark)
+for y,n in [(11,2),(15,3),(19,1)]:
+    stroke([(8,y),(23,y)],steel)
+    for i in range(4):
+        x=9+3*i+(3 if i>=n else 0)
+        rect(x,y-1,x+1,y+1,light if i<n else coral)
+save('rama_gestion')

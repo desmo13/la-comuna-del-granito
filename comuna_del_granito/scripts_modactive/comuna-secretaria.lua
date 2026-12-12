@@ -16,6 +16,7 @@ local actions={
     fundicion={'U','Fundición automática'},
     bienestar={'B','Bienestar'},
     leyes={'I','Leyes'},
+    academia={'G','Academia'},
     textil={'X','Producción automática'},
 }
 
@@ -38,10 +39,10 @@ BarraOverlay=defclass(BarraOverlay,overlay.OverlayWidget)
 BarraOverlay.ATTRS{
     desc=enc('Libro de actas, secretaría, población y memoria.'),
     viewscreens={'dwarfmode/Default'},default_enabled=true,
-    default_pos={x=2,y=-7},frame={w=72,h=1},
+    default_pos={x=2,y=-7},frame={w=90,h=1},
 }
 function BarraOverlay:init()
-    buttons(self,{'actas','secretario','politica','memoria'})
+    buttons(self,{'actas','secretario','politica','memoria','academia'})
 end
 
 SecretariaOverlay=defclass(SecretariaOverlay,overlay.OverlayWidget)
@@ -84,15 +85,15 @@ function FundicionOverlay:init() buttons(self,{'fundicion'}) end
 
 SalaOverlay=defclass(SalaOverlay,overlay.OverlayWidget)
 SalaOverlay.ATTRS{
-    desc=enc('Memoria y sindicatos desde una zona de reunión libre.'),
+    desc=enc('Memoria, academia y sindicatos desde una zona de reunión libre.'),
     viewscreens={'dwarfmode/Zone/Some'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=37,h=1},
+    default_pos={x=2,y=-5},frame={w=55,h=1},
     visible=function()
         local zone=dfhack.gui.getSelectedCivZone(true)
         return zone and zone.type==df.civzone_type.MeetingHall and zone.location_id<0 or false
     end,
 }
-function SalaOverlay:init() buttons(self,{'memoria','sindicatos'}) end
+function SalaOverlay:init() buttons(self,{'memoria','sindicatos','academia'}) end
 
 ImprentaOverlay=defclass(ImprentaOverlay,overlay.OverlayWidget)
 ImprentaOverlay.ATTRS{
@@ -123,7 +124,8 @@ function MemoriaOverlay:onRenderFrame()
     local state=self.campaign.state
     local halls=state and state.memoria and state.memoria.halls
     local union=state and state.unions and state.unions.hall
-    local emblem=union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
+    local school=state and state.science and state.science.hall
+    local emblem=school and school.id==zone.id and 'academia' or union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
     if not emblem then return end
     local tile=art.icon(emblem)
     if not tile then return end

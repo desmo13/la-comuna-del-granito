@@ -3,7 +3,7 @@
 groups={'minas','metal','campo','industria','vivienda','transporte','sanidad','milicia'}
 names={minas='Mineros',metal='Metalúrgicos',campo='Agricultores',industria='Artesanos',
     vivienda='Constructores',transporte='Transportistas',sanidad='Sanitarios',milicia='Milicia'}
-claims={alimentos='Acabar con el hambre y la sed graves',seguridad='Prevenir nuevos accidentes',
+claims={ciencia='Completar una investigación del sector',alimentos='Acabar con el hambre y la sed graves',seguridad='Prevenir nuevos accidentes',
     descanso='Reducir el estrés grave',plan='Reconocer el sector en el plan',bienestar='Recuperar la satisfacción laboral'}
 local function clamp(n) return math.max(0,math.min(100,math.floor(n+.5))) end
 
@@ -44,7 +44,8 @@ function priority(plan,k)
     return level
 end
 
-local function met(c,g,day)
+local function met(c,g,day,science)
+    if c.kind=='ciencia' then return science and science.done[c.project] end
     if c.kind=='alimentos' then return g.hungry==0 end
     if c.kind=='seguridad' then return day-(g.incident or c.start)>=7 end
     if c.kind=='descanso' then return g.stressed<c.base or g.stressed==0 end
@@ -65,7 +66,7 @@ function negotiate(g,day,choice)
     return true
 end
 
-function tick(book,day,members,plan,announce,autonomy)
+function tick(book,day,members,plan,announce,autonomy,science,petition)
     if book.day and day<=book.day then return {} end
     book.day=day
     local impact,total={},0
@@ -104,7 +105,7 @@ function tick(book,day,members,plan,announce,autonomy)
             end
             if g.claim then
                 local c=g.claim
-                if met(c,g,day) then c.good=(c.good or 0)+1 else c.good=0 end
+                if met(c,g,day,science) then c.good=(c.good or 0)+1 else c.good=0 end
                 local success=c.good>=3
                 if success or day>=c.due then
                     local delta=success and (c.reward or 3) or (c.agreed and -10 or -6)
@@ -121,13 +122,19 @@ function tick(book,day,members,plan,announce,autonomy)
                 end
             elseif not g.stop and day>=(g.cooldown or 0) then
                 local kind
+                local project=petition and petition(science,k)
                 if g.hungry>0 then kind='alimentos'
                 elseif accident and day-g.incident<7 then kind='seguridad'
                 elseif g.stressed*3>=count then kind='descanso'
                 elseif plan and level==1 and k~='transporte' and g.satisfaction<45 then kind='plan'
-                elseif g.satisfaction<38 then kind='bienestar' end
+                elseif g.satisfaction<38 then kind='bienestar'
+                elseif project and (level==3 or day-g.elected>=14) and day>=(g.nextScience or 0) then
+                    kind='ciencia'
+                    g.nextScience=day+84
+                end
                 if kind then
                     g.claim={kind=kind,start=day,due=day+12,base=g.stressed}
+                    if kind=='ciencia' then g.claim.project=project;g.claim.due=day+28 end
                     news('Reivindicación pendiente. '..claims[kind]..'.')
                 end
             end

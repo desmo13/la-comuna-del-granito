@@ -19,7 +19,8 @@ local function sector(job,reactions)
 end
 local function freeHall(state,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
-        and z.location_id<0 and not (state.memoria and state.memoria.halls[tostring(z.id)])
+        and z.location_id<0 and not (state.science and state.science.hall and state.science.hall.id==z.id)
+        and not (state.memoria and state.memoria.halls[tostring(z.id)])
 end
 local function office(state,save,home)
     local book=state.unions
@@ -138,7 +139,8 @@ function attach(state,dayNumber,save,announce)
             if k then table.insert(members[k],p) end
         end
         local result=model.tick(book,day,members,state.planning and state.planning.active,announce,
-            state.charter and state.charter.laws.autonomia)
+            state.charter and state.charter.laws.autonomia,state.science,
+            state.science and reqscript('internal/comuna/ciencia').petition)
         if next(result) then
             reqscript('internal/comuna/poblacion').census(state,day,function() end,'consejo',function(p,u)
                 if result[u.id] then return result[u.id]*(.5+p.awareness/100) end
@@ -182,6 +184,11 @@ function attach(state,dayNumber,save,announce)
                 local label=c.agreed and 'Compromiso' or c.rejected and 'Rechazada' or 'Reivindicación'
                 lines[#lines+1]=label..' · '..model.claims[c.kind]
                 lines[#lines+1]=('Plazo: %d días · Días seguidos de cumplimiento: %d/3'):format(c.due-day,c.good or 0)
+                if c.kind=='ciencia' then
+                    local p=reqscript('internal/comuna/ciencia').projects[c.project]
+                    lines[#lines+1]='Descubrir · '..p.name
+                    items[#items+1]=row('Abrir la Academia',function() reqscript('comuna').academy.open(refresh) end)
+                end
                 if c.kind=='descanso' then lines[#lines+1]='Menos de '..c.base..' afiliados con estrés grave.' end
                 if c.kind=='bienestar' then lines[#lines+1]='Alcanzar 55 puntos de satisfacción.' end
                 if c.kind=='seguridad' then lines[#lines+1]='Pasar siete días sin otro accidente probable.' end

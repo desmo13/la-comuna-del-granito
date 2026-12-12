@@ -75,20 +75,23 @@ local function history(book,back)
     menu('Historial de planes anteriores',#rows==0 and 'Aún no ha concluido ningún quinquenio.'
         or 'Elige un quinquenio para consultar sus actas.',rows,back)
 end
-local function editSector(s,g,draft,status,save,back)
-    local function again() editSector(s,g,draft,status,save,back) end
+local function editSector(s,g,draft,status,save,back,book)
+    local function again() editSector(s,g,draft,status,save,back,book) end
     local rows={}
     if draft then
         local function ask(hint)
             dialogs.showInputPrompt(enc(s.name),enc(hint),COLOR_WHITE,tostring(g.target),function(value)
                 local n=tonumber(value:match('^%s*(%d+)%s*$'))
-                if not n or n>99999 then return ask('Introduce un entero entre 0 y 99999.') end
+                local maximum=s.manual and book.remaining or 99999
+                if not n or n>maximum then return ask('Introduce un entero entre 0 y '..maximum..'.') end
                 g.target=math.floor(n)
                 if n==0 then g.auto=false end
                 save(); again()
             end,again)
         end
-        rows[#rows+1]=row('Fijar objetivo de cinco años',function() ask('Trabajos terminados en cinco años (0 a 99999).') end)
+        rows[#rows+1]=row('Fijar objetivo de cinco años',function() ask(s.manual and ('Nuevos descubrimientos (0 a '..book.remaining..').') or 'Trabajos terminados en cinco años (0 a 99999).') end)
+    end
+    if draft or book.revision then
         rows[#rows+1]=row('Elegir prioridad',function()
             local choices={}
             for i,label in ipairs(model.priorities) do
@@ -97,10 +100,14 @@ local function editSector(s,g,draft,status,save,back)
             menu('Prioridad del sector','Pondera el balance y el turno de las órdenes.',choices,again)
         end)
     end
-    if g.target>0 then rows[#rows+1]=row(g.auto and 'Desactivar encargos automáticos' or 'Activar encargos automáticos',
+    if not s.manual and g.target>0 then rows[#rows+1]=row(g.auto and 'Desactivar encargos automáticos' or 'Activar encargos automáticos',
         function() g.auto=not g.auto; save(); again() end) end
     local lines={s.unit,('Meta quinquenal: %d. Prioridad: %s.'):format(g.target,model.priorities[g.priority]),
         'Encargo opcional: '..s.order..'.','Automatización: '..(g.auto and 'activada' or 'desactivada')..'.'}
+    if s.manual then
+        lines[3],lines[4]='Cuenta cada proyecto terminado durante el plan.',nil
+        rows[#rows+1]=row('Abrir la Academia',function() reqscript('comuna').academy.open(again) end)
+    end
     if g.auto and status then lines[#lines+1]='Última revisión: '..status..'.' end
     menu(s.name,table.concat(lines,'\n'),rows,back)
 end
@@ -120,7 +127,7 @@ function open(book,log,day,save,approve,refresh,back,readStock)
             local g=p.goals[s.key]
             local n=model.total(log,s.key,y)
             rows[#rows+1]=row(s.name..' · '..rate(n,g.target),
-                function() editSector(s,g,false,log.status and log.status[s.key],save,refresh) end)
+                function() editSector(s,g,false,log.status and log.status[s.key],save,refresh,book) end)
         end
         rows[#rows+1]=row('Existencias y escasez de materiales',function() show('Existencias disponibles',reserves(b.stock),refresh) end)
         rows[#rows+1]=row('Evolución económica anual',function() evolution(p,refresh) end)
@@ -130,7 +137,7 @@ function open(book,log,day,save,approve,refresh,back,readStock)
         for _,s in ipairs(model.sectors) do
             local g=book.draft[s.key]
             rows[#rows+1]=row(('%s · %d · %s'):format(s.name,g.target,model.priorities[g.priority]),
-                function() editSector(s,g,true,nil,save,refresh) end)
+                function() editSector(s,g,true,nil,save,refresh,book) end)
         end
         rows[#rows+1]=row('Aprobar el plan quinquenal',function()
             if approve() then refresh() else show(title,'Fija al menos un objetivo mayor que cero.',refresh) end

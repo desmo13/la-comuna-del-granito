@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.11.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.12.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -11,6 +11,7 @@ Versión 0.11.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-
 | Acceso | Tecla | También aparece en |
 | --- | --- | --- |
 | Comuna | Ctrl+L | Imprenta obrera |
+| Academia | Ctrl+G | Mapa y zona de reunión libre |
 | Secretaría | Ctrl+E | Órdenes de trabajo y nobles |
 | Población | Ctrl+P | Lista de ciudadanos |
 | Memoria | Ctrl+O | Zona de reunión libre. Una sala dedicada abre la ficha del homenajeado |
@@ -22,6 +23,12 @@ Versión 0.11.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-
 | Producción automática | Ctrl+X | Taller de agricultor, telar o sastrería |
 
 Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destilerías**. Los talleres se distinguen por nombre, identificador y coordenadas. Al guardar un mínimo vuelves a la lista de recetas. Pulsa Esc para retroceder. Si tienes la barra oculta, abre el lanzador de DFHack con **Ctrl + Mayús + P** y ejecuta `comuna` o `comuna reservas`.
+
+## Academia de Ciencias
+
+Abre **Academia** (Ctrl+G) o ejecuta `comuna academia`. Elige una zona de reunión libre con mesa, designa investigadores y selecciona un proyecto en el árbol. Para empezar, prueba **Aulas de formación**. Pide la silla de muestra al gestor y deja que transcurra el tiempo. Hay 18 tecnologías en seis ramas, seis recetas de conjunto y un registro de autoría conectado con la Casa de la Memoria.
+
+[Catálogo, costes y condiciones de cada proyecto](documentacion/academia.md) · [Pruebas en Dwarf Fortress y simulaciones](documentacion/pruebas-0.12.md)
 
 ## Constitución y leyes
 
@@ -119,7 +126,7 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta. Al abrir una campaña anterior con los scripts actualizados se crean las fichas a partir de la situación presente y se conservan el régimen, los mandatos y las votaciones registradas.
 
-Para usar todas las funciones de la versión 0.11.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
+Para usar todas las funciones de la versión 0.12.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
 
 ## Secretaría del partido
 
@@ -139,8 +146,8 @@ Desde el embarque puedes **nombrar un titular provisional**. Si la fortaleza ya 
 Tras proclamar la independencia, abre **Secretaría del partido → Comisión Estatal de Planificación**. También puedes entrar desde el libro de actas o con `comuna plan`. Una fortaleza que ya era independiente puede preparar su primer plan al actualizar los scripts.
 
 1. Consulta las existencias antes de redactar el borrador. En **Elaborar un plan quinquenal**, fija una meta total y una prioridad baja, media o alta para cada sector. Una meta de cero permite seguir la producción sin exigir una cuota.
-2. Aprueba el borrador. Empiezan cinco ejercicios de 336 días completos. Por ejemplo, una meta de 50 tandas de bebida tiene hitos acumulados de 10, 20, 30, 40 y 50. Las prioridades ponderan la evaluación y dan preferencia al sector al repartir trabajo. Las metas quedan fijas. El consejo de un sector con prioridad baja puede solicitar que la subas a media.
-3. Entra en cada sector para activar o desactivar sus encargos automáticos. Cada día la comisión comprueba el avance, los talleres y las órdenes. Cede el turno a las reservas activas, las órdenes manuales y los trabajos pendientes de ese sector. Puede encargar tandas finitas en talleres distintos a la vez. Ante un taller compartido atiende primero la prioridad más alta y, a igual prioridad, el sector más rezagado. Una orden ya emitida sigue disponible en el gestor habitual.
+2. Aprueba el borrador. Empiezan cinco ejercicios de 336 días completos. Por ejemplo, una meta de 50 tandas de bebida tiene hitos acumulados de 10, 20, 30, 40 y 50. Las prioridades ponderan la evaluación y dan preferencia al sector al repartir trabajo. Las metas quedan fijas. Con Revisión del quinquenio se pueden ajustar las prioridades. El consejo de un sector con prioridad baja puede solicitar que la subas a media.
+3. Entra en cada sector productivo para activar o desactivar sus encargos automáticos. Cada día la comisión comprueba el avance, los talleres y las órdenes. Cede el turno a las reservas activas, las órdenes manuales y los trabajos pendientes de ese sector. Puede encargar tandas finitas en talleres distintos a la vez. Ante un taller compartido atiende primero la prioridad más alta y, a igual prioridad, el sector más rezagado. Una orden ya emitida sigue disponible en el gestor habitual.
 
 | Sector | Qué suma una unidad de producción | Encargo opcional |
 |---|---|---|
@@ -152,6 +159,7 @@ Tras proclamar la independencia, abre **Secretaría del partido → Comisión Es
 | Construcción y vivienda | Una construcción o instalación terminada, o una cama fabricada | Cama de madera |
 | Sanidad | Un acto clínico o una tanda de férulas, muletas o bancos de tracción | Férula de madera |
 | Producción militar | Una tanda de armas, armadura, munición u otro equipo militar | Carcaj de cuero |
+| Ciencia y educación | Un descubrimiento terminado durante el plan | Selección de proyectos en la Academia |
 
 El panel cuenta los trabajos que DFHack comunica como terminados desde la aprobación, incluidos los que encargues a mano. Una tanda de cerveza suma un trabajo aunque produzca varias raciones. Las compras y el consumo aparecen en las existencias. La cocina y la destilería usan los mismos requisitos de ingredientes y recipientes que las reservas de los talleres.
 
@@ -188,7 +196,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.11.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.12.0 activa.
 
 ## Equipar a la milicia
 

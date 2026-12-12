@@ -95,7 +95,7 @@ assert(zones[1].name=='Casa de la Memoria de Domas Caliza' and last.body:find('R
 assert(state.memoria.halls['4'].year==101 and state.memoria.halls['4'].figure==12)
 env.open(state,function() end,function() end,zones[1])
 assert(last.body:find('Homenaje a Domas Caliza'))
-press('Volver a los dirigentes')
+press('Volver al archivo')
 assert(#last.rows==2)
 table.remove(zones,1)
 open(); press('Domas Caliza'); assert(not last.body:find('Retrato instalado'))

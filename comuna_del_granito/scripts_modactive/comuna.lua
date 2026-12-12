@@ -14,6 +14,8 @@ local economy = reqscript('internal/comuna/economia_df')
 local unions = reqscript('internal/comuna/sindicatos')
 local smelters = reqscript('internal/comuna/fundicion')
 local welfareModule = reqscript('internal/comuna/bienestar')
+local research = reqscript('internal/comuna/laboratorio')
+local science = reqscript('internal/comuna/ciencia')
 local legislation = reqscript('internal/comuna/legislacion')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
@@ -65,6 +67,7 @@ local function updateCalendar()
     local roll = voters()
     council.tick(roll)
     welfare.tick()
+    academy.daily()
     if planner then planner.tick() end
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()
@@ -113,9 +116,21 @@ local function attach()
             return planModel.impact(p,economy.occupation(u),report,plan)
         end)
     end,announce,foundry.managed)
+    academy=research.attach(state,dayNumber,save,announce,function(p,record)
+        if planner then planner.discovery(p.key,record.day) end
+        population.census(state,record.day,function() end,'ciencia_'..p.key,function(profile)
+            if science.preferences[profile.ideology]==p.branch then return 2+profile.conviction/20 end
+        end)
+    end)
     eventful.onReactionComplete[key] = printed
     repeatutil.scheduleEvery(key, 1, 'days', updateCalendar)
     repeatutil.scheduleEvery(key..'/hornos',600,'ticks',foundry.tick)
+    local half=false
+    repeatutil.scheduleEvery(key..'/turnos',300,'ticks',function()
+        if half and state.science.done.turnos then foundry.tick() end
+        half=not half
+    end)
+    repeatutil.scheduleEvery(key..'/ciencia',100,'ticks',academy.tick)
     repeatutil.scheduleEvery(key..'/paros',100,'ticks',council.enforce)
 end
 
@@ -127,6 +142,9 @@ dfhack.onStateChange[key] = function(change)
         repeatutil.cancel(key..'/hornos')
         repeatutil.cancel(key..'/paros')
         if foundry then foundry.close();foundry=nil end
+        repeatutil.cancel(key..'/ciencia')
+        repeatutil.cancel(key..'/turnos')
+        if academy then academy.close();academy=nil end
         council,welfare=nil,nil
         if planner then planner.close(); planner=nil end
         eventful.onReactionComplete[key] = nil
@@ -305,6 +323,7 @@ local function assembly()
             function() legislation.open(state,dayNumber,voters,welfare.needs,save,assembly) end)
         add('Comisión Estatal de Planificación',function() planner.open(assembly) end)
     end
+    add('Academia de Ciencias',function() academy.open(assembly) end)
     add('Comisariado de Bienestar Social',function() welfare.open(assembly) end)
     add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(assembly) end)
     add('Estado político de la población', function() politicalBook.open(voters,assembly) end)
@@ -344,7 +363,10 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...) == 'leyes' then
+if (...) == 'academia' then
+    updateCalendar()
+    academy.open(assembly)
+elseif (...) == 'leyes' then
     updateCalendar()
     legislation.open(state,dayNumber,voters,welfare.needs,save,assembly)
 elseif (...) == 'bienestar' then

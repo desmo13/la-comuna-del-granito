@@ -1,0 +1,54 @@
+-- Ejecutar desde la consola Lua de DFHack con la fortaleza en pausa.
+-- Solo inspecciona el estado. No encarga operaciones ni modifica la partida.
+assert(dfhack.isMapLoaded() and dfhack.world.isFortressMode() and df.global.pause_state,
+    'Abre una fortaleza y pausa la partida.')
+local c=reqscript('comuna')
+local s=assert(c.state,'Falta la campaña activa')
+local science=reqscript('internal/comuna/ciencia')
+local lab=reqscript('internal/comuna/laboratorio')
+local art=reqscript('internal/comuna/graficos')
+local d=assert(s.science)
+local saved=dfhack.persistent.getSiteData('comuna_del_granito')
+local seen,areas={},{}
+for i,r in ipairs(d.history) do
+    local p=assert(science.projects[r.key])
+    assert(d.done[r.key]==r.day and not seen[r.key] and not d.work[r.key] and #r.authors>0)
+    for _,k in ipairs(p.requires) do assert(seen[k]) end
+    local points=0
+    for _,a in ipairs(r.authors) do
+        assert(a.name and a.id and a.hf and a.points>0)
+        points=points+a.points
+    end
+    assert(points==p.cost and saved.science.history[i].key==r.key)
+    seen[r.key],areas[p.branch]=true,true
+end
+local n=0
+for id in pairs(d.done) do assert(seen[id]) end
+for _,b in ipairs(science.branches) do
+    if areas[b.key] then n=n+1 end
+    assert(df.job_skill[b.skill])
+    if dfhack.screen.inGraphicsMode() then assert(art.icon('rama_'..b.key)) end
+end
+for _,r in pairs(science.recipes) do
+    assert(df.job_type[r[1]] and df.item_type[r[2]] and (df.workshop_type[r[3]] or df.furnace_type[r[3]]),r[4])
+end
+for key,w in pairs(d.work) do
+    local p=science.projects[key]
+    assert(w.samples<=p.count and w.points<=p.cost and not science.missing(d,p))
+end
+for id in pairs(d.reserves) do assert(d.done[id] and science.projects[id].reserve) end
+assert(s.welfare and s.unions and c.welfare and c.council and c.foundry and c.academy)
+if d.hall then
+    assert(not s.unions.hall or s.unions.hall.id~=d.hall.id)
+    assert(not s.memoria or not s.memoria.halls[tostring(d.hall.id)])
+end
+if s.planning and s.planning.active then
+    local plan=s.planning.active
+    local log=dfhack.persistent.getSiteData('comuna_del_granito/diario_quinquenal')
+    assert(log.start==plan.start and plan.goals.ciencia)
+    local total=0
+    for k in pairs(log.discoveries or {}) do assert(seen[k] and d.done[k]>=plan.start);total=total+1 end
+    assert(reqscript('internal/comuna/quinquenio').total(log,'ciencia',5)==total)
+    print('Descubrimientos del quinquenio',total)
+end
+print('Academia verificada. Mesas, ciudadanos, descubrimientos y ramas',lab.facilities(s),#lab.roster(s),#d.history,n)

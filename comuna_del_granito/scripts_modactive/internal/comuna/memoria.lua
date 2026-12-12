@@ -23,6 +23,13 @@ local function archive(state, save)
             dirty = true
         end
     end
+    for _,record in ipairs(state.science and state.science.history or {}) do
+        for _,author in ipairs(record.authors) do
+            remember(author.hf)
+            local person=data.leaders[tostring(author.hf)]
+            if person and not person.scientist then person.scientist=true;dirty=true end
+        end
+    end
     if entity and pos then
         if a then
             remember(a.histfig)
@@ -110,7 +117,7 @@ local function chooseRoom(data, leader, nameOfLeader, save, back, office)
     local target = title .. ' de ' .. nameOfLeader
     local choices = {}
     for _,zone in ipairs(df.global.world.buildings.other.ACTIVITY_ZONE) do
-        if meeting(zone) and (not office or office.id~=zone.id) then
+        if meeting(zone) and (not office or office.id~=zone.id) and not (data.academy==zone.id) then
             local id, name = zone.id, roomName(zone)
             local label = ('%s  (x %d, y %d, z %d)'):format(name,zone.centerx,zone.centery,zone.z)
             table.insert(choices,row(label,function()
@@ -164,8 +171,8 @@ local function portrait(data, leader, save, back, office)
             if current and current.id == site then message(commission(leader,save),refresh) end
         end))
     end
-    table.insert(choices,row('Dedicar una sala a este dirigente',function() chooseRoom(data,leader,name,save,refresh,office) end))
-    table.insert(choices,row('Volver a los dirigentes',back))
+    table.insert(choices,row('Dedicar una sala en su honor',function() chooseRoom(data,leader,name,save,refresh,office) end))
+    table.insert(choices,row('Volver al archivo',back))
     for i,line in ipairs(lines) do lines[i]=(line:gsub('[^\n]+',enc)) end
     dialogs.showListPrompt(title,art.heading('memoria',table.concat(lines,'\n')),COLOR_WHITE,choices,nil,back)
 end
@@ -173,6 +180,7 @@ end
 function open(state,save,leave,selected)
     local office=state.unions and state.unions.hall
     local data = archive(state,save)
+    data.academy=state.science and state.science.hall and state.science.hall.id
     local _,_,a = cargo.manager()
     local choices = {}
     local function refresh() open(state,save,leave) end
@@ -184,11 +192,11 @@ function open(state,save,leave,selected)
     for _,leader in pairs(data.leaders) do
         local fig = df.historical_figure.find(leader.id)
         if fig then
-            local status = a and a.histfig == fig.id and 'titular actual' or 'antiguo titular'
+            local status = a and a.histfig == fig.id and 'titular actual' or leader.scientist and 'investigación' or 'antiguo titular'
             table.insert(choices,row(figureName(fig) .. '  (' .. status .. ')',function() portrait(data,leader,save,refresh,office) end))
         end
     end
-    if #choices == 0 then return message('Aún no consta ningún dirigente. Nombra al secretario provisional desde Secretaría del partido.',leave) end
+    if #choices == 0 then return message('Aún no consta ningún dirigente ni investigador. Nombra al secretario provisional desde Secretaría del partido.',leave) end
     table.sort(choices,function(a,b) return a.text < b.text end)
     dialogs.showListPrompt(title,art.heading('memoria',enc('Elige a quién rendirá homenaje la fortaleza.')),COLOR_WHITE,choices,nil,leave)
 end

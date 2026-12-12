@@ -60,15 +60,39 @@ function attach(state,dayNumber,save,assess,announce,managed)
         if day<=log.lastDay or y<1 then return end
         local stock=native.stocks()
         model.sample(p,log,day,stock)
-        log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed(),state.charter and state.charter.laws)
+        log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed(),state.charter and state.charter.laws,state.science and state.science.done)
         flush()
+    end
+    function controller.discovery(id,day)
+        local p=state.planning and state.planning.active
+        if not present() or not p then return end
+        controller.tick()
+        if not log then return end
+        log.discoveries=log.discoveries or {}
+        if log.discoveries[id] then return end
+        if model.count(p,log,day,df.global.cur_year*403200+df.global.cur_year_tick,'ciencia_'..id,'ciencia') then
+            log.discoveries[id]=true
+            flush()
+        end
     end
     function controller.open(back)
         if not present() then return end
         controller.tick()
         local book=state.planning or {history={}}
+        local function refreshScience()
+            if state.science then
+                local remaining=0
+                for id in pairs(reqscript('internal/comuna/ciencia').projects) do
+                    if not state.science.done[id] then remaining=remaining+1 end
+                end
+                book.remaining=remaining
+                book.revision=state.science.done.revision
+            end
+        end
+        refreshScience()
         local function edit() state.planning=book; save() end
         local function approve()
+            refreshScience()
             if not present() or not model.approve(book,state.regime,dayNumber()) then return false end
             edit()
             controller.tick()

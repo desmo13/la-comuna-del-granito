@@ -2,9 +2,13 @@
 
 ![Muestrario de la Comuna](muestrario.png)
 
+## Academia de Ciencias · 0.12.0
+
+La Academia se identifica por el observatorio con telescopio y estandarte. Cada rama tiene un emblema propio. Los siete gráficos ocupan las columnas 8 a 14 en el atlas de 480 × 32. Las fuentes y la generación siguen el proceso descrito a continuación.
+
 ## Insignias de la versión 0.11.0
 
-El libro de leyes, la casa con corazón y el carrete identifican las cabeceras de Legislación, Bienestar y Producción automática. Son paneles, por lo que no requieren edificios físicos nuevos. Las columnas 5, 6 y 7 del atlas de 256 × 32 píxeles contienen los dibujos. Para regenerarlos ejecuta `python arte/insignias.py` y luego `python arte/atlas.py` desde la raíz con Pillow instalado. Las fuentes de 32 × 32 están en `arte/edificios`.
+El libro de leyes, la casa con corazón y el carrete identifican las cabeceras de Legislación, Bienestar y Producción automática. Son paneles, por lo que no requieren edificios físicos nuevos. Las columnas 5, 6 y 7 del atlas original de 256 × 32 píxeles contienen los dibujos. Para regenerarlos ejecuta `python arte/insignias.py` y luego `python arte/atlas.py` desde la raíz con Pillow instalado. Las fuentes de 32 × 32 están en `arte/edificios`.
 
 ## Qué cambia en el mapa
 

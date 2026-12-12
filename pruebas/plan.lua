@@ -61,7 +61,7 @@ local well=model.impact(economic,'metal',mixed,p)
 economic.signals.hungry=true
 assert(model.impact(economic,'metal',mixed,p)<well)
 assert(model.impact(economic,'campo',blank,book.active)==0)
-print('OK: ocho sectores, cinco aniversarios desde la aprobación, escasez, política e historial.')
+print('OK: nueve sectores, cinco aniversarios desde la aprobación, escasez, política e historial.')
 
 local function enum(names)
     local e={}
@@ -80,7 +80,7 @@ df.job_type.attrs[df.job_type.StoreItemInStockpile].type=2
 local native=loadModule('economia_df')
 local reactions={BREW_DRINK_FROM_PLANT='bebidas'}
 for i,s in ipairs(model.sectors) do
-    assert(native.sector({job_type=i,reaction_name='BREW_DRINK_FROM_PLANT',mat_type=-1},reactions)==s.key)
+    if not s.manual then assert(native.sector({job_type=i,reaction_name='BREW_DRINK_FROM_PLANT',mat_type=-1},reactions)==s.key) end
 end
 assert(not native.sector({job_type=9},reactions))
 local orders=loadModule('ordenes_plan',{require=function() return {listpairs=ipairs} end})
@@ -124,6 +124,22 @@ assert(#created==4 and created[3].job=='MakeBarrel' and created[3].amount_total=
 assert(created[4].job=='MakeQuiver' and created[4].amount_total==stock.leather)
 print('OK: prioridades, reserva activa o desactivada, materiales, trabajo en curso y órdenes manuales intactas.')
 
+-- La nivelación invierte el orden cuando el taller compartido tiene otra urgencia.
+production.goals.milicia.auto=false
+production.goals.sanidad.auto=false
+local nextOrder=#created+1
+orders.dispatch(production,log2,335,stock,reactions,false,{}, {ritmo=1})
+assert(created[nextOrder].job=='ConstructBed')
+df.global.world.buildings.all[3]={id=23,getType=function() return 2 end,getSubtype=function() return 2 end,
+    getBuildStage=function() return 1 end,getMaxBuildStage=function() return 1 end}
+modules['comuna-reservas']={planBatch=function(id) return {workshop_id=id,job='PrepareMeal'} end}
+production.goals.campo={auto=true,target=1,priority=1}
+model.count(production,log2,335,403000,2,'campo')
+stock.food,stock.pop=5,7
+nextOrder=#created+1
+orders.dispatch(production,log2,335,stock,reactions,false,{}, {raciones=1})
+assert(created[nextOrder].job=='PrepareMeal' and created[nextOrder].amount_total==1)
+
 -- Controlador real con reloj, interfaz y almacenamiento sustituibles.
 local store,day,site,opinions,saves={},42,9,0,0
 local hook={onJobCompleted={},eventType={JOB_COMPLETED=4},enableEvent=function(kind,freq) assert(kind==4 and freq==0) end}
@@ -151,8 +167,13 @@ local key='comuna_del_granito/diario_quinquenal'
 local job={id=55,job_type=df.job_type.Dig}
 hook.onJobCompleted[key](job); hook.onJobCompleted[key](job)
 assert(store[key].years[1].counts.minas==1)
+c.discovery('aulas',day)
+c.discovery('aulas',day)
+assert(store[key].years[1].counts.ciencia==1)
 c.close(); assert(not hook.onJobCompleted[key])
 state=copy(state); c=attach(); c.tick() -- recarga el mismo día
+c.discovery('aulas',day)
+assert(store[key].years[1].counts.ciencia==1)
 hook.onJobCompleted[key](job)
 assert(store[key].years[1].counts.minas==1 and store[key].years[1].days==1)
 site=8; hook.onJobCompleted[key]({id=56,job_type=df.job_type.Dig})

@@ -70,26 +70,30 @@ function spec(key,stock,shops,reactions)
     return order
 end
 -- A igualdad de prioridad, atiende primero el sector más rezagado.
-function dispatch(plan,log,day,stock,reactions,managed,laws)
+function dispatch(plan,log,day,stock,reactions,managed,laws,tech)
+    tech=tech or {}
     laws=laws or {}
     local emergency=laws.reparto and (stock.foodLow or stock.drinkLow)
     local y=model.year(plan,day)
     local waiting,status={},{}
     for _,s in ipairs(model.sectors) do
         local g=plan.goals[s.key]
-        if g.auto and g.target>0 then
+        if not s.manual and g.auto and g.target>0 then
             local n=model.total(log,s.key,y)
             local target=model.milestone(g.target,y)
+            local relief=tech.raciones and ((s.key=='campo' and stock.food<stock.pop)
+                or (s.key=='bebidas' and stock.drink<stock.pop))
             if s.key=='milicia' and laws.servicio then status[s.key]='Servicio voluntario · encargos manuales'
             elseif emergency and s.key~='campo' and s.key~='bebidas' and s.key~='sanidad' then
                 status[s.key]='Turno aplazado por escasez de alimentos o bebidas'
-            elseif n<target then
-                table.insert(waiting,{key=s.key,priority=g.priority,rate=model.percent(n,target)})
+            elseif n<target or relief then
+                table.insert(waiting,{key=s.key,priority=relief and 4 or g.priority,rate=model.percent(n,target),relief=relief})
             else status[s.key]='Hito anual cubierto' end
         end
     end
     if #waiting==0 then return status end
     table.sort(waiting,function(a,b)
+        if tech.ritmo and a.priority<4 and b.priority<4 and a.rate~=b.rate then return a.rate<b.rate end
         if a.priority~=b.priority then return a.priority>b.priority end
         if a.rate~=b.rate then return a.rate<b.rate end
         return a.key<b.key
@@ -107,7 +111,7 @@ function dispatch(plan,log,day,stock,reactions,managed,laws)
             elseif assigned[order.workshop_id] then status[k]='Otro sector tiene el turno en este taller'
             else
                 local deficit=model.milestone(plan.goals[k].target,y)-model.total(log,k,y)
-                order.amount_total=math.min(32767,(deficit+remainingDays-1)//remainingDays)
+                order.amount_total=w.relief and 1 or math.min(32767,(deficit+remainingDays-1)//remainingDays)
                 local resource=catalog[k].resource
                 if resource then order.amount_total=math.min(order.amount_total,stock[resource]) end
                 local ok,err=pcall(reqscript('workorder').create_orders,{order},true)

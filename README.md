@@ -6,7 +6,13 @@ Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigi
 
 En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctrl+E), **Población** (Ctrl+P) y **Memoria** (Ctrl+O). También puedes pulsar los botones con el ratón. [Arte y equilibrio de la milicia](comuna_del_granito/documentacion/arte-y-equilibrio.md)
 
-## Novedades de la versión 0.11.0
+## Novedades de la versión 0.12.0
+
+Pulsa **Ctrl+G** para abrir la **Academia de Ciencias**. Elige una sala de reunión con mesa, designa al equipo y explora 18 investigaciones en seis ramas. Cada proyecto requiere tiempo de estudio y prototipos terminados. Los descubrimientos desbloquean automatizaciones y conjuntos de producción, pueden satisfacer demandas sindicales y cuentan para el quinquenio.
+
+[Guía del árbol tecnológico](comuna_del_granito/documentacion/academia.md) · [Pruebas de integración](comuna_del_granito/documentacion/pruebas-0.12.md)
+
+## Constitución, leyes y bienestar
 
 - Tras la independencia, convoca el **Congreso constituyente**. La ciudadanía elige entre cuatro modelos de gobierno. Propón, debate y deroga nueve leyes desde **Leyes** (Ctrl+I en Órdenes o Nobles).
 - En Ciudadanos, abre **Bienestar** (Ctrl+B) para detectar carencias, repartir dormitorios libres, conceder descansos y reponer ropa.
@@ -22,10 +28,10 @@ En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctr
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Probar la versión 0.11.0
+## Probar la versión 0.12.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Descarga el [ZIP de la versión 0.11.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.11.0/La-Comuna-del-Granito-0.11.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
+2. Descarga el [ZIP de la versión 0.12.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.12.0/La-Comuna-del-Granito-0.12.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Comuna** en la imprenta para presentar una candidatura.
@@ -34,13 +40,15 @@ En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctr
 
 Para automatizar la comida o la bebida, ve a **Secretaría → Reservas de cocinas y destilerías** o selecciona una cocina o destilería terminada, pulsa **Reservas**, elige una receta y escribe el mínimo. Por ejemplo, pide que se elabore vino enano al bajar de 50. También puedes seguir encargando trabajos a mano. [Guía de campaña y talleres](comuna_del_granito/README.md)
 
-Después de la independencia, la **Comisión Estatal de Planificación** permite aprobar objetivos quinquenales para ocho sectores, seguir la producción y las carencias y consultar el efecto del balance anual sobre los ciudadanos. Abre la comisión desde la secretaría o con `comuna plan`. [Guía de los planes quinquenales](comuna_del_granito/README.md#comisión-estatal-de-planificación)
+Después de la independencia, la **Comisión Estatal de Planificación** permite aprobar objetivos quinquenales para nueve sectores, seguir la producción y las carencias y consultar el efecto del balance anual sobre los ciudadanos. Abre la comisión desde la secretaría o con `comuna plan`. [Guía de los planes quinquenales](comuna_del_granito/README.md#comisión-estatal-de-planificación)
 
-## Cómo se ha probado la versión 0.11.0
+## Pruebas de la versión 0.12.0
 
-En una copia aislada de una fortaleza con siete ciudadanos se simuló la independencia. Se comprobó la convocatoria, el debate de siete días, la votación de la jornada protegida y la lectura del acta persistente. Se probó la asignación de un dormitorio real, la restauración de labores tras el descanso y el aplazamiento durante una excavación. Se completaron trabajos de procesado de plantas, tejido y confección de camisa. Para lana, pantalones y zapatos se verificó la aceptación de las órdenes por DFHack. Los demás modelos de voto y la derogación se comprobaron por simulación.
+En una copia aislada de Dwarf Fortress se terminaron nueve descubrimientos entre las seis ramas. Se comprobaron los pactos científicos, el registro de autores, los talleres y el recuento del quinquenio. [Resultados y límites de las pruebas](comuna_del_granito/documentacion/pruebas-0.12.md)
 
 ## Desarrollo
+
+Con Lua 5.3, `lua pruebas/ciencia.lua` recorre las 18 tecnologías y las seis recetas. `pruebas/integracion.lua` se ejecuta en DFHack con la fortaleza en pausa.
 
 Ejecuta `lua pruebas/constitucion.lua` para verificar debates, derogaciones, mayorías, mandatos y efectos sobre el plan. Con `lua pruebas/bienestar.lua` se prueban el reparto de vivienda, la protección de trabajos activos, los descansos y las órdenes textiles.
 

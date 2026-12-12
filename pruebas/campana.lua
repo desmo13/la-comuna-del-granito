@@ -68,7 +68,7 @@ local deps = {
     ['plugins.eventful']=hooks,
     ['repeat-util']={
         scheduleEvery=function(k, n, unit, fn)
-            if k==key..'/hornos' or k==key..'/paros' then return end
+            if k==key..'/ciencia' or k==key..'/turnos' or k==key..'/hornos' or k==key..'/paros' then return end
             assert(k == key and n == 1 and unit == 'days')
             day = fn
             fn()
@@ -100,6 +100,11 @@ end
 local api = {
     ['internal/comuna/comision']={attach=function() return {open=function() end,tick=function() end,close=function() end} end},
     ['internal/comuna/sindicatos']={attach=function() return {tick=function() end,enforce=function() end} end},
+    ['internal/comuna/ciencia']={},
+    ['internal/comuna/laboratorio']={attach=function(s)
+        s.science={done={}}
+        return {daily=function() end,tick=function() end,close=function() end}
+    end},
     ['internal/comuna/legislacion']={},
     ['internal/comuna/bienestar']={attach=function() return {tick=function() end} end},
     ['internal/comuna/fundicion']={attach=function() return {tick=function() end,close=function() end} end},

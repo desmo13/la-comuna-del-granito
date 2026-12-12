@@ -94,6 +94,9 @@ end
 function observe(p,s,day,ctx)
     if p and p.day>=day then return p end
     local scores,satisfaction,awareness=direction(s,ctx)
+    if p and ctx.science and ctx.science.hall and reqscript('internal/comuna/ciencia').favored(ctx.science,p.ideology) then
+        satisfaction=pct(satisfaction+4)
+    end
     if not p then
         p={scores=scores,satisfaction=satisfaction,awareness=awareness}
     else

@@ -9,6 +9,7 @@ sectors={
     {key='vivienda',name='Construcción y vivienda',unit='Construcciones terminadas y camas fabricadas',order='Cama de madera'},
     {key='sanidad',name='Sanidad',unit='Actos clínicos y tandas de material sanitario',order='Férula de madera'},
     {key='milicia',name='Producción militar',unit='Tandas de equipamiento militar',order='Carcaj de cuero'},
+    {key='ciencia',name='Ciencia y educación',unit='Descubrimientos de la Academia',order='Investigación en la Academia',manual=true},
 }
 priorities={'Baja','Media','Alta'}
 local function bounded(n,lo,hi) return math.max(lo,math.min(hi,n)) end
@@ -24,6 +25,7 @@ function approve(book,regime,day)
     for _,s in ipairs(sectors) do
         local g=book.draft[s.key]
         if not g or math.type(g.target)~='integer' or g.target<0 or g.target>99999
+            or s.manual and (g.auto or g.target>(book.remaining or 18))
             or math.type(g.priority)~='integer' or g.priority<1 or g.priority>3 then return false end
         any=any or g.target>0
     end

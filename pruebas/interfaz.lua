@@ -64,7 +64,7 @@ for name,widget in pairs(overlays) do
         end})
     end
 end
-for _,name in ipairs({'actas','secretario','politica','memoria','reservas'}) do assert(opened[name]) end
+for _,name in ipairs({'actas','secretario','politica','memoria','reservas','fundicion','sindicatos'}) do assert(opened[name]) end
 assert(not overlays.sala.attrs.visible() and not overlays.imprenta.attrs.visible())
 zone={type=87,location_id=-1}
 building={getType=function() return 1 end,getCustomType=function() return 2 end}

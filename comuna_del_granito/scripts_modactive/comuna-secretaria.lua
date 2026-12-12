@@ -12,6 +12,8 @@ local actions={
     politica={'P','Población'},
     memoria={'O','Memoria'},
     reservas={'R','Reservas'},
+    sindicatos={'Y','Sindicatos'},
+    fundicion={'U','Fundición automática'},
 }
 
 local function buttons(self,names)
@@ -51,21 +53,32 @@ PoblacionOverlay=defclass(PoblacionOverlay,overlay.OverlayWidget)
 PoblacionOverlay.ATTRS{
     desc=enc('Estado político desde la lista de ciudadanos.'),
     viewscreens={'dwarfmode/Info/CREATURES/CITIZEN'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=20,h=1},
+    default_pos={x=2,y=-5},frame={w=39,h=1},
 }
-function PoblacionOverlay:init() buttons(self,{'politica'}) end
+function PoblacionOverlay:init() buttons(self,{'politica','sindicatos'}) end
+
+FundicionOverlay=defclass(FundicionOverlay,overlay.OverlayWidget)
+FundicionOverlay.ATTRS{
+    desc=enc('Distribuye menas entre los hornos de fundición.'),
+    viewscreens={'dwarfmode/ViewSheets/BUILDING'},default_enabled=true,
+    default_pos={x=2,y=-5},frame={w=31,h=1},
+    visible=function()
+        return reqscript('internal/comuna/hornos_df').kind(dfhack.gui.getSelectedBuilding(true))~=nil
+    end,
+}
+function FundicionOverlay:init() buttons(self,{'fundicion'}) end
 
 SalaOverlay=defclass(SalaOverlay,overlay.OverlayWidget)
 SalaOverlay.ATTRS{
-    desc=enc('Casa de la Memoria desde una zona de reunión libre.'),
+    desc=enc('Memoria y sindicatos desde una zona de reunión libre.'),
     viewscreens={'dwarfmode/Zone/Some'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=18,h=1},
+    default_pos={x=2,y=-5},frame={w=37,h=1},
     visible=function()
         local zone=dfhack.gui.getSelectedCivZone(true)
         return zone and zone.type==df.civzone_type.MeetingHall and zone.location_id<0 or false
     end,
 }
-function SalaOverlay:init() buttons(self,{'memoria'}) end
+function SalaOverlay:init() buttons(self,{'memoria','sindicatos'}) end
 
 ImprentaOverlay=defclass(ImprentaOverlay,overlay.OverlayWidget)
 ImprentaOverlay.ATTRS{
@@ -83,7 +96,7 @@ function ImprentaOverlay:init() buttons(self,{'actas'}) end
 
 MemoriaOverlay=defclass(MemoriaOverlay,overlay.OverlayWidget)
 MemoriaOverlay.ATTRS{
-    desc=dfhack.utf2df('Identifica la Casa de la Memoria al seleccionar una sala dedicada.'),
+    desc=enc('Identifica la Casa de la Memoria y la sede sindical al seleccionar la sala.'),
     viewscreens={'dwarfmode/Zone/Some'},default_enabled=true,frame={w=1,h=1},
 }
 
@@ -95,8 +108,10 @@ function MemoriaOverlay:onRenderFrame()
     if not self.campaign or self.campaign.attached_site~=site.id then self.campaign=reqscript('comuna') end
     local state=self.campaign.state
     local halls=state and state.memoria and state.memoria.halls
-    if not halls or not halls[tostring(zone.id)] then return end
-    local tile=art.icon('memoria')
+    local union=state and state.unions and state.unions.hall
+    local emblem=union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
+    if not emblem then return end
+    local tile=art.icon(emblem)
     if not tile then return end
     local x,y=art.anchor(zone,self.anchor)
     if not x or not dfhack.maps.isTileVisible(x,y,zone.z) then return end
@@ -105,5 +120,5 @@ function MemoriaOverlay:onRenderFrame()
 end
 
 OVERLAY_WIDGETS={barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
-    sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay}
+    sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay,fundicion=FundicionOverlay}
 if not dfhack_flags.module then dfhack.run_script('comuna','secretario') end

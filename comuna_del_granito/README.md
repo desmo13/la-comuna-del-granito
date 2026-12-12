@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.9.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.10.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -15,8 +15,51 @@ Versión 0.9.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r
 | Población | Ctrl+P | Lista de ciudadanos |
 | Memoria | Ctrl+O | Zona de reunión libre. Una sala dedicada abre la ficha del homenajeado |
 | Reservas | Ctrl+R | Cocina o destilería terminada, órdenes y nobles |
+| Sindicatos | Ctrl+Y | Ciudadanos y zonas de reunión libres |
+| Fundición automática | Ctrl+U | Horno de fundición normal o de magma |
 
 Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destilerías**. Los talleres se distinguen por nombre, identificador y coordenadas. Al guardar un mínimo vuelves a la lista de recetas. Pulsa Esc para retroceder. Si tienes la barra oculta, abre el lanzador de DFHack con **Ctrl + Mayús + P** y ejecuta `comuna` o `comuna reservas`.
+
+## Carga de partidas
+
+Abre **Continuar** y pasa el ratón sobre una fila. En la selección de mundos se muestra el archivo más reciente del mundo. En la lista de partidas se consulta cada guardado por separado. Sin puntero se muestra la primera fila visible. El nombre de la carpeta identifica el archivo consultado.
+
+La fecha de guardado corresponde a la modificación de `world.sav` en la hora local del equipo. Copiar o restaurar el archivo puede cambiarla. La sesión registra cuándo se jugó en ese equipo, aunque se saliera sin guardar. Si falta el registro, el panel lo indica y calcula el tiempo desde el guardado. La versión solo se muestra si la Comuna estaba activa en la sesión registrada.
+
+DFHack carga `scripts_modinstalled/comuna-carga.lua` incluso en la pantalla de título. El historial local se guarda en `dfhack-config/mods/comuna_del_granito/sesiones.json`, separado por mundo y carpeta. Se actualiza al entrar al mapa, periódicamente durante la simulación y al salir. No viaja con el ZIP ni se escribe en la partida. Se puede desactivar el recuadro en `gui/overlay` buscando `comuna-carga.fechas`.
+
+## Casa de los Sindicatos
+
+Entra desde **Comuna**, **Secretaría**, la lista de ciudadanos o una zona de reunión. También puedes ejecutar `comuna sindicatos`. En **Establecer la sede sindical** puedes elegir una zona libre, trasladarla o retirarla. Al seleccionar la zona se dibuja su insignia. Una sede retirada recupera su antiguo nombre si el jugador no lo ha cambiado. Los templos, las tabernas y las salas dedicadas permanecen separados.
+
+Los consejos representan a mineros, metalúrgicos, agricultores, artesanos, constructores, transportistas, sanitarios y milicia. El censo diario combina la profesión y el trabajo observado en los últimos siete días. Un acarreo ocasional conserva la profesión especializada. El servicio militar tiene precedencia. Un adulto sin oficio ni actividad reconocible puede quedar sin afiliación.
+
+Cada consejo elige un representante cada 84 días y cubre las vacantes antes si hace falta. Los votantes consideran la cercanía política, la satisfacción y las habilidades de liderazgo y persuasión entre hasta ocho candidatos. El número de afiliados, su conciencia política, el respaldo electoral y la prioridad del sector determinan la influencia. Esta amplifica el efecto de los acuerdos y los incumplimientos en la satisfacción con el gobierno.
+
+La ficha incluye el reparto ideológico, el voto, la satisfacción, las carencias y los plazos. El estrés, las necesidades materiales, la prioridad del plan y las lesiones recientes influyen en las reivindicaciones. Se considera accidente probable una nueva herida sin atacante ni síndrome detectada durante una actividad laboral o al día siguiente. Es una estimación a partir de las observaciones del censo.
+
+| Decisión | Plazo y consecuencia |
+| --- | --- |
+| Atender la petición directamente | 12 días para resolverla. Aumenta la confianza si se cumple. |
+| Firmar un compromiso | 14 días. Mayor recompensa y mayor coste si se incumple. |
+| Negociar una prórroga | 28 días con una recompensa menor. Requiere al menos 30 puntos de satisfacción. |
+| Rechazar | El consejo adelanta el vencimiento al día siguiente. |
+
+El indicador exigido debe cumplirse tres días consecutivos. Según la petición, repón alimentos o bebidas, reduce el estrés, evita nuevas lesiones o recupera el bienestar. Un sector con meta y prioridad baja puede solicitar una subida a media desde el propio consejo. Las metas se conservan.
+
+El incumplimiento provoca tres días de huelga, o cinco si había un pacto. Se suspenden los trabajos pendientes que se pueden atribuir al sector. Los trabajadores ocupados terminan su tarea. Se mantienen los cuidados clínicos y el transporte de pacientes. En transporte solo se interrumpe el traslado ordinario al almacén. Al terminar el paro se reactivan los trabajos detenidos por el consejo. Las pausas previas del jugador se respetan.
+
+## Fundición automática
+
+1. Termina un horno de fundición normal o de magma y pulsa **Fundición automática**. También puedes ejecutar `comuna fundicion` con el horno seleccionado. Nombra un secretario para que valide los encargos.
+2. En **Minerales y reservas**, incluye o excluye menas y fija mínimos de 0 a 99999. En modo selección solo se usan las marcadas. El modo general incluye las nuevas menas que queden disponibles. En **Priorizar metales** elige los productos preferentes.
+3. Pulsa **Activar este horno**. El panel muestra existencias libres, menas pendientes, combustible, trabajos, órdenes y tandas terminadas. Vuelve a abrirlo o pulsa **Actualizar el informe** para consultar los cambios.
+
+Cada 600 ticks de simulación, los fundidores activos comparten un recuento de rocas y barras. Se descuentan las órdenes existentes, se excluyen artículos prohibidos, ocupados o inaccesibles y se respetan los almacenes enlazados. La reserva común es el mayor mínimo de los hornos activos para esa mena. Con 12 hematitas y dos mínimos de 4 y 7 quedan hasta cinco disponibles para el reparto. Un horno normal requiere combustible para la fundición ordinaria. Un horno de magma necesita calor bajo una abertura.
+
+El primer turno rota entre hornos. Cada horno libre recibe como máximo una tanda por revisión. Los cambios de configuración y la desactivación afectan a nuevos encargos. Puedes gestionar una orden ya emitida en el gestor habitual. La comisión cede el reparto de menas mientras haya fundidores automatizados. Cada tanda terminada cuenta una vez en Metalurgia, independientemente de las barras obtenidas.
+
+El catálogo lee los productos metálicos de `metal_ore`, incluidos los minerales de otros mods. También admite reacciones explícitas del horno que conviertan un único tipo de roca concreta en barras metálicas. Las aleaciones de varios reactivos, los catalizadores y las recetas ambiguas se dejan al jugador. Para los materiales externos se usa el nombre definido por su autor.
 
 ## Estado político de la población
 
@@ -30,7 +73,7 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta. Al abrir una campaña anterior con los scripts actualizados se crean las fichas a partir de la situación presente y se conservan el régimen, los mandatos y las votaciones registradas.
 
-**Para actualizar un mundo que ya tenía el mod**, haz una copia de seguridad de la partida. El ZIP actualiza la copia de `mods`. Un mundo anterior puede seguir usando su versión en `data/installed_mods`. Compruébalo con `lua print(dfhack.findScript('comuna'))` en esa fortaleza. Si sigue en una versión antigua, cierra el juego y conserva una copia de esa carpeta. Puedes actualizar los paneles copiando `scripts_modactive` y los PNG `instituciones.png` y `mapa_instituciones.png` de `graphics/images` a sus respectivas rutas en la versión activa. Evita mezclar los atlas de los talleres y la milicia con definiciones anteriores. Para probar todo el arte y el nuevo equilibrio de los objetos, crea un mundo con la versión 0.9.0. Se conservan las claves de guardado y los identificadores. [Cómo carga los scripts DFHack](https://docs.dfhack.org/en/stable/docs/Core.html#scripts-in-installed-mods)
+Para usar todas las funciones de la versión 0.10.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
 
 ## Secretaría del partido
 
@@ -50,7 +93,7 @@ Desde el embarque puedes **nombrar un titular provisional**. Si la fortaleza ya 
 Tras proclamar la independencia, abre **Secretaría del partido → Comisión Estatal de Planificación**. También puedes entrar desde el libro de actas o con `comuna plan`. Una fortaleza que ya era independiente puede preparar su primer plan al actualizar los scripts.
 
 1. Consulta las existencias antes de redactar el borrador. En **Elaborar un plan quinquenal**, fija una meta total y una prioridad baja, media o alta para cada sector. Una meta de cero permite seguir la producción sin exigir una cuota.
-2. Aprueba el borrador. Empiezan cinco ejercicios de 336 días completos. Por ejemplo, una meta de 50 tandas de bebida tiene hitos acumulados de 10, 20, 30, 40 y 50. Las prioridades ponderan la evaluación y dan preferencia al sector al repartir trabajo. Las metas y prioridades quedan fijadas al aprobarlas.
+2. Aprueba el borrador. Empiezan cinco ejercicios de 336 días completos. Por ejemplo, una meta de 50 tandas de bebida tiene hitos acumulados de 10, 20, 30, 40 y 50. Las prioridades ponderan la evaluación y dan preferencia al sector al repartir trabajo. Las metas quedan fijas. El consejo de un sector con prioridad baja puede solicitar que la subas a media.
 3. Entra en cada sector para activar o desactivar sus encargos automáticos. Cada día la comisión comprueba el avance, los talleres y las órdenes. Cede el turno a las reservas activas, las órdenes manuales y los trabajos pendientes de ese sector. Puede encargar tandas finitas en talleres distintos a la vez. Ante un taller compartido atiende primero la prioridad más alta y, a igual prioridad, el sector más rezagado. Una orden ya emitida sigue disponible en el gestor habitual.
 
 | Sector | Qué suma una unidad de producción | Encargo opcional |
@@ -99,7 +142,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.9.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.10.0 activa.
 
 ## Equipar a la milicia
 

@@ -126,7 +126,7 @@ function open(book,log,day,save,approve,refresh,back,readStock)
         rows[#rows+1]=row('Evolución económica anual',function() evolution(p,refresh) end)
     elseif book.draft then
         lines={'Borrador del siguiente quinquenio. Una meta de 0 deja el sector sin cuota.',
-            'Al aprobarlo quedan fijadas las metas y prioridades durante cinco años.'}
+            'Las metas quedan fijas. Un pacto sindical puede elevar una prioridad baja.'}
         for _,s in ipairs(model.sectors) do
             local g=book.draft[s.key]
             rows[#rows+1]=row(('%s · %d · %s'):format(s.name,g.target,model.priorities[g.priority]),

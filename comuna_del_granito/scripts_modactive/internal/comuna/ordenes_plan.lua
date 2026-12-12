@@ -70,7 +70,7 @@ function spec(key,stock,shops,reactions)
     return order
 end
 -- A igualdad de prioridad, atiende primero el sector más rezagado.
-function dispatch(plan,log,day,stock,reactions)
+function dispatch(plan,log,day,stock,reactions,managed)
     local y=model.year(plan,day)
     local waiting,status={},{}
     for _,s in ipairs(model.sectors) do
@@ -94,7 +94,8 @@ function dispatch(plan,log,day,stock,reactions)
     local remainingDays=336-(day-plan.start)%336
     for _,w in ipairs(waiting) do
         local k=w.key
-        if busy[k] then status[k]='Ya hay una orden, reserva o trabajo del sector'
+        if k=='metal' and managed then status[k]='El reparto de mena corresponde a los fundidores y al consejo'
+        elseif busy[k] then status[k]='Ya hay una orden, reserva o trabajo del sector'
         else
             local order,reason=spec(k,stock,shops,reactions)
             if not order then status[k]=reason

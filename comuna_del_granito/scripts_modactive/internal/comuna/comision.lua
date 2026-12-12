@@ -7,7 +7,7 @@ local ui=reqscript('internal/comuna/actas_plan')
 local eventful=require('plugins.eventful')
 local key='comuna_del_granito/diario_quinquenal'
 
-function attach(state,dayNumber,save,assess,announce)
+function attach(state,dayNumber,save,assess,announce,managed)
     local site=dfhack.world.getCurrentSite().id
     local controller={}
     local log,reactions
@@ -22,7 +22,7 @@ function attach(state,dayNumber,save,assess,announce)
         reactions=native.reactionMap()
         eventful.enableEvent(eventful.eventType.JOB_COMPLETED,0)
         eventful.onJobCompleted[key]=function(job)
-            if not present() then return end
+            if not present() or (job.completion_timer or 0)>0 then return end
             local day=dayNumber()
             local tick=df.global.cur_year*403200+df.global.cur_year_tick
             if model.count(plan,log,day,tick,job.id,native.sector(job,reactions)) then flush() end
@@ -60,7 +60,7 @@ function attach(state,dayNumber,save,assess,announce)
         if day<=log.lastDay or y<1 then return end
         local stock=native.stocks()
         model.sample(p,log,day,stock)
-        log.status=orders.dispatch(p,log,day,stock,reactions)
+        log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed())
         flush()
     end
     function controller.open(back)

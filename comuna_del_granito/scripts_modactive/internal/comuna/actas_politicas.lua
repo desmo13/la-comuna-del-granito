@@ -33,7 +33,8 @@ local function sheet(v,name,back)
     if s.badLabel then table.insert(lines,'Experiencia desfavorable: '..s.badLabel..'.') end
     if s.lossLabel then table.insert(lines,'Recuerdo adverso: '..s.lossLabel..'.') end
     if p.last_event then
-        local label=p.last_event=='balance_plan' and 'Evaluación económica anual' or model.eventNames[p.last_event]
+        local label=p.last_event=='balance_plan' and 'Evaluación económica anual'
+            or p.last_event=='consejo' and 'Resolución del consejo obrero' or model.eventNames[p.last_event]
         table.insert(lines,('Hecho político reciente: %s.'):format(label))
         table.insert(lines,('Cambio de satisfacción en aquel momento: %+.1f.'):format(p.event_effect))
     end

@@ -11,6 +11,8 @@ local politicalBook = reqscript('internal/comuna/actas_politicas')
 local commission = reqscript('internal/comuna/comision')
 local planModel = reqscript('internal/comuna/quinquenio')
 local economy = reqscript('internal/comuna/economia_df')
+local unions = reqscript('internal/comuna/sindicatos')
+local smelters = reqscript('internal/comuna/fundicion')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
 local dialogs = require('gui.dialogs')
@@ -58,8 +60,9 @@ end
 
 local function updateCalendar()
     cargo.rename()
-    if planner then planner.tick() end
     local roll = voters()
+    council.tick(roll)
+    if planner then planner.tick() end
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()
         announce('La corona exige publicar su edicto sobre la cerveza. Abre «comuna» en DFHack.')
@@ -99,13 +102,17 @@ local function attach()
     if not current or attached_site == current.id then return end
     state = dfhack.persistent.getSiteData(key, campaign.newCampaign())
     attached_site = current.id
+    council=unions.attach(state,dayNumber,save,announce)
+    foundry=smelters.attach(state,dayNumber)
     planner=commission.attach(state,dayNumber,save,function(plan,report,day)
         population.census(state,day,function() end,'balance_plan',function(p,u)
             return planModel.impact(p,economy.occupation(u),report,plan)
         end)
-    end,announce)
+    end,announce,foundry.managed)
     eventful.onReactionComplete[key] = printed
     repeatutil.scheduleEvery(key, 1, 'days', updateCalendar)
+    repeatutil.scheduleEvery(key..'/hornos',600,'ticks',foundry.tick)
+    repeatutil.scheduleEvery(key..'/paros',100,'ticks',council.enforce)
 end
 
 dfhack.onStateChange[key] = function(change)
@@ -113,6 +120,10 @@ dfhack.onStateChange[key] = function(change)
         attach()
     elseif change == SC_MAP_UNLOADED or change == SC_WORLD_UNLOADED then
         repeatutil.cancel(key)
+        repeatutil.cancel(key..'/hornos')
+        repeatutil.cancel(key..'/paros')
+        if foundry then foundry.close();foundry=nil end
+        council=nil
         if planner then planner.close(); planner=nil end
         eventful.onReactionComplete[key] = nil
         state, attached_site = nil, nil
@@ -288,6 +299,7 @@ local function assembly()
     if independent then add('Comisión Estatal de Planificación',function() planner.open(assembly) end) end
     add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(assembly) end)
     add('Estado político de la población', function() politicalBook.open(voters,assembly) end)
+    add('Casa de los Sindicatos',function() council.open(assembly) end)
     add('Casa de la Memoria', function() memoria.open(state,save,assembly) end)
     if campaign.inquiryStatus(state) ~= 'unavailable' then
         add('Congreso del partido', function() partyCongress(assembly) end)
@@ -323,7 +335,14 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...) == 'plan' then
+if (...) == 'sindicatos' then
+    updateCalendar()
+    council.open(assembly)
+elseif (...) == 'fundicion' then
+    local b=dfhack.gui.getSelectedBuilding(true)
+    if not b then qerror(enc('Selecciona un horno de fundición.')) end
+    foundry.open(b.id,function() end)
+elseif (...) == 'plan' then
     if state.regime~='commune' then qerror(enc('La comisión se constituye tras proclamar la independencia.')) end
     planner.open(assembly)
 elseif (...) == 'reservas' then

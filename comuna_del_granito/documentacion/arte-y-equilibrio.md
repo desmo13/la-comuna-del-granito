@@ -15,7 +15,7 @@ La imprenta se reconoce por el papel claro entre los montantes. El arsenal lleva
 | Casa de la Memoria | Sala con nombre | Busto en el panel y sobre la sala dedicada al seleccionarla |
 | Comisión Estatal de Planificación | Panel de texto | Mesa de planos en la cabecera |
 
-Las estatuas siguen siendo retratos históricos de Dwarf Fortress. El busto indica la dedicatoria de la zona aunque todavía falte la estatua. El distintivo es temporal y deja libre el mapa al salir de la selección. Los talleres comunes, bebidas y demás bienes del juego siguen teniendo su aspecto habitual. Las imágenes de Sindicatos, Archivo y Tribunal quedan disponibles para futuras instituciones.
+Las estatuas siguen siendo retratos históricos de Dwarf Fortress. El busto indica la dedicatoria de la zona aunque todavía falte la estatua. El distintivo es temporal y deja libre el mapa al salir de la selección. Los talleres comunes, bebidas y demás bienes del juego siguen teniendo su aspecto habitual. Desde la versión 0.10.0 la Casa de los Sindicatos usa su distintivo en el panel y en la sede elegida. Archivo y Tribunal quedan disponibles para futuras instituciones.
 
 ## Cómo ampliar los gráficos
 

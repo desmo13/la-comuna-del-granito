@@ -68,11 +68,12 @@ local deps = {
     ['plugins.eventful']=hooks,
     ['repeat-util']={
         scheduleEvery=function(k, n, unit, fn)
+            if k==key..'/hornos' or k==key..'/paros' then return end
             assert(k == key and n == 1 and unit == 'days')
             day = fn
             fn()
         end,
-        cancel=function(k) assert(k == key) day = nil end,
+        cancel=function(k) if k==key then day=nil end end,
     },
     ['gui.dialogs']={
         showListPrompt=function(title, text, color, rows, selectRow)
@@ -98,6 +99,8 @@ function pop.signals(u)
 end
 local api = {
     ['internal/comuna/comision']={attach=function() return {open=function() end,tick=function() end,close=function() end} end},
+    ['internal/comuna/sindicatos']={attach=function() return {tick=function() end,enforce=function() end} end},
+    ['internal/comuna/fundicion']={attach=function() return {tick=function() end,close=function() end} end},
     ['internal/comuna/quinquenio']={},['internal/comuna/economia_df']={},
     ['internal/comuna/campaign']=campaign,
     ['internal/comuna/cargo']={rename=function() end, holder=function() return df.unit.find(appointed[currentSite]) end, appoint=function(u)

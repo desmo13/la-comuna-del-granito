@@ -29,8 +29,9 @@ function reactionMap()
                     local mat=dfhack.matinfo.decode(p.mat_type,p.mat_index)
                     if mat and mat.material.flags.IS_METAL then sector='metal' end
                 elseif clothing[name] then sector=wearable(p.item_type,p.item_subtype) end
-                map[r.code]=sector or 'industria'
-                break
+                -- Una reacción externa puede enumerar escoria antes que las barras.
+                if sector=='metal' then map[r.code]=sector;break end
+                map[r.code]=map[r.code] or sector or 'industria'
             end
         end
     end
@@ -71,7 +72,7 @@ local function available(item)
     return not (f.forbid or f.dump or f.trader or f.garbage_collect or f.removed or f.rotten or f.on_fire
         or f.in_building or f.construction or f.owned or f.hostile or f.in_job)
 end
-local function accessible(item)
+function accessible(item)
     while item do
         if not available(item) or dfhack.items.getHolderUnit(item) then return false end
         local container=dfhack.items.getContainer(item)

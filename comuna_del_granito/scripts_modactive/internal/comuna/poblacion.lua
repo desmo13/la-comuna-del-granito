@@ -96,8 +96,11 @@ function census(state,day,save,event,assessment)
             end
             if apply and assessment then
                 local previous=p.satisfaction
-                p.satisfaction=math.max(0,math.min(100,previous+assessment(p,unit)))
-                p.last_event,p.event_day,p.event_effect=event,day,p.satisfaction-previous
+                local change=assessment(p,unit)
+                if change then
+                    p.satisfaction=math.max(0,math.min(100,previous+change))
+                    p.last_event,p.event_day,p.event_effect=event,day,p.satisfaction-previous
+                end
             elseif apply then model.react(p,event,day) end
             if observe or apply then
                 data.profiles[key]=profileFormat(p,false)

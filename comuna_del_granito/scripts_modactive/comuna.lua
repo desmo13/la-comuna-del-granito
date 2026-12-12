@@ -286,6 +286,7 @@ local function assembly()
     end
     add('Secretaría del partido', function() supplies.panel(state,chooseCitizen,assembly,planner.open) end)
     if independent then add('Comisión Estatal de Planificación',function() planner.open(assembly) end) end
+    add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(assembly) end)
     add('Estado político de la población', function() politicalBook.open(voters,assembly) end)
     add('Casa de la Memoria', function() memoria.open(state,save,assembly) end)
     if campaign.inquiryStatus(state) ~= 'unavailable' then
@@ -325,11 +326,13 @@ if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito a
 if (...) == 'plan' then
     if state.regime~='commune' then qerror(enc('La comisión se constituye tras proclamar la independencia.')) end
     planner.open(assembly)
+elseif (...) == 'reservas' then
+    reqscript('comuna-reservas').chooseWorkshop(assembly)
 elseif (...) == 'politica' then
     politicalBook.open(voters,assembly)
 elseif (...) == 'memoria' then
     updateCalendar()
-    memoria.open(state,save,assembly)
+    memoria.open(state,save,assembly,dfhack.gui.getSelectedCivZone(true))
 elseif (...) == 'secretario' then
     updateCalendar()
     supplies.panel(state,chooseCitizen,assembly,planner.open)

@@ -39,6 +39,7 @@ local dialogs={showListPrompt=function(_,body,_,rows) last={body=body,rows=rows}
     showMessage=function(_,body,_,back) last={body=body,back=back} end}
 local assigned={histfig=12,histfig2=-1}
 local services={
+    ['internal/comuna/graficos']={heading=function(_,text) return text end},
     ['internal/comuna/cargo']={manager=function() return {id=8},{id=7},assigned end},
     workorder={create_orders=function(specs)
         local s=specs[1]
@@ -92,6 +93,10 @@ df.global.cur_year=101
 open(); press('Domas Caliza'); press('Dedicar una sala'); press('Casa de la Memoria de Urist'); last.yes()
 assert(zones[1].name=='Casa de la Memoria de Domas Caliza' and last.body:find('Retrato instalado'))
 assert(state.memoria.halls['4'].year==101 and state.memoria.halls['4'].figure==12)
+env.open(state,function() end,function() end,zones[1])
+assert(last.body:find('Homenaje a Domas Caliza'))
+press('Volver a los dirigentes')
+assert(#last.rows==2)
 table.remove(zones,1)
 open(); press('Domas Caliza'); assert(not last.body:find('Retrato instalado'))
 print('OK: dirigentes locales, encargo histórico, cancelación, dedicatorias, retrato correcto y zona eliminada.')

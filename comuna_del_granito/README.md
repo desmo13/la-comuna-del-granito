@@ -1,12 +1,22 @@
 # La Comuna del Granito
 
-Versión 0.8.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.9.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
 1. Extrae el ZIP de la versión en la carpeta `mods` de Dwarf Fortress. Si usas **Code → Download ZIP** de GitHub, abre la carpeta del repositorio extraído y copia la subcarpeta `comuna_del_granito` dentro de `mods`. El archivo debe quedar en `Dwarf Fortress\mods\comuna_del_granito\info.txt`.
 2. Al crear un **mundo nuevo**, abre **Mods**, activa **La Comuna del Granito** y colócalo después de los módulos del juego base. Embarca con una civilización enana.
-3. En la fortaleza, abre el lanzador de DFHack con **Ctrl + Mayús + P**, escribe `comuna` y pulsa Entrar. El libro de actas muestra el estado de la colonia y las decisiones disponibles.
+3. En el mapa de la fortaleza, pulsa **Comuna** para abrir el libro de actas. Los botones admiten clic y teclado. Para mover u ocultar la barra, abre `gui/overlay` en DFHack y busca `comuna-secretaria.barra`.
+
+| Acceso | Tecla | También aparece en |
+| --- | --- | --- |
+| Comuna | Ctrl+L | Imprenta obrera |
+| Secretaría | Ctrl+E | Órdenes de trabajo y nobles |
+| Población | Ctrl+P | Lista de ciudadanos |
+| Memoria | Ctrl+O | Zona de reunión libre. Una sala dedicada abre la ficha del homenajeado |
+| Reservas | Ctrl+R | Cocina o destilería terminada, órdenes y nobles |
+
+Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destilerías**. Los talleres se distinguen por nombre, identificador y coordenadas. Al guardar un mínimo vuelves a la lista de recetas. Pulsa Esc para retroceder. Si tienes la barra oculta, abre el lanzador de DFHack con **Ctrl + Mayús + P** y ejecuta `comuna` o `comuna reservas`.
 
 ## Estado político de la población
 
@@ -20,11 +30,11 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta. Al abrir una campaña anterior con los scripts actualizados se crean las fichas a partir de la situación presente y se conservan el régimen, los mandatos y las votaciones registradas.
 
-**Para actualizar un mundo que ya tenía el mod**, si el libro sigue mostrando la versión antigua, ejecuta `lua print(dfhack.findScript('comuna'))` con esa fortaleza abierta. Localiza la carpeta `scripts_modactive` que contiene el archivo indicado. Cierra el juego, copia ahí el contenido de `scripts_modactive` del ZIP y vuelve a cargar la fortaleza. Esta actualización económica y política solo necesita los scripts. DFHack carga los scripts de la versión activa en cada mundo. [Guía de DFHack](https://docs.dfhack.org/en/stable/docs/Core.html#scripts-in-installed-mods)
+**Para actualizar un mundo que ya tenía el mod**, haz una copia de seguridad de la partida. El ZIP actualiza la copia de `mods`. Un mundo anterior puede seguir usando su versión en `data/installed_mods`. Compruébalo con `lua print(dfhack.findScript('comuna'))` en esa fortaleza. Si sigue en una versión antigua, cierra el juego y conserva una copia de esa carpeta. Puedes actualizar los paneles copiando `scripts_modactive` y los PNG `instituciones.png` y `mapa_instituciones.png` de `graphics/images` a sus respectivas rutas en la versión activa. Evita mezclar los atlas de los talleres y la milicia con definiciones anteriores. Para probar todo el arte y el nuevo equilibrio de los objetos, crea un mundo con la versión 0.9.0. Se conservan las claves de guardado y los identificadores. [Cómo carga los scripts DFHack](https://docs.dfhack.org/en/stable/docs/Core.html#scripts-in-installed-mods)
 
 ## Secretaría del partido
 
-Abre **Órdenes de trabajo** o **Nobles y administradores** y pulsa **Secretaría** o **Ctrl + G**. También puedes ejecutar `comuna secretario` desde el lanzador de DFHack o entrar por el libro de actas.
+Abre **Órdenes de trabajo** o **Nobles y administradores** y pulsa **Secretaría** o **Ctrl + E**. También puedes ejecutar `comuna secretario` desde el lanzador de DFHack o entrar por el libro de actas.
 
 Desde el embarque puedes **nombrar un titular provisional**. Si la fortaleza ya tiene gerente, esa persona ocupa la secretaría. Después de imprimir la primera hoja, el **Congreso del partido** puede ratificar al titular o elegir a otra persona por cuatro estaciones. Si la candidatura pierde, el provisional sigue en el cargo. Cuando termina el mandato, el titular que siga disponible queda en funciones. Las órdenes y las reservas pertenecen a la fortaleza y se conservan al cambiar de secretario.
 
@@ -89,7 +99,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.8.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.9.0 activa.
 
 ## Equipar a la milicia
 
@@ -99,4 +109,4 @@ Construye el **Arsenal de la milicia** con dos bloques y un mecanismo. En su lis
 
 La independencia pertenece a la campaña. La civilización de origen sigue gestionando las relaciones del mapa mundial, las caravanas y la migración. El agente pertenece a la campaña y la secretaría ocupa el puesto de producción del juego. La interfaz propia, los nombres de los objetos, las acciones y esta guía están en castellano. El idioma de los menús generales depende de tu instalación del juego y de DFHack.
 
-El arsenal, el fusil y los cartuchos tienen gráficos propios. La imprenta y las hojas usan referencias a gráficos de tu instalación del juego.
+La imprenta y el arsenal tienen imágenes propias de obra y taller terminado. También se han renovado la hoja impresa, el fusil, los cartuchos y los distintivos de las instituciones. [Muestrario, guía gráfica y equilibrio de la milicia](documentacion/arte-y-equilibrio.md)

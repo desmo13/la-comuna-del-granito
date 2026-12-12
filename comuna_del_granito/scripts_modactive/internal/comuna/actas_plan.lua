@@ -1,13 +1,16 @@
 -- Paneles de consulta y edición de la Comisión Estatal de Planificación.
 --@ module=true
 local model=reqscript('internal/comuna/quinquenio')
+local art=reqscript('internal/comuna/graficos')
 local dialogs=require('gui.dialogs')
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
 local title='Comisión Estatal de Planificación'
 local function row(text,action) return {text=enc(text),on_select=action} end
 local function menu(name,body,rows,back)
     rows[#rows+1]=row('Volver',back)
-    dialogs.showListPrompt(enc(name),enc(body),COLOR_WHITE,rows,nil,back)
+    local label=enc(body)
+    if name==title then label=art.heading('comision',label) end
+    dialogs.showListPrompt(enc(name),label,COLOR_WHITE,rows,nil,back)
 end
 local function show(name,body,back) dialogs.showMessage(enc(name),enc(body),COLOR_WHITE,back) end
 local function rate(n,goal)

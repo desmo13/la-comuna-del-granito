@@ -3,6 +3,7 @@
 
 local dialogs = require('gui.dialogs')
 local cargo = reqscript('internal/comuna/cargo')
+local art = reqscript('internal/comuna/graficos')
 local enc, utf = dfhack.utf2df, dfhack.df2utf
 local title = 'Casa de la Memoria'
 
@@ -101,7 +102,7 @@ local function row(label, action)
 end
 
 local function message(text, back)
-    dialogs.showMessage(title,enc(text),COLOR_WHITE,back)
+    dialogs.showMessage(title,art.heading('memoria',enc(text)),COLOR_WHITE,back)
 end
 
 local function chooseRoom(data, leader, nameOfLeader, save, back)
@@ -165,14 +166,20 @@ local function portrait(data, leader, save, back)
     end
     table.insert(choices,row('Dedicar una sala a este dirigente',function() chooseRoom(data,leader,name,save,refresh) end))
     table.insert(choices,row('Volver a los dirigentes',back))
-    dialogs.showListPrompt(title,enc(table.concat(lines,'\n')),COLOR_WHITE,choices,nil,back)
+    for i,line in ipairs(lines) do lines[i]=(line:gsub('[^\n]+',enc)) end
+    dialogs.showListPrompt(title,art.heading('memoria',table.concat(lines,'\n')),COLOR_WHITE,choices,nil,back)
 end
 
-function open(state,save,leave)
+function open(state,save,leave,selected)
     local data = archive(state,save)
     local _,_,a = cargo.manager()
     local choices = {}
     local function refresh() open(state,save,leave) end
+    local hall=meeting(selected) and data.halls[tostring(selected.id)]
+    local owner=hall and data.leaders[tostring(hall.figure)]
+    if owner and df.historical_figure.find(owner.id) then
+        return portrait(data,owner,save,refresh)
+    end
     for _,leader in pairs(data.leaders) do
         local fig = df.historical_figure.find(leader.id)
         if fig then
@@ -182,5 +189,5 @@ function open(state,save,leave)
     end
     if #choices == 0 then return message('Aún no consta ningún dirigente. Nombra al secretario provisional desde Secretaría del partido.',leave) end
     table.sort(choices,function(a,b) return a.text < b.text end)
-    dialogs.showListPrompt(title,enc('Elige a quién rendirá homenaje la fortaleza.'),COLOR_WHITE,choices,nil,leave)
+    dialogs.showListPrompt(title,art.heading('memoria',enc('Elige a quién rendirá homenaje la fortaleza.')),COLOR_WHITE,choices,nil,leave)
 end

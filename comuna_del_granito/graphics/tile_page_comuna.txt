@@ -5,4 +5,9 @@ tile_page_comuna
 [TILE_PAGE:COMUNA_MILICIA]
     [FILE:images/milicia.png]
     [TILE_DIM:32:32]
-    [PAGE_DIM:4:2]
+    [PAGE_DIM_PIXELS:96:32]
+
+[TILE_PAGE:COMUNA_TALLERES]
+    [FILE:images/talleres.png]
+    [TILE_DIM:32:32]
+    [PAGE_DIM_PIXELS:160:64]

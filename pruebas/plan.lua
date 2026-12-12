@@ -171,6 +171,7 @@ print('OK: independencia, recarga, aislamiento, evaluación única, ejercicios s
 -- Abrir el archivo desde la interfaz, editar el borrador y consultar ambos tipos de balance.
 local page
 dfhack.utf2df=function(s) return s end
+modules.graficos={heading=function(_,text) return text end}
 local ui=loadModule('actas_plan',{require=function()
     return {showListPrompt=function(t,b,_,rows) page={title=t,body=b,rows=rows} end,
         showMessage=function(t,b,_,back) page={title=t,body=b,back=back} end,

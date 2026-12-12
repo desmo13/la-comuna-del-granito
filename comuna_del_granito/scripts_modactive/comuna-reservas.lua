@@ -4,7 +4,7 @@
 local dialogs = require('gui.dialogs')
 local widgets = require('gui.widgets')
 local overlay = require('plugins.overlay')
-local enc = dfhack.utf2df
+local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
 local key = 'comuna_del_granito/reservas'
 
 local recipes = {
@@ -105,11 +105,11 @@ local function stockCondition(orderId, id, recipe)
     end
 end
 
-local function message(text)
-    dialogs.showMessage('Reservas del taller', enc(text), COLOR_WHITE)
+local function message(text,back)
+    dialogs.showMessage('Reservas del taller', enc(text), COLOR_WHITE,back)
 end
 
-local function saveRule(site, id, kind, recipe, minimum)
+local function saveRule(site, id, kind, recipe, minimum,back)
     if siteId() ~= site or workshopKind(df.building.find(id)) ~= kind then
         message('Este taller ya no está disponible.')
         return
@@ -119,7 +119,7 @@ local function saveRule(site, id, kind, recipe, minimum)
     local code = recipeKey(recipe)
     local condition, changed = stockCondition(rules[code], id, recipe)
     if changed then
-        message('La orden se ha modificado en el gestor. Puedes editarla allí o borrarla para crear otra aquí.')
+        message('La orden se ha modificado en el gestor. Puedes editarla allí o borrarla para crear otra aquí.',back)
         return
     elseif condition then
         condition.compare_val = minimum
@@ -133,10 +133,10 @@ local function saveRule(site, id, kind, recipe, minimum)
     end
     message(minimum == 0 and 'Reserva desactivada. Una tanda ya encargada puede terminar.'
         or ('Reserva guardada. El taller encargará ' .. recipe.name:lower()
-            .. ' cuando las existencias bajen de ' .. minimum .. '.'))
+            .. ' cuando las existencias bajen de ' .. minimum .. '.'),back)
 end
 
-local function askMinimum(site, id, kind, recipe, current)
+local function askMinimum(site, id, kind, recipe, current,back)
     local stock = recipe.ingredients and 'todos los platos preparados'
         or productMaterial(recipe) and recipe.name:lower() or 'todas las bebidas'
     local prompt = ('Existencias de %s.\nMínimo de 1 a 99999. Escribe 0 para desactivar.'):format(stock)
@@ -148,21 +148,27 @@ local function askMinimum(site, id, kind, recipe, current)
                 ask('Introduce un número entero entre 0 y 99999.\n' .. prompt, '')
                 return
             end
-            saveRule(site, id, kind, recipe, minimum)
-        end)
+            saveRule(site, id, kind, recipe, minimum,back)
+        end,back)
     end
     ask(prompt, current and tostring(current) or '')
 end
 
-local function openPanel()
+local function openPanel(building,back)
     local site = siteId()
-    local b = site and dfhack.gui.getSelectedBuilding(true)
+    local b = site and (building or dfhack.gui.getSelectedBuilding(true))
     local kind = workshopKind(b)
     if not kind then
         message('Selecciona una cocina o una destilería terminada.')
         return
     end
     local id = b.id
+    local function refresh()
+        if siteId()~=site then return end
+        local live=df.building.find(id)
+        if workshopKind(live)==kind then openPanel(live,back)
+        elseif back then back() end
+    end
     local data = dfhack.persistent.getSiteData(key, {})
     local rules = data[tostring(id)] or {}
     local available = {}
@@ -174,13 +180,39 @@ local function openPanel()
             local minimum = condition and condition.compare_val
             local status = changed and 'ver gestor' or minimum and minimum > 0 and ('mínimo ' .. minimum) or 'desactivada'
             table.insert(choices, {text=enc(recipe.name .. '  (' .. status .. ')'), on_select=function()
-                if changed then message('Esta orden se ha modificado. Revísala en el gestor de órdenes.')
-                else askMinimum(site, id, kind, recipe, minimum) end
+                if changed then message('Esta orden se ha modificado. Revísala en el gestor de órdenes.',refresh)
+                else askMinimum(site, id, kind, recipe, minimum,refresh) end
             end})
         end
     end
     dialogs.showListPrompt(enc(kind == 'Kitchen' and 'Reservas de cocina' or 'Reservas de destilería'),
-        enc('Elige la receta que quieres reponer.'), COLOR_WHITE, choices)
+        enc(('Taller %d. Elige la receta que quieres reponer.'):format(id)), COLOR_WHITE, choices,nil,back)
+end
+
+function chooseWorkshop(back)
+    local site=siteId()
+    if not site then return end
+    local function refresh() chooseWorkshop(back) end
+    local choices={}
+    for _,building in ipairs(df.global.world.buildings.all) do
+        local kind=workshopKind(building)
+        if kind then
+            local id=building.id
+            local label=kind=='Kitchen' and 'Cocina' or 'Destilería'
+            if building.name and building.name~='' then label=label..' · '..dfhack.df2utf(building.name) end
+            local text=('%s #%d   (x %d, y %d, z %d)'):format(label,id,building.centerx,building.centery,building.z)
+            table.insert(choices,{text=enc(text),on_select=function()
+                if siteId()~=site then return end
+                local live=df.building.find(id)
+                if workshopKind(live)~=kind then return message('El taller ya no está disponible.',refresh) end
+                openPanel(live,refresh)
+            end})
+        end
+    end
+    if #choices==0 then return message('Termina una cocina o destilería para configurar sus reservas.',back) end
+    table.sort(choices,function(a,b) return a.text<b.text end)
+    dialogs.showListPrompt('Reservas de talleres',enc('Elige dónde reponer comida o bebida.'),
+        COLOR_WHITE,choices,nil,back,nil,#choices>8)
 end
 
 ReservasOverlay = defclass(ReservasOverlay, overlay.OverlayWidget)
@@ -193,7 +225,7 @@ ReservasOverlay.ATTRS {
 
 function ReservasOverlay:init()
     self:addviews{widgets.BannerPanel{frame={l=0, r=0, h=1}, subviews={
-        widgets.HotkeyLabel{frame={l=1}, key='CUSTOM_CTRL_R', label='Reservas', on_activate=openPanel},
+        widgets.HotkeyLabel{frame={l=1}, key='CUSTOM_CTRL_R', label='Reservas', on_activate=function() openPanel() end},
     }}}
 end
 

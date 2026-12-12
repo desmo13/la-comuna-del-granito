@@ -1,0 +1,74 @@
+-- Ejecutar con Lua 5.3 desde la raíz del proyecto.
+local base='comuna_del_granito/scripts_modactive/'
+local graphics,loads,zone,building=true,0
+local opened={}
+local function identity(v) return v end
+local modules={
+    ['gui.widgets']={BannerPanel=identity,HotkeyLabel=identity},
+    ['gui.dwarfmode']={},['plugins.overlay']={OverlayWidget={}},
+    ['script-manager']={getModSourcePath=function() return 'mod/' end},
+}
+local env=setmetatable({
+    require=function(k) return assert(modules[k]) end,
+    reqscript=function(k) return assert(modules[k]) end,
+    dfhack_flags={module=true},
+    defclass=function()
+        local class={}
+        class.ATTRS=function(attrs) class.attrs=attrs end
+        return class
+    end,
+    df={civzone_type={MeetingHall=87},building_type={Workshop=1},
+        building_def_workshopst={find=function() return {code='COMUNA_IMPRENTA'} end}},
+    dfhack={utf2df=function(s) return (s:gsub('[\128-\191]','')) end,
+        run_script=function(name,action) assert(name=='comuna');opened[action]=true end,
+        gui={getSelectedCivZone=function() return zone end,getSelectedBuilding=function() return building end},
+        screen={inGraphicsMode=function() return graphics end},
+        buildings={containsTile=function(_,x,y) return x==1 and y==2 end},
+        textures={
+            loadTileset=function(file,w,h)
+                assert(file=='mod/graphics/images/'..(w==32 and 'mapa_' or '')..'instituciones.png')
+                loads=loads+1
+                local handles={}
+                for i=1,160*32//w//h do handles[i]=i end
+                return handles
+            end,
+            getTexposByHandle=identity,
+        },
+    },
+},{__index=_G})
+local function load(name) assert(loadfile(base..name..'.lua','t',env))() end
+load('internal/comuna/graficos')
+modules['internal/comuna/graficos']=env
+assert(env.icon('memoria')==1 and env.icon('tribunal')==5)
+local t=env.heading('comision','Primero\nSegundo')
+assert(t[1].tile==5 and t[6].tile==25 and t[9].tile==28 and t[10]=='  Segundo')
+assert(loads==2)
+graphics=false
+assert(env.heading('memoria','Texto')=='Texto' and not env.icon('memoria'))
+graphics=true
+local x,y=env.anchor({centerx=2,centery=2,x1=1,x2=3,y1=1,y2=3})
+assert(x==1 and y==2)
+load('comuna-secretaria')
+local overlays=env.OVERLAY_WIDGETS
+for name,widget in pairs(overlays) do
+    local attrs=widget.attrs
+    assert(attrs.default_enabled and #attrs.viewscreens>0)
+    if name~='memoria' then
+        local keys={}
+        widget.init({addviews=function(_,panels)
+            for _,button in ipairs(panels[1].subviews) do
+                assert(not keys[button.key] and button.frame.l+button.frame.w<=attrs.frame.w)
+                keys[button.key]=true
+                button.on_activate()
+            end
+        end})
+    end
+end
+for _,name in ipairs({'actas','secretario','politica','memoria','reservas'}) do assert(opened[name]) end
+assert(not overlays.sala.attrs.visible() and not overlays.imprenta.attrs.visible())
+zone={type=87,location_id=-1}
+building={getType=function() return 1 end,getCustomType=function() return 2 end}
+assert(overlays.sala.attrs.visible() and overlays.imprenta.attrs.visible())
+zone.location_id=5
+assert(not overlays.sala.attrs.visible())
+print('OK: accesos, zonas, distintivos, salas irregulares y modo clásico.')

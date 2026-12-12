@@ -1,24 +1,109 @@
--- Abre la secretaría desde la pantalla de órdenes o la de nobles.
+-- Accesos de la Comuna en Fortaleza y en los paneles nativos.
 --@ module=true
+local overlay=require('plugins.overlay')
+local widgets=require('gui.widgets')
+local art=reqscript('internal/comuna/graficos')
+local guidm=require('gui.dwarfmode')
+local enc=dfhack.utf2df
 
-local overlay = require('plugins.overlay')
-local widgets = require('gui.widgets')
-local function openPanel()
-    dfhack.run_script('comuna','secretario')
-end
-
-SecretariaOverlay = defclass(SecretariaOverlay, overlay.OverlayWidget)
-SecretariaOverlay.ATTRS {
-    desc=dfhack.utf2df('Abre la secretaría del partido.'),
-    default_enabled=true, default_pos={x=2,y=-5}, frame={w=23,h=1},
-    viewscreens={'dwarfmode/Info/WORK_ORDERS/Default','dwarfmode/Info/ADMINISTRATORS/Default'},
+local actions={
+    actas={'L','Comuna'},
+    secretario={'E','Secretaría'},
+    politica={'P','Población'},
+    memoria={'O','Memoria'},
+    reservas={'R','Reservas'},
 }
 
-function SecretariaOverlay:init()
-    self:addviews{widgets.BannerPanel{frame={l=0,r=0,h=1},subviews={
-        widgets.HotkeyLabel{frame={l=1},key='CUSTOM_CTRL_G',label=dfhack.utf2df('Secretaría'),on_activate=openPanel},
-    }}}
+local function buttons(self,names)
+    local views,left={},1
+    for _,name in ipairs(names) do
+        local action=actions[name]
+        local caption=enc(action[2])
+        local width=#caption+8
+        table.insert(views,widgets.HotkeyLabel{
+            frame={l=left,w=width,h=1},key='CUSTOM_CTRL_'..action[1],label=caption,
+            on_activate=function() dfhack.run_script('comuna',name) end,
+        })
+        left=left+width+2
+    end
+    self:addviews{widgets.BannerPanel{frame={l=0,r=0,h=1},subviews=views}}
 end
 
-OVERLAY_WIDGETS = {panel=SecretariaOverlay}
-if not dfhack_flags.module then openPanel() end
+BarraOverlay=defclass(BarraOverlay,overlay.OverlayWidget)
+BarraOverlay.ATTRS{
+    desc=enc('Libro de actas, secretaría, población y memoria.'),
+    viewscreens={'dwarfmode/Default'},default_enabled=true,
+    default_pos={x=2,y=-7},frame={w=72,h=1},
+}
+function BarraOverlay:init()
+    buttons(self,{'actas','secretario','politica','memoria'})
+end
+
+SecretariaOverlay=defclass(SecretariaOverlay,overlay.OverlayWidget)
+SecretariaOverlay.ATTRS{
+    desc=enc('Secretaría del partido y reservas de talleres.'),
+    viewscreens={'dwarfmode/Info/WORK_ORDERS/Default','dwarfmode/Info/ADMINISTRATORS/Default'},
+    default_enabled=true,default_pos={x=2,y=-5},frame={w=38,h=1},
+}
+function SecretariaOverlay:init() buttons(self,{'secretario','reservas'}) end
+
+PoblacionOverlay=defclass(PoblacionOverlay,overlay.OverlayWidget)
+PoblacionOverlay.ATTRS{
+    desc=enc('Estado político desde la lista de ciudadanos.'),
+    viewscreens={'dwarfmode/Info/CREATURES/CITIZEN'},default_enabled=true,
+    default_pos={x=2,y=-5},frame={w=20,h=1},
+}
+function PoblacionOverlay:init() buttons(self,{'politica'}) end
+
+SalaOverlay=defclass(SalaOverlay,overlay.OverlayWidget)
+SalaOverlay.ATTRS{
+    desc=enc('Casa de la Memoria desde una zona de reunión libre.'),
+    viewscreens={'dwarfmode/Zone/Some'},default_enabled=true,
+    default_pos={x=2,y=-5},frame={w=18,h=1},
+    visible=function()
+        local zone=dfhack.gui.getSelectedCivZone(true)
+        return zone and zone.type==df.civzone_type.MeetingHall and zone.location_id<0 or false
+    end,
+}
+function SalaOverlay:init() buttons(self,{'memoria'}) end
+
+ImprentaOverlay=defclass(ImprentaOverlay,overlay.OverlayWidget)
+ImprentaOverlay.ATTRS{
+    desc=enc('Libro de actas desde la imprenta obrera.'),
+    viewscreens={'dwarfmode/ViewSheets/BUILDING/Workshop'},default_enabled=true,
+    default_pos={x=2,y=-5},frame={w=17,h=1},
+    visible=function()
+        local b=dfhack.gui.getSelectedBuilding(true)
+        if not b or b:getType()~=df.building_type.Workshop or b:getCustomType()<0 then return false end
+        local def=df.building_def_workshopst.find(b:getCustomType())
+        return def and def.code=='COMUNA_IMPRENTA' or false
+    end,
+}
+function ImprentaOverlay:init() buttons(self,{'actas'}) end
+
+MemoriaOverlay=defclass(MemoriaOverlay,overlay.OverlayWidget)
+MemoriaOverlay.ATTRS{
+    desc=dfhack.utf2df('Identifica la Casa de la Memoria al seleccionar una sala dedicada.'),
+    viewscreens={'dwarfmode/Zone/Some'},default_enabled=true,frame={w=1,h=1},
+}
+
+function MemoriaOverlay:onRenderFrame()
+    local zone=dfhack.gui.getSelectedCivZone(true)
+    if not zone or zone.type~=df.civzone_type.MeetingHall or zone.location_id>=0 or zone.z~=df.global.window_z then return end
+    local site=dfhack.world.getCurrentSite()
+    if not site then return end
+    if not self.campaign or self.campaign.attached_site~=site.id then self.campaign=reqscript('comuna') end
+    local state=self.campaign.state
+    local halls=state and state.memoria and state.memoria.halls
+    if not halls or not halls[tostring(zone.id)] then return end
+    local tile=art.icon('memoria')
+    if not tile then return end
+    local x,y=art.anchor(zone,self.anchor)
+    if not x or not dfhack.maps.isTileVisible(x,y,zone.z) then return end
+    self.anchor={id=zone.id,cx=zone.centerx,cy=zone.centery,x=x,y=y}
+    guidm.renderMapOverlay(function() return {tile=tile,keep_lower=true} end,{x1=x,x2=x,y1=y,y2=y})
+end
+
+OVERLAY_WIDGETS={barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
+    sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay}
+if not dfhack_flags.module then dfhack.run_script('comuna','secretario') end

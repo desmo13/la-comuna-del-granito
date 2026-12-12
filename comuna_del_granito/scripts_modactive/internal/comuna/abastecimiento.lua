@@ -143,6 +143,7 @@ function panel(state, chooseCitizen, leave, openPlan)
         end)
     end
     add('Órdenes manuales',function() openOrders(notice) end)
+    add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(refresh) end)
     if state.regime=='commune' and openPlan then
         add('Comisión Estatal de Planificación',function() openPlan(refresh) end)
     end

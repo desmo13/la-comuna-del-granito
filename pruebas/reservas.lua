@@ -51,7 +51,7 @@ local dfhack = {utf2df=function(s) return s end, isMapLoaded=function() return t
 }
 local last, click, attrs
 local dialogs = {
-    showListPrompt=function(_,_,_,choices) last={choices=choices} end,
+    showListPrompt=function(_,_,_,choices,_,back) last={choices=choices,back=back} end,
     showInputPrompt=function(_,prompt,_,initial,submit) last={prompt=prompt,initial=initial,submit=submit} end,
     showMessage=function(_,text) last={message=text} end,
 }
@@ -173,6 +173,19 @@ click()
 assert(last.message:find('Selecciona'))
 print('OK: ocho recetas, órdenes nativas de DFHack, mínimos, pausa, cambios manuales y aislamiento por taller y fortaleza.')
 local production=loadOverlay()
+df.global.world.buildings={all={still,other,kitchen}}
+for _,b in ipairs(df.global.world.buildings.all) do b.centerx,b.centery,b.z=b.id,15,2 end
+other.stage=0
+production.chooseWorkshop()
+assert(#last.choices==2 and last.choices[1].text:find('Cocina #11'))
+last.choices[1].on_select()
+assert(last.choices[1].text:find('Comida sencilla'))
+last.back()
+assert(#last.choices==2 and last.choices[2].text:find('Destilería #12'))
+still.stage=0
+last.choices[2].on_select()
+assert(last.message:find('disponible'))
+still.stage,other.stage=1,1
 local previous=#orders.all
 local meal=production.planBatch(11,'campo')
 workorder.create_orders({meal},true)

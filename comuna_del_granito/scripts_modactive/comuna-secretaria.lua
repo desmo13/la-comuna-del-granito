@@ -14,6 +14,9 @@ local actions={
     reservas={'R','Reservas'},
     sindicatos={'Y','Sindicatos'},
     fundicion={'U','Fundición automática'},
+    bienestar={'B','Bienestar'},
+    leyes={'I','Leyes'},
+    textil={'X','Producción automática'},
 }
 
 local function buttons(self,names)
@@ -43,19 +46,30 @@ end
 
 SecretariaOverlay=defclass(SecretariaOverlay,overlay.OverlayWidget)
 SecretariaOverlay.ATTRS{
-    desc=enc('Secretaría del partido y reservas de talleres.'),
+    desc=enc('Secretaría del partido, reservas y leyes.'),
     viewscreens={'dwarfmode/Info/WORK_ORDERS/Default','dwarfmode/Info/ADMINISTRATORS/Default'},
-    default_enabled=true,default_pos={x=2,y=-5},frame={w=38,h=1},
+    default_enabled=true,default_pos={x=2,y=-5},frame={w=54,h=1},
 }
-function SecretariaOverlay:init() buttons(self,{'secretario','reservas'}) end
+function SecretariaOverlay:init() buttons(self,{'secretario','reservas','leyes'}) end
 
 PoblacionOverlay=defclass(PoblacionOverlay,overlay.OverlayWidget)
 PoblacionOverlay.ATTRS{
-    desc=enc('Estado político desde la lista de ciudadanos.'),
+    desc=enc('Estado político, sindicatos y bienestar de los ciudadanos.'),
     viewscreens={'dwarfmode/Info/CREATURES/CITIZEN'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=39,h=1},
+    default_pos={x=2,y=-5},frame={w=58,h=1},
 }
-function PoblacionOverlay:init() buttons(self,{'politica','sindicatos'}) end
+function PoblacionOverlay:init() buttons(self,{'politica','sindicatos','bienestar'}) end
+
+TextilOverlay=defclass(TextilOverlay,overlay.OverlayWidget)
+TextilOverlay.ATTRS{
+    desc=enc('Hilo, tela y ropa según las necesidades del censo.'),
+    viewscreens={'dwarfmode/ViewSheets/BUILDING'},default_enabled=true,
+    default_pos={x=2,y=-5},frame={w=32,h=1},
+    visible=function()
+        return reqscript('internal/comuna/textiles_df').kind(dfhack.gui.getSelectedBuilding(true))~=nil
+    end,
+}
+function TextilOverlay:init() buttons(self,{'textil'}) end
 
 FundicionOverlay=defclass(FundicionOverlay,overlay.OverlayWidget)
 FundicionOverlay.ATTRS{
@@ -120,5 +134,5 @@ function MemoriaOverlay:onRenderFrame()
 end
 
 OVERLAY_WIDGETS={barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
-    sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay,fundicion=FundicionOverlay}
+    sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay,fundicion=FundicionOverlay,textil=TextilOverlay}
 if not dfhack_flags.module then dfhack.run_script('comuna','secretario') end

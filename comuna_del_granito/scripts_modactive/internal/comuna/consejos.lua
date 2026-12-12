@@ -57,7 +57,7 @@ function negotiate(g,day,choice)
     if not c or c.agreed or c.due<=day then return false end
     if choice=='rechazar' then c.due=day+1;c.rejected=true
     elseif choice=='pacto' or choice=='prorroga' then
-        if c.rejected or choice=='prorroga' and g.satisfaction<30 then return false end
+        if c.rejected or choice=='prorroga' and not g.autonomy and g.satisfaction<30 then return false end
         c.agreed=true
         c.due=day+(choice=='pacto' and 14 or 28)
         c.reward=choice=='pacto' and 7 or 4
@@ -65,13 +65,14 @@ function negotiate(g,day,choice)
     return true
 end
 
-function tick(book,day,members,plan,announce)
+function tick(book,day,members,plan,announce,autonomy)
     if book.day and day<=book.day then return {} end
     book.day=day
     local impact,total={},0
     for _,k in ipairs(groups) do
         local g=book[k] or {trust=0}
         book[k]=g
+        g.autonomy=autonomy
         local rows=members[k] or {}
         local count=#rows
         local level=priority(plan,k)
@@ -91,7 +92,7 @@ function tick(book,day,members,plan,announce)
             g.rep,g.claim,g.stop,g.satisfaction,g.weight=nil,nil,nil,nil,0
         else
             local function news(msg) announce(names[k]..' · '..msg) end
-            if not rep or day-g.elected>=84 then elect(g,rows,day) end
+            if not rep or day-g.elected>=(autonomy and 42 or 84) then elect(g,rows,day) end
             local accident=g.incident and day-g.incident<28
             local policy=plan and (level==0 and -6 or (level-2)*4) or 0
             g.satisfaction=clamp(score/count+policy+g.trust-(accident and 18 or 0))

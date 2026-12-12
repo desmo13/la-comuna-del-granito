@@ -29,7 +29,7 @@ local env=setmetatable({
                 assert(file=='mod/graphics/images/'..(w==32 and 'mapa_' or '')..'instituciones.png')
                 loads=loads+1
                 local handles={}
-                for i=1,160*32//w//h do handles[i]=i end
+                for i=1,256*32//w//h do handles[i]=i end
                 return handles
             end,
             getTexposByHandle=identity,
@@ -41,7 +41,8 @@ load('internal/comuna/graficos')
 modules['internal/comuna/graficos']=env
 assert(env.icon('memoria')==1 and env.icon('tribunal')==5)
 local t=env.heading('comision','Primero\nSegundo')
-assert(t[1].tile==5 and t[6].tile==25 and t[9].tile==28 and t[10]=='  Segundo')
+assert(t[1].tile==5 and t[6].tile==37 and t[9].tile==40 and t[10]=='  Segundo')
+assert(env.icon('leyes')==6 and env.icon('bienestar')==7 and env.heading('textil','Tela')[9].tile==64)
 assert(loads==2)
 graphics=false
 assert(env.heading('memoria','Texto')=='Texto' and not env.icon('memoria'))
@@ -64,7 +65,7 @@ for name,widget in pairs(overlays) do
         end})
     end
 end
-for _,name in ipairs({'actas','secretario','politica','memoria','reservas','fundicion','sindicatos'}) do assert(opened[name]) end
+for _,name in ipairs({'actas','secretario','politica','memoria','reservas','fundicion','sindicatos','textil','leyes','bienestar'}) do assert(opened[name]) end
 assert(not overlays.sala.attrs.visible() and not overlays.imprenta.attrs.visible())
 zone={type=87,location_id=-1}
 building={getType=function() return 1 end,getCustomType=function() return 2 end}

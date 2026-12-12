@@ -137,7 +137,8 @@ function attach(state,dayNumber,save,announce)
             local k,p=member(v,rec,day,reactions)
             if k then table.insert(members[k],p) end
         end
-        local result=model.tick(book,day,members,state.planning and state.planning.active,announce)
+        local result=model.tick(book,day,members,state.planning and state.planning.active,announce,
+            state.charter and state.charter.laws.autonomia)
         if next(result) then
             reqscript('internal/comuna/poblacion').census(state,day,function() end,'consejo',function(p,u)
                 if result[u.id] then return result[u.id]*(.5+p.awareness/100) end
@@ -160,7 +161,7 @@ function attach(state,dayNumber,save,announce)
             local function refresh() show(k) end
             local lines={
                 ('Representante: %s · %d de %d votos'):format(name(g.rep),g.votes,g.electorate),
-                ('Próxima elección en %d días · Influencia %d%%'):format(g.elected+84-day,g.influence),
+                ('Próxima elección en %d días · Influencia %d%%'):format(g.elected+(g.autonomy and 42 or 84)-day,g.influence),
                 ('Satisfacción %d/100 · Estrés grave %d · Hambre o sed %d'):format(g.satisfaction,g.stressed,g.hungry),
                 ('Prioridad del plan: %s · Confianza %+d'):format(({'Baja','Media','Alta'})[g.priority] or 'Sin objetivo',g.trust),
             }
@@ -192,7 +193,7 @@ function attach(state,dayNumber,save,announce)
                         end)
                     end
                     offer('Firmar un compromiso de 14 días','pacto')
-                    if g.satisfaction>=30 then offer('Negociar 28 días a cambio de menos confianza','prorroga') end
+                    if g.autonomy or g.satisfaction>=30 then offer('Negociar 28 días a cambio de menos confianza','prorroga') end
                     offer('Rechazar y afrontar un paro al día siguiente','rechazar')
                 end
                 if c.kind=='plan' then
@@ -223,7 +224,7 @@ function attach(state,dayNumber,save,announce)
         local seat=book.hall and df.building.find(book.hall.id)
         items[#items+1]=row(freeHall(state,seat) and ('Sede sindical · zona %d · gestionar'):format(seat.zone_num)
             or 'Establecer la sede sindical',function() office(state,save,home) end)
-        menu('Casa de los Sindicatos',{'Consejos obreros · Elecciones cada estación',
+        menu('Casa de los Sindicatos',{book.minas.autonomy and 'Consejos obreros · Elecciones cada 42 días' or 'Consejos obreros · Elecciones cada estación',
             'Consulta afiliados y negocia antes del vencimiento.'},items,back)
     end
     return controller

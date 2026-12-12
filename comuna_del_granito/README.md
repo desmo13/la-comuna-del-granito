@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.10.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.11.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -17,8 +17,54 @@ Versión 0.10.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-
 | Reservas | Ctrl+R | Cocina o destilería terminada, órdenes y nobles |
 | Sindicatos | Ctrl+Y | Ciudadanos y zonas de reunión libres |
 | Fundición automática | Ctrl+U | Horno de fundición normal o de magma |
+| Leyes | Ctrl+I | Órdenes de trabajo y nobles |
+| Bienestar | Ctrl+B | Lista de ciudadanos |
+| Producción automática | Ctrl+X | Taller de agricultor, telar o sastrería |
 
 Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destilerías**. Los talleres se distinguen por nombre, identificador y coordenadas. Al guardar un mínimo vuelves a la lista de recetas. Pulsa Esc para retroceder. Si tienes la barra oculta, abre el lanzador de DFHack con **Ctrl + Mayús + P** y ejecuta `comuna` o `comuna reservas`.
+
+## Constitución y leyes
+
+Tras proclamar la independencia, abre **Comuna → Convocar el congreso constituyente** o ejecuta `comuna leyes`. Revisa las reglas de un modelo y confirma la convocatoria. Cada ciudadano adulto presente emite un voto. Los apolíticos y quienes tienen menos de 25 puntos de convicción siguen tu propuesta. Los monárquicos convencidos prefieren el modelo centralizado. Las demás corrientes respaldan su modelo afín. Gana la opción más votada. Tu propuesta desempata si está entre las primeras. La constitución es definitiva en esta campaña.
+
+| Gobierno | Mandato siguiente | Debate público | Regla para aprobar o derogar |
+| --- | --- | --- | --- |
+| República de consejos obreros | 4 estaciones | 7 días | Mayoría ciudadana y mayoría de consejos con votantes. Cuando no hay consejos basta la primera. |
+| República socialista centralizada | 6 estaciones | 3 días | Mayoría ponderada. La secretaría electa presente añade un voto por cada cinco votantes. |
+| Comuna libertaria y autogestionada | 2 estaciones | 10 días | Al menos el 60 % del voto directo. |
+| República socialista parlamentaria | 4 estaciones | 5 días | Mayoría de escaños. Cada corriente dispone de tantos escaños como votantes y decide en bloque por mayoría interna. |
+
+Abre **Leyes** y selecciona una ley para ver su efecto. Presenta un solo proyecto a la vez. Abre la tribuna pública para convencer a los indecisos o convoca una audiencia sindical de dos días adicionales para centrar el debate en los afiliados. La previsión cambia con los ciudadanos presentes, su convicción, el sector, las reivindicaciones pendientes y las condiciones de vida. En caso de empate interno de un sindicato decide el voto de su representante. Consulta las posturas y vuelve al terminar el plazo para **Celebrar la votación**. Puedes retirar el proyecto antes de votar.
+
+| Ley | Efecto al entrar en vigor |
+| --- | --- |
+| Jornada protegida | Concede dos días de descanso por estrés grave. |
+| Libertad de culto | Da un día libre para rezar o meditar cuando la necesidad es acuciante. Cada enano conserva sus creencias y decide cómo usar su tiempo. |
+| Parque colectivo de vivienda | Pone los dormitorios disponibles bajo reparto común y activa las mejoras de viviendas gestionadas. Respeta las asignaciones particulares. |
+| Autonomía sindical | Acorta las elecciones de 84 a 42 días y permite negociar 28 días incluso con baja satisfacción. |
+| Prioridad de subsistencia | Si faltan raciones o bebidas para la población o hay hambre o sed graves, el plan aplaza nuevos encargos automáticos salvo alimentación, bebidas y sanidad. Las órdenes existentes siguen su curso. |
+| Mandatos breves | Limita a dos estaciones los siguientes mandatos de la secretaría. |
+| Servicio voluntario y licencia civil | Deja en manos del jugador los encargos militares del plan y concede un día de licencia civil a los miembros de escuadras fuera de servicio. Se conservan las escuadras y sus horarios. |
+| Derecho de acogida | Da prioridad para un dormitorio a los recién llegados sin vivienda durante los primeros 84 días registrados. Funciona incluso con el reparto general desactivado. |
+| Libertad de prensa | Cada hoja impresa durante el debate anticipa la votación dos días, como máximo hasta hoy. Una investigación abierta pasa al llamamiento público a testigos. |
+
+La afinidad con la constitución influye en la satisfacción con el gobierno. Cada votación afecta más a quienes tienen convicciones fuertes. **Constitución y actas legislativas** conserva el reparto de votos fundacionales y los resultados. Para derogar, elige una ley vigente y sigue el mismo procedimiento. Al derogarla se recuperan los ajustes voluntarios del comisariado. Se respetan los permisos concedidos, las habitaciones asignadas y los mandatos en curso.
+
+## Comisariado de Bienestar Social
+
+Disponible desde el embarque en **Ciudadanos → Bienestar**, la secretaría, el libro de actas o `comuna bienestar`. El censo diario incluye ciudadanos presentes con alma, salvo bebés. Filtra por falta de dormitorio, estrés, ropa o permisos. La ficha muestra las necesidades ordenadas por enfoque y marca las que llegan a −1000 o menos. La asignación de viviendas, las mejoras, los descansos automáticos y la reposición general empiezan desactivados.
+
+- **Vivienda.** Crea una zona de dormitorio activa con cama terminada. Los cónyuges pueden compartirla. Para reservar una habitación libre, ponle nombre. Quedan fuera del reparto las ubicaciones públicas, las zonas militares y las habitaciones con dueño o propietario retenido. El reparto atiende a adultos sin dormitorio antes de mejorar alojamientos. Entre iguales tiene preferencia quien más estrés sufre. Las mejoras solo cambian asignaciones anteriores del comisariado y buscan la habitación libre de menor tamaño y equipamiento que supere a la actual.
+- **Permisos.** El sistema limita temporalmente las labores civiles y mantiene las de asistencia sanitaria. Respeta a quienes están de servicio. Los permisos automáticos comparten una espera de siete días desde su inicio. Las labores se restauran al vencer el plazo o desde la ficha. Para evitar que un minero suelte el pico durante la excavación, el comisariado aplaza el permiso si sigue en una tarea con herramienta como excavar o talar. La revisión automática lo reevalúa al día siguiente. Un permiso manual aplazado debe pedirse de nuevo. Al reincorporarse puede ser necesario volver a recoger la herramienta.
+- **Indicadores.** La cobertura de vivienda mide la proporción con dormitorio. La satisfacción material se estima a partir de la categoría de estrés del juego, de 0 a 6. La cobertura básica cuenta por separado ausencia de hambre grave, ausencia de sed grave y vestuario suficiente. Bienestar es la media de los indicadores de vivienda, satisfacción y cobertura básica. La desigualdad se calcula con el índice de Gini del confort individual, expresado de 0 a 100. Cada hogar aporta un punto por casilla y dos por mueble terminado, y cada ciudadano suma hasta cuatro puntos por su vestuario básico. Un índice de 0 expresa igualdad, incluso si todos carecen de lo mismo.
+
+## Producción textil automática
+
+Selecciona un taller de agricultor, un telar o una sastrería y pulsa **Producción automática** o ejecuta `comuna textil`. Cada taller puede estar activo, inactivo o seguir el ajuste general del comisariado. Ajusta la reserva adicional de cada etapa entre 0 y 999. Se comparte entre talleres de la misma etapa. En confección se aplica por separado a camisas, pantalones y pares de zapatos.
+
+El comisariado busca una prenda de torso, una de piernas y dos zapatos útiles por ciudadano. El desgaste de nivel 2 o superior deja de contar para la cobertura. Se descuentan las prendas libres aptas para la civilización. El déficit determina cuánta tela hace falta y, después, cuánto hilo. Se procesan plantas textiles o se hila lana, se tejen madejas completas de fibra vegetal, lana o seda y se confeccionan las prendas más necesarias. Hace falta un responsable que valide las órdenes y trabajadores disponibles. Los ciudadanos se cambian de ropa mediante el sistema normal del juego.
+
+La revisión diaria respeta materiales prohibidos, ocupados o en propiedad y evita duplicar trabajos u órdenes del mismo tipo en toda la fortaleza. Una orden manual suspendida del mismo tipo también puede frenar la automatización. El panel muestra las existencias, la demanda y el último motivo de espera. Las tandas terminadas cuentan para industria y artesanía en el quinquenio.
 
 ## Carga de partidas
 
@@ -34,7 +80,7 @@ Entra desde **Comuna**, **Secretaría**, la lista de ciudadanos o una zona de re
 
 Los consejos representan a mineros, metalúrgicos, agricultores, artesanos, constructores, transportistas, sanitarios y milicia. El censo diario combina la profesión y el trabajo observado en los últimos siete días. Un acarreo ocasional conserva la profesión especializada. El servicio militar tiene precedencia. Un adulto sin oficio ni actividad reconocible puede quedar sin afiliación.
 
-Cada consejo elige un representante cada 84 días y cubre las vacantes antes si hace falta. Los votantes consideran la cercanía política, la satisfacción y las habilidades de liderazgo y persuasión entre hasta ocho candidatos. El número de afiliados, su conciencia política, el respaldo electoral y la prioridad del sector determinan la influencia. Esta amplifica el efecto de los acuerdos y los incumplimientos en la satisfacción con el gobierno.
+Cada consejo elige un representante cada 84 días (42 con autonomía sindical) y cubre las vacantes antes si hace falta. Los votantes consideran la cercanía política, la satisfacción y las habilidades de liderazgo y persuasión entre hasta ocho candidatos. El número de afiliados, su conciencia política, el respaldo electoral y la prioridad del sector determinan la influencia. Esta amplifica el efecto de los acuerdos y los incumplimientos en la satisfacción con el gobierno.
 
 La ficha incluye el reparto ideológico, el voto, la satisfacción, las carencias y los plazos. El estrés, las necesidades materiales, la prioridad del plan y las lesiones recientes influyen en las reivindicaciones. Se considera accidente probable una nueva herida sin atacante ni síndrome detectada durante una actividad laboral o al día siguiente. Es una estimación a partir de las observaciones del censo.
 
@@ -42,7 +88,7 @@ La ficha incluye el reparto ideológico, el voto, la satisfacción, las carencia
 | --- | --- |
 | Atender la petición directamente | 12 días para resolverla. Aumenta la confianza si se cumple. |
 | Firmar un compromiso | 14 días. Mayor recompensa y mayor coste si se incumple. |
-| Negociar una prórroga | 28 días con una recompensa menor. Requiere al menos 30 puntos de satisfacción. |
+| Negociar una prórroga | 28 días con una recompensa menor. Requiere al menos 30 puntos de satisfacción salvo con autonomía sindical. |
 | Rechazar | El consejo adelanta el vencimiento al día siguiente. |
 
 El indicador exigido debe cumplirse tres días consecutivos. Según la petición, repón alimentos o bebidas, reduce el estrés, evita nuevas lesiones o recupera el bienestar. Un sector con meta y prioridad baja puede solicitar una subida a media desde el propio consejo. Las metas se conservan.
@@ -73,13 +119,13 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta. Al abrir una campaña anterior con los scripts actualizados se crean las fichas a partir de la situación presente y se conservan el régimen, los mandatos y las votaciones registradas.
 
-Para usar todas las funciones de la versión 0.10.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
+Para usar todas las funciones de la versión 0.11.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
 
 ## Secretaría del partido
 
 Abre **Órdenes de trabajo** o **Nobles y administradores** y pulsa **Secretaría** o **Ctrl + E**. También puedes ejecutar `comuna secretario` desde el lanzador de DFHack o entrar por el libro de actas.
 
-Desde el embarque puedes **nombrar un titular provisional**. Si la fortaleza ya tiene gerente, esa persona ocupa la secretaría. Después de imprimir la primera hoja, el **Congreso del partido** puede ratificar al titular o elegir a otra persona por cuatro estaciones. Si la candidatura pierde, el provisional sigue en el cargo. Cuando termina el mandato, el titular que siga disponible queda en funciones. Las órdenes y las reservas pertenecen a la fortaleza y se conservan al cambiar de secretario.
+Desde el embarque puedes **nombrar un titular provisional**. Si la fortaleza ya tiene gerente, esa persona ocupa la secretaría. Después de imprimir la primera hoja, el **Congreso del partido** puede ratificar al titular o elegir a otra persona por cuatro estaciones antes de la constitución. Después se aplica el mandato establecido por la legislación. Si la candidatura pierde, el provisional sigue en el cargo. Cuando termina el mandato, el titular que siga disponible queda en funciones. Las órdenes y las reservas pertenecen a la fortaleza y se conservan al cambiar de secretario.
 
 | Control del panel | Qué hace |
 |---|---|
@@ -125,7 +171,7 @@ La Casa funciona como espacio de reunión de la fortaleza. Puedes dedicar varias
 ## Jugar la primera campaña
 
 - **Construye la imprenta obrera** con un tronco y un mecanismo. Para sacar un número de *La Voz del Granito*, añade el trabajo **imprimir una hoja para la colonia**. Consume una hoja de papel, papiro o pergamino, produce una hoja impresa y cuenta una tirada. Conviene preparar varias hojas. Puedes fabricar papel con plantas aptas para papel, un molino y una prensa de tornillo.
-- **Elige la secretaría del partido.** Tras el primer número, abre **Congreso del partido**. Junto al nombre de cada candidato aparece su corriente. La candidatura vota a favor de sí misma. Los demás ponderan su afinidad con esa corriente, su propia convicción y su satisfacción con el titular. Hace falta más de la mitad de los votos. Si pierde, se admite otra candidatura la estación siguiente. El mandato dura cuatro estaciones y queda vacante si su titular deja de estar disponible.
+- **Elige la secretaría del partido.** Tras el primer número, abre **Congreso del partido**. Junto al nombre de cada candidato aparece su corriente. La candidatura vota a favor de sí misma. Los demás ponderan su afinidad con esa corriente, su propia convicción y su satisfacción con el titular. Hace falta más de la mitad de los votos. Si pierde, se admite otra candidatura la estación siguiente. El mandato dura cuatro estaciones por defecto y el cargo queda vacante si su titular deja de estar disponible.
 - **Firma un manifiesto de autogobierno.** La secretaría puede encargar uno por mandato. Ordena imprimir una hoja. Los edictos reales comprometidos y los llamamientos a testigos pendientes salen primero. El manifiesto publicado aumenta el apoyo al autogobierno mientras dure el mandato.
 - **Investiga la desaparición de las actas** tras el primer número. En `comuna`, abre **Expediente: Las actas desaparecidas**. Puedes confiar el caso a la policía secreta, elegir un ciudadano adulto por su nombre y leer su informe tres días después. Si el agente deja de estar disponible, la asamblea puede nombrar a otro. También puedes reservar la próxima tirada libre para pedir testigos. Ordena imprimir otra hoja para publicar la circular. Un edicto real ya comprometido conserva la prioridad.
 - **Decide cómo informar al pueblo.** Un informe reservado puede agradar a quien valora el poder y la ley. El llamamiento público puede ganar apoyo entre quienes valoran la cooperación y la equidad. El expediente se conserva en las actas y puedes celebrar la votación aunque la investigación siga abierta.
@@ -142,7 +188,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.10.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.11.0 activa.
 
 ## Equipar a la milicia
 

@@ -100,6 +100,8 @@ end
 local api = {
     ['internal/comuna/comision']={attach=function() return {open=function() end,tick=function() end,close=function() end} end},
     ['internal/comuna/sindicatos']={attach=function() return {tick=function() end,enforce=function() end} end},
+    ['internal/comuna/legislacion']={},
+    ['internal/comuna/bienestar']={attach=function() return {tick=function() end} end},
     ['internal/comuna/fundicion']={attach=function() return {tick=function() end,close=function() end} end},
     ['internal/comuna/quinquenio']={},['internal/comuna/economia_df']={},
     ['internal/comuna/campaign']=campaign,

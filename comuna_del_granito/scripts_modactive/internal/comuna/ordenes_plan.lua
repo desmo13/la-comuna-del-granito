@@ -70,7 +70,9 @@ function spec(key,stock,shops,reactions)
     return order
 end
 -- A igualdad de prioridad, atiende primero el sector más rezagado.
-function dispatch(plan,log,day,stock,reactions,managed)
+function dispatch(plan,log,day,stock,reactions,managed,laws)
+    laws=laws or {}
+    local emergency=laws.reparto and (stock.foodLow or stock.drinkLow)
     local y=model.year(plan,day)
     local waiting,status={},{}
     for _,s in ipairs(model.sectors) do
@@ -78,7 +80,10 @@ function dispatch(plan,log,day,stock,reactions,managed)
         if g.auto and g.target>0 then
             local n=model.total(log,s.key,y)
             local target=model.milestone(g.target,y)
-            if n<target then
+            if s.key=='milicia' and laws.servicio then status[s.key]='Servicio voluntario · encargos manuales'
+            elseif emergency and s.key~='campo' and s.key~='bebidas' and s.key~='sanidad' then
+                status[s.key]='Turno aplazado por escasez de alimentos o bebidas'
+            elseif n<target then
                 table.insert(waiting,{key=s.key,priority=g.priority,rate=model.percent(n,target)})
             else status[s.key]='Hito anual cubierto' end
         end

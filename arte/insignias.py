@@ -1,0 +1,110 @@
+"""Genera los tres iconos políticos y textiles originales a resolución nativa."""
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+dest = Path(__file__).parent / 'edificios'
+dark, iron, grey, steel, shine = '#182029','#353941','#596169','#95a5a4','#cbe0ce'
+brown, wood, oak, gold, light = '#514135','#976942','#bd8954','#d6a960','#f0ce84'
+maroon, ruby, red, coral, paper = '#602c35','#92363d','#ba4344','#df6550','#fff0ce'
+blue, teal, cyan = '#284551','#57828a','#8db3b5'
+
+
+def canvas():
+    global im, draw
+    im = Image.new('RGBA',(32,32))
+    draw = ImageDraw.Draw(im)
+
+
+def rect(x,y,r,b,color,edge=None):
+    draw.rectangle((x,y,r,b),color,edge)
+
+
+def stroke(coords,color,size=1):
+    draw.line(coords,color,size)
+
+
+def poly(coords,color,edge=None):
+    draw.polygon(coords,color,edge)
+
+
+def save(name):
+    im.save(dest / (name+'.png'))
+
+
+# Constitución: códice encuadernado en rojo con sello de lacre y pluma.
+canvas()
+poly([(1,10),(12,10),(16,12),(21,10),(30,10),(30,26),(19,27),(17,29),(14,29),(12,27),(1,26)],maroon,dark)
+for x in [2,17]:
+    rect(x,12,x+12,25,ruby)
+    stroke([(x,25),(x+11,25)],red)
+for side in range(2):
+    def page(points,color,edge=None):
+        poly([(31-x if side else x,y) for x,y in points],color,edge)
+    page([(2,9),(10,9),(15,11),(15,26),(10,24),(2,24)],oak,dark)
+    page([(3,8),(10,8),(15,10),(15,24),(11,22),(3,22)],light)
+    page([(4,7),(10,7),(14,9),(14,22),(10,20),(4,20)],paper)
+    for y in (10,13,15,17):
+        stroke([(19 if side else 6,y),(24 if side else 11,y)],ruby if y==10 else wood)
+rect(15,11,16,25,brown)
+poly([(8,22),(12,22),(13,29),(10,27),(7,29)],red,maroon)
+draw.ellipse((6,18,13,25),red,maroon)
+rect(8,20,11,22,gold)
+stroke([(17,20),(28,2)],dark,3)
+poly([(20,15),(21,9),(25,4),(30,2),(29,8),(26,9),(27,10),(22,15)],teal,dark)
+stroke([(21,12),(25,6),(28,4)],shine,2)
+stroke([(17,20),(26,8)],gold)
+save('leyes')
+
+# Bienestar: casa de piedra, tejado rojo, dintel de latón y corazón.
+canvas()
+rect(4,13,27,27,iron,dark)
+for row in range(4):
+    for x in range(5,27,5):
+        rect(x,14+row*3,min(26,x+3),15+row*3,grey if row%2 else steel)
+rect(22,4,26,12,grey,dark)
+rect(21,3,27,5,steel,dark)
+poly([(1,13),(15,2),(17,2),(30,13),(30,16),(16,8),(1,16)],maroon,dark)
+for dx in range(13):
+    y=4+dx*3//4
+    for x in (15-dx,16+dx):
+        rect(x,y,x,y+3,ruby)
+        rect(x,y,x,y,coral)
+        rect(x,y+3,x,y+3,gold)
+rect(8,13,23,26,brown,dark)
+rect(9,12,22,25,maroon)
+poly([(10,15),(12,13),(14,13),(16,15),(18,13),(20,13),(22,15),(22,18),(16,24),(10,18)],red)
+stroke([(11,16),(13,14),(14,14)],coral)
+rect(15,15,17,20,paper)
+rect(13,17,19,18,paper)
+for x in (4,24):
+    rect(x,14,x+3,26,wood,brown)
+    rect(x,13,x+3,15,gold)
+    rect(x+1,16,x+1,24,oak)
+rect(3,26,28,29,grey,dark)
+rect(5,26,26,26,steel)
+rect(11,26,20,28,wood)
+stroke([(11,26),(20,26)],light)
+save('bienestar')
+
+# Textil: carrete de hilo azul, aguja y cabo rojo.
+canvas()
+rect(10,3,17,28,oak,dark)
+rect(6,7,21,25,brown,dark)
+for y in (5,23):
+    rect(3,y,23,y+4,wood,dark)
+    rect(4,y+1,22,y+1,gold)
+    rect(6,y+1,13,y+1,light)
+    rect(6,y+3,19,y+3,brown)
+rect(5,9,21,22,blue,dark)
+for y in range(10,22,2):
+    stroke([(6,y+1),(19,y-1)],teal,2)
+    stroke([(8,y),(14,y-1)],cyan)
+    stroke([(9,y),(10,y)],shine)
+stroke([(6,11),(19,18),(6,21)],gold)
+stroke([(17,26),(28,4)],dark,3)
+stroke([(17,26),(28,4)],shine)
+draw.ellipse((24,2,30,10),steel,dark)
+stroke([(26,8),(28,4)],blue,2)
+stroke([(20,14),(23,11),(24,7),(27,6),(30,9),(29,16),(26,18),(27,23),(24,26)],red,2)
+stroke([(21,13),(24,9),(24,7),(26,6)],coral)
+save('textil')

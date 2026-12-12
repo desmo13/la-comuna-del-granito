@@ -13,6 +13,8 @@ local planModel = reqscript('internal/comuna/quinquenio')
 local economy = reqscript('internal/comuna/economia_df')
 local unions = reqscript('internal/comuna/sindicatos')
 local smelters = reqscript('internal/comuna/fundicion')
+local welfareModule = reqscript('internal/comuna/bienestar')
+local legislation = reqscript('internal/comuna/legislacion')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
 local dialogs = require('gui.dialogs')
@@ -62,6 +64,7 @@ local function updateCalendar()
     cargo.rename()
     local roll = voters()
     council.tick(roll)
+    welfare.tick()
     if planner then planner.tick() end
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()
@@ -91,7 +94,7 @@ end
 local function printed(reaction, product, worker, inputs, reagents, outputs)
     if reaction.code ~= 'COMUNA_IMPRIMIR_HOJA' or #outputs == 0 then return end
     updateCalendar()
-    local message, event = campaign.printEdition(state)
+    local message, event = campaign.printEdition(state,dayNumber())
     voters(event)
     save()
     announce(message)
@@ -104,6 +107,7 @@ local function attach()
     attached_site = current.id
     council=unions.attach(state,dayNumber,save,announce)
     foundry=smelters.attach(state,dayNumber)
+    welfare=welfareModule.attach(state,dayNumber,save)
     planner=commission.attach(state,dayNumber,save,function(plan,report,day)
         population.census(state,day,function() end,'balance_plan',function(p,u)
             return planModel.impact(p,economy.occupation(u),report,plan)
@@ -123,7 +127,7 @@ dfhack.onStateChange[key] = function(change)
         repeatutil.cancel(key..'/hornos')
         repeatutil.cancel(key..'/paros')
         if foundry then foundry.close();foundry=nil end
-        council=nil
+        council,welfare=nil,nil
         if planner then planner.close(); planner=nil end
         eventful.onReactionComplete[key] = nil
         state, attached_site = nil, nil
@@ -296,7 +300,12 @@ local function assembly()
         assembly()
     end
     add('Secretaría del partido', function() supplies.panel(state,chooseCitizen,assembly,planner.open) end)
-    if independent then add('Comisión Estatal de Planificación',function() planner.open(assembly) end) end
+    if independent then
+        add(state.charter and 'Legislación de la comuna' or 'Convocar el congreso constituyente',
+            function() legislation.open(state,dayNumber,voters,welfare.needs,save,assembly) end)
+        add('Comisión Estatal de Planificación',function() planner.open(assembly) end)
+    end
+    add('Comisariado de Bienestar Social',function() welfare.open(assembly) end)
     add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(assembly) end)
     add('Estado político de la población', function() politicalBook.open(voters,assembly) end)
     add('Casa de los Sindicatos',function() council.open(assembly) end)
@@ -335,7 +344,17 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...) == 'sindicatos' then
+if (...) == 'leyes' then
+    updateCalendar()
+    legislation.open(state,dayNumber,voters,welfare.needs,save,assembly)
+elseif (...) == 'bienestar' then
+    updateCalendar()
+    welfare.open(assembly)
+elseif (...) == 'textil' then
+    local b=dfhack.gui.getSelectedBuilding(true)
+    if not b then qerror(enc('Selecciona un taller textil.')) end
+    welfare.workshop(b.id,function() end)
+elseif (...) == 'sindicatos' then
     updateCalendar()
     council.open(assembly)
 elseif (...) == 'fundicion' then

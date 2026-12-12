@@ -9,7 +9,8 @@ MOD = HERE.parent / "comuna_del_granito"
 PAGES = {
     "milicia": (32, ["fusil", "cartuchos", "cartuchos_diagonal"]),
     "talleres": (64, ["obra_imprenta", "imprenta", "obra_arsenal", "arsenal", "hoja"]),
-    "instituciones": (32, ["memoria", "comision", "sindicatos", "archivo", "tribunal"]),
+    "instituciones": (32, ["memoria", "comision", "sindicatos", "archivo", "tribunal",
+                           "leyes", "bienestar", "textil"]),
 }
 
 

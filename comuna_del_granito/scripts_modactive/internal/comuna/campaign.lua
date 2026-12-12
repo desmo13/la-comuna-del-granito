@@ -77,8 +77,9 @@ function electSecretary(s, season, candidate, voters, appoint, supports)
     end
     s.last_nomination = {name=candidate.name, season=season, yes=yes, no=no}
     if yes > no then
-        s.secretariat = {id=candidate.id, name=candidate.name, until_season=season+4, manifesto='unused'}
-        return ('%s ocupa la secretaría por un año. A favor: %d. En contra: %d.'):format(candidate.name, yes, no)
+        local term=s.charter and (s.charter.laws.mandato and 2 or s.charter.term) or 4
+        s.secretariat = {id=candidate.id, name=candidate.name, until_season=season+term, manifesto='unused'}
+        return ('%s ocupa la secretaría durante %d estaciones. A favor: %d. En contra: %d.'):format(candidate.name,term,yes,no)
     end
     return ('Candidatura rechazada. A favor: %d. En contra: %d. Podéis presentar otra la estación siguiente.'):format(yes, no)
 end
@@ -96,7 +97,12 @@ function commissionManifesto(s)
     return true
 end
 
-function printEdition(s)
+function printEdition(s,day)
+    local c=s.charter
+    if c and c.laws.prensa then
+        if c.bill and c.bill.hearing and day then c.bill.due=math.max(day,c.bill.due-2) end
+        if inquiryStatus(s)=='open' or inquiryStatus(s)=='investigating' then s.inquiry={status='appeal'} end
+    end
     if s.petition == 'royal_due' then
         s.royal_editions = s.royal_editions + 1
         s.petition = 'royal'

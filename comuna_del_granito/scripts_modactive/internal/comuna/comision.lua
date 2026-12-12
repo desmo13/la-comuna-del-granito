@@ -60,7 +60,7 @@ function attach(state,dayNumber,save,assess,announce,managed)
         if day<=log.lastDay or y<1 then return end
         local stock=native.stocks()
         model.sample(p,log,day,stock)
-        log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed())
+        log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed(),state.charter and state.charter.laws)
         flush()
     end
     function controller.open(back)

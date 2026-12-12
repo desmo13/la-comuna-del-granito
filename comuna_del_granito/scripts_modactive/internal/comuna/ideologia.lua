@@ -61,6 +61,10 @@ local function direction(s,ctx)
     if sealed then scores.central=scores.central+.10*(v.LAW+v.POWER)/2 end
     scores.corona=scores.corona-.08*edict*(v.TRADITION+v.LOYALTY)/2
     local satisfaction=pct(50+20*mood-27*hardship+10*s.comfort-12*s.loss+16*governing+11*policy)
+    if ctx.charter then
+        local affinity=scores[ctx.charter.system] or 0
+        satisfaction=pct(satisfaction+18*affinity)
+    end
     local awareness=pct(25+34*intensity+12*t.CURIOUS+9*t.ASSERTIVENESS+12*press+13*pressure)
     return scores,satisfaction,awareness
 end

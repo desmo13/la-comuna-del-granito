@@ -2,6 +2,10 @@
 
 ![Muestrario de la Comuna](muestrario.png)
 
+## Insignias de la versión 0.11.0
+
+El libro de leyes, la casa con corazón y el carrete identifican las cabeceras de Legislación, Bienestar y Producción automática. Son paneles, por lo que no requieren edificios físicos nuevos. Las columnas 5, 6 y 7 del atlas de 256 × 32 píxeles contienen los dibujos. Para regenerarlos ejecuta `python arte/insignias.py` y luego `python arte/atlas.py` desde la raíz con Pillow instalado. Las fuentes de 32 × 32 están en `arte/edificios`.
+
 ## Qué cambia en el mapa
 
 La imprenta se reconoce por el papel claro entre los montantes. El arsenal lleva una cubierta de acero y un estandarte. Ambos conservan la huella de una casilla y el espacio superior para la silueta. La paleta combina piedra gris, acero azulado, madera, latón y rojo ladrillo.

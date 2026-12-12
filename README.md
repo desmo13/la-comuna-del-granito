@@ -6,7 +6,15 @@ Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigi
 
 En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctrl+E), **Población** (Ctrl+P) y **Memoria** (Ctrl+O). También puedes pulsar los botones con el ratón. [Arte y equilibrio de la milicia](comuna_del_granito/documentacion/arte-y-equilibrio.md)
 
-## Novedades de la versión 0.10.0
+## Novedades de la versión 0.11.0
+
+- Tras la independencia, convoca el **Congreso constituyente**. La ciudadanía elige entre cuatro modelos de gobierno. Propón, debate y deroga nueve leyes desde **Leyes** (Ctrl+I en Órdenes o Nobles).
+- En Ciudadanos, abre **Bienestar** (Ctrl+B) para detectar carencias, repartir dormitorios libres, conceder descansos y reponer ropa.
+- En el taller de agricultor, el telar o la sastrería, pulsa **Producción automática** (Ctrl+X). Cada etapa tiene una reserva configurable.
+
+[Guía de la constitución, el bienestar y la producción textil](comuna_del_granito/README.md#constitución-y-leyes)
+
+## Sindicatos, fundición y partidas
 
 - **Carga de partidas**. Pasa el ratón por un guardado para consultar la sesión más reciente, la fecha del archivo y la versión de la Comuna cuando conste.
 - **Casa de los Sindicatos**. Abre el libro de actas o pulsa Ctrl+Y en Ciudadanos para consultar los ocho consejos, elegir una sede y negociar sus demandas.
@@ -14,10 +22,10 @@ En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctr
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Probar la versión 0.10.0
+## Probar la versión 0.11.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Descarga el [ZIP de la versión 0.10.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.10.0/La-Comuna-del-Granito-0.10.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
+2. Descarga el [ZIP de la versión 0.11.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.11.0/La-Comuna-del-Granito-0.11.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Comuna** en la imprenta para presentar una candidatura.
@@ -28,7 +36,13 @@ Para automatizar la comida o la bebida, ve a **Secretaría → Reservas de cocin
 
 Después de la independencia, la **Comisión Estatal de Planificación** permite aprobar objetivos quinquenales para ocho sectores, seguir la producción y las carencias y consultar el efecto del balance anual sobre los ciudadanos. Abre la comisión desde la secretaría o con `comuna plan`. [Guía de los planes quinquenales](comuna_del_granito/README.md#comisión-estatal-de-planificación)
 
+## Cómo se ha probado la versión 0.11.0
+
+En una copia aislada de una fortaleza con siete ciudadanos se simuló la independencia. Se comprobó la convocatoria, el debate de siete días, la votación de la jornada protegida y la lectura del acta persistente. Se probó la asignación de un dormitorio real, la restauración de labores tras el descanso y el aplazamiento durante una excavación. Se completaron trabajos de procesado de plantas, tejido y confección de camisa. Para lana, pantalones y zapatos se verificó la aceptación de las órdenes por DFHack. Los demás modelos de voto y la derogación se comprobaron por simulación.
+
 ## Desarrollo
+
+Ejecuta `lua pruebas/constitucion.lua` para verificar debates, derogaciones, mayorías, mandatos y efectos sobre el plan. Con `lua pruebas/bienestar.lua` se prueban el reparto de vivienda, la protección de trabajos activos, los descansos y las órdenes textiles.
 
 Ejecuta `lua pruebas/instituciones.lua` para comprobar las fechas, la elección de representantes, los compromisos, las huelgas y las sedes. Con `lua pruebas/fundicion.lua` se comprueban menas externas, reservas, combustible y reparto de lotes entre hornos. Las pruebas utilizan Lua 5.3.
 

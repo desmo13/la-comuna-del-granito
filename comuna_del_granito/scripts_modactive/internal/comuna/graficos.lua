@@ -1,6 +1,7 @@
 -- Sprites de salas y paneles. Las coordenadas se resuelven en el mundo cargado.
 --@ module=true
-local columns={memoria=0,comision=1,sindicatos=2,archivo=3,tribunal=4}
+local columns={memoria=0,comision=1,sindicatos=2,archivo=3,tribunal=4,leyes=5,bienestar=6,textil=7}
+local widthPixels=256
 
 -- Las páginas exclusivas de la interfaz no reciben identificadores de DF.
 -- Conservamos los manejadores y consultamos la textura al dibujar.
@@ -18,7 +19,7 @@ local function texture(name,width,x,y)
         end)
         sheets[width]=ok and handles or false
     end
-    local offset=(y*160+col*32)//width+x+1
+    local offset=(y*widthPixels+col*32)//width+x+1
     local handle=sheets[width] and sheets[width][offset]
     local tile=handle and dfhack.textures.getTexposByHandle(handle)
     if tile and tile>0 then return tile end

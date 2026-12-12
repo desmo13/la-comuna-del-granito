@@ -46,5 +46,5 @@ with Image.open(graphics/'images/milicia.png') as sheet:
     areas = [sheet.crop((x,0,x+32,32)).getchannel('A').histogram()[255] for x in (0,32,64)]
     assert areas[0] < min(areas[1:]), 'Revisar las siluetas del fusil y de los cartuchos'
 with Image.open(graphics/'images/instituciones.png') as atlas:
-    assert atlas.size == (160,32)
+    assert atlas.size == (256,32)
 print("OK: dimensiones, arte editable, fases, coordenadas y páginas de instituciones.")

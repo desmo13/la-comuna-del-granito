@@ -7,6 +7,7 @@ end
 register('campo','HarvestPlants GatherPlants Fish PrepareMeal ButcherAnimal PrepareRawFish MillPlants MakeCheese MilkCreature SlaughterAnimal CollectHiveProducts')
 register('minas','Dig DigChannel CarveUpwardStaircase CarveDownwardStaircase CarveUpDownStaircase CarveRamp CollectClay CollectSand')
 register('metal','SmeltOre MeltMetalObject ForgeAnvil ExtractMetalStrands')
+register('industria','ProcessPlants WeaveCloth SpinThread')
 register('vivienda','ConstructBuilding ConstructBed')
 register('sanidad','ConstructSplint ConstructCrutch ConstructTractionBench')
 register('milicia','MakeWeapon MakeShield MakeAmmo MakeQuiver ConstructCatapultParts ConstructBallistaParts ConstructBoltThrowerParts MakeBallistaArrowHead AssembleSiegeAmmo MakeTrapComponent')

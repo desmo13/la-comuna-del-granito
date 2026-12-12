@@ -18,6 +18,8 @@ local model=loadModule('quinquenio')
 local book={history={},draft=model.goals()}
 assert(not model.approve(book,'commune',111))
 for _,g in pairs(book.draft) do g.target=10 end
+assert(not model.approve(book,'commune',111))
+book.draft.ciencia.target=9
 assert(not model.approve(book,'colony',111))
 assert(model.approve(book,'commune',111) and not model.approve(book,'commune',111))
 local p=book.active
@@ -167,12 +169,12 @@ local key='comuna_del_granito/diario_quinquenal'
 local job={id=55,job_type=df.job_type.Dig}
 hook.onJobCompleted[key](job); hook.onJobCompleted[key](job)
 assert(store[key].years[1].counts.minas==1)
-c.discovery('aulas',day)
-c.discovery('aulas',day)
+c.discovery('censo',day)
+c.discovery('censo',day)
 assert(store[key].years[1].counts.ciencia==1)
 c.close(); assert(not hook.onJobCompleted[key])
 state=copy(state); c=attach(); c.tick() -- recarga el mismo día
-c.discovery('aulas',day)
+c.discovery('censo',day)
 assert(store[key].years[1].counts.ciencia==1)
 hook.onJobCompleted[key](job)
 assert(store[key].years[1].counts.minas==1 and store[key].years[1].days==1)

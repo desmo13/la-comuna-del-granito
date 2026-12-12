@@ -2,6 +2,10 @@
 
 ![Muestrario de la Comuna](muestrario.png)
 
+## Investigación v1 · 0.13.0
+
+El árbol activo usa el observatorio y los emblemas de industria, abastecimiento y gestión en las columnas 8, 9, 10 y 14. Las columnas 11 a 13 quedan reservadas. Las [vistas de la Academia](academia.md) reconstruyen la disposición observada en el juego.
+
 ## Academia de Ciencias · 0.12.0
 
 La Academia se identifica por el observatorio con telescopio y estandarte. Cada rama tiene un emblema propio. Los siete gráficos ocupan las columnas 8 a 14 en el atlas de 480 × 32. Las fuentes y la generación siguen el proceso descrito a continuación.

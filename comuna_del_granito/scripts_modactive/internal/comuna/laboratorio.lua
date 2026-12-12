@@ -30,6 +30,7 @@ function setHall(state,z)
         if b and b.name=='Academia de Ciencias' then b.name=dfhack.utf2df(d.hall.old) end
         d.hall=nil
     end
+    d.present,d.day={},nil
     if z then
         d.hall={id=z.id,old=dfhack.df2utf(z.name)}
         z.name='Academia de Ciencias'
@@ -42,10 +43,11 @@ local function member(u,state)
     local function skill(name) return dfhack.units.getNominalSkill(u,df.job_skill[name]) end
     local person={id=u.id,hf=u.hist_figure_id,skills={},name=dfhack.df2utf(
         dfhack.translation.translateName(dfhack.units.getVisibleName(u))),
-        logic=skill('LOGIC'),teach=skill('TEACHING')}
+        logic=skill('LOGIC'),stressed=dfhack.units.getStressCategory(u)<=1}
     for _,b in ipairs(science.branches) do person.skills[b.skill]=skill(b.skill) end
     if state.welfare and state.welfare.leave[tostring(u.id)] then person.reason='De permiso'
     elseif df.profession.attrs[u.profession].military then person.reason='De servicio'
+    elseif u.counters2.hunger_timer>75000 or u.counters2.thirst_timer>50000 then person.reason='Hambre o sed graves'
     elseif u.job.current_job then person.reason='Con otra tarea'
     elseif u.counters.unconscious>0 then person.reason='Inconsciente' end
     return person
@@ -72,8 +74,8 @@ local function available(state,now)
     for i=1,#ready do list[i]=ready[1+(i-1+shift)%#ready] end
     return list
 end
-local function inventory()
-    local s={stock=economy.stocks(),busy={},shops={},products={}}
+local function inventory(stock)
+    local s={stock=stock or economy.stocks(),busy={},shops={},products={}}
     for _,b in ipairs(df.global.world.buildings.all) do
         local kind=b:getType()
         if (kind==df.building_type.Workshop or kind==df.building_type.Furnace) and finished(b) then
@@ -154,39 +156,15 @@ local function count(s,k)
     end
     return s.products[typ]
 end
-local function extra(state,k,day)
-    if k=='cama' then
-        local rows,byId,free=reqscript('internal/comuna/bienestar_df').census(state.welfare,day)
-        local n=0
-        for _,p in ipairs(rows) do
-            local partner=p.spouse and byId[p.spouse]
-            if p.adult and p.homeless and (not partner or not partner.adult or p.id<p.spouse) then n=n+1 end
-        end
-        return math.max(0,n-#free)
-    elseif k=='puerta' then
-        local n=0
-        for _,z in ipairs(df.global.world.buildings.other.ZONE_BEDROOM) do
-            if z.spec_sub_flag.active then
-                local closed=false
-                for _,b in ipairs(z.contained_buildings) do
-                    if b:getType()==df.building_type.Door and finished(b) then closed=true;break end
-                end
-                if not closed then n=n+1 end
-            end
-        end
-        return n
-    end
-    return 0
-end
-function replenish(state,day)
+function replenish(state,day,stock)
     local d=state.science
     if not next(d.reserves) then return end
-    local s=inventory()
+    local s=inventory(stock)
     for _,b in ipairs(science.branches) do
         for _,key in ipairs(b.nodes) do
             local k=science.projects[key].reserve
             if k and d.done[key] and d.reserves[key] then
-                local have,goal=count(s,k),d.reserves[key]+extra(state,k,day)
+                local have,goal=count(s,k),d.reserves[key]
                 local reason=have>=goal and 'Cubierta' or order(s,k,math.min(3,goal-have))
                 d.messages[key]=('%d/%d · %s'):format(have,goal,reason)
             end
@@ -194,7 +172,8 @@ function replenish(state,day)
     end
 end
 function attach(state,dayNumber,save,announce,discovered)
-    local d=state.science or science.new()
+    local d=state.science and state.science.version==1 and state.science or science.new()
+    d.present={} -- Tras cargar hay que observar un intervalo completo de trabajo.
     state.science=d
     local c={}
     function c.close() eventful.onJobCompleted[key]=nil end
@@ -238,11 +217,15 @@ function attach(state,dayNumber,save,announce,discovered)
             announce('Descubrimiento · '..p.name..' · '..record.authors[1].name)
         end) then save() end
     end
-    function c.daily()
+    function c.daily(roll)
         local day=dayNumber()
         if d.day==day then return end
         d.day=day
-        if next(d.reserves) then replenish(state,day);save() end
+        if not d.hall and not next(d.work) and not next(d.reserves) then return end
+        local stock=economy.stocks()
+        d.agenda=science.agenda(state,roll,stock.foodLow or stock.drinkLow)
+        if next(d.reserves) then replenish(state,day,stock) end
+        save()
     end
     function c.open(back)
         reqscript('internal/comuna/academia').open(state,save,back)

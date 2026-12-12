@@ -4,13 +4,17 @@ Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigi
 
 ![Talleres, instituciones y milicia](comuna_del_granito/documentacion/muestrario.png)
 
-En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctrl+E), **Población** (Ctrl+P) y **Memoria** (Ctrl+O). También puedes pulsar los botones con el ratón. [Arte y equilibrio de la milicia](comuna_del_granito/documentacion/arte-y-equilibrio.md)
+En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctrl+E), **Población** (Ctrl+P), **Memoria** (Ctrl+O) y **Academia** (Ctrl+G). También puedes pulsar los botones con el ratón. [Arte y equilibrio de la milicia](comuna_del_granito/documentacion/arte-y-equilibrio.md)
 
-## Novedades de la versión 0.12.0
+## Novedades de la versión 0.13.0
 
-Pulsa **Ctrl+G** para abrir la **Academia de Ciencias**. Elige una sala de reunión con mesa, designa al equipo y explora 18 investigaciones en seis ramas. Cada proyecto requiere tiempo de estudio y prototipos terminados. Los descubrimientos desbloquean automatizaciones y conjuntos de producción, pueden satisfacer demandas sindicales y cuentan para el quinquenio.
+**Investigación v1** reúne nueve tecnologías en tres ramas. Pulsa **Ctrl+G** para abrir la Academia. Elige una zona de reunión con mesa, designa investigadores y encarga las muestras. El equipo dedica jornadas de estudio a un proyecto cada vez. Las decisiones políticas, los pactos sindicales y el abastecimiento influyen en el orden de trabajo.
 
-[Guía del árbol tecnológico](comuna_del_granito/documentacion/academia.md) · [Pruebas de integración](comuna_del_granito/documentacion/pruebas-0.12.md)
+Crea un mundo nuevo. Los registros de investigación de la versión anterior tienen otra estructura.
+
+![Reconstrucción del árbol tecnológico a partir de las celdas del juego](comuna_del_granito/documentacion/vista-arbol.png)
+
+[Guía y cuatro vistas reconstruidas](comuna_del_granito/documentacion/academia.md) · [Comprobaciones y límites](comuna_del_granito/documentacion/pruebas-0.13.md)
 
 ## Constitución, leyes y bienestar
 
@@ -28,10 +32,10 @@ Pulsa **Ctrl+G** para abrir la **Academia de Ciencias**. Elige una sala de reuni
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Probar la versión 0.12.0
+## Probar la versión 0.13.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Descarga el [ZIP de la versión 0.12.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.12.0/La-Comuna-del-Granito-0.12.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
+2. Descarga el [ZIP de la versión 0.13.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.13.0/La-Comuna-del-Granito-0.13.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Comuna** en la imprenta para presentar una candidatura.
@@ -42,13 +46,13 @@ Para automatizar la comida o la bebida, ve a **Secretaría → Reservas de cocin
 
 Después de la independencia, la **Comisión Estatal de Planificación** permite aprobar objetivos quinquenales para nueve sectores, seguir la producción y las carencias y consultar el efecto del balance anual sobre los ciudadanos. Abre la comisión desde la secretaría o con `comuna plan`. [Guía de los planes quinquenales](comuna_del_granito/README.md#comisión-estatal-de-planificación)
 
-## Pruebas de la versión 0.12.0
+## Pruebas de la versión 0.13.0
 
-En una copia aislada de Dwarf Fortress se terminaron nueve descubrimientos entre las seis ramas. Se comprobaron los pactos científicos, el registro de autores, los talleres y el recuento del quinquenio. [Resultados y límites de las pruebas](comuna_del_granito/documentacion/pruebas-0.12.md)
+En una copia aislada de Dwarf Fortress se terminaron tres descubrimientos, uno por rama. Se comprobaron la pausa y reanudación, la autoría, la reserva de mecanismos, las demandas científicas y el recuento del quinquenio. [Resultados y límites de las pruebas](comuna_del_granito/documentacion/pruebas-0.13.md)
 
 ## Desarrollo
 
-Con Lua 5.3, `lua pruebas/ciencia.lua` recorre las 18 tecnologías y las seis recetas. `pruebas/integracion.lua` se ejecuta en DFHack con la fortaleza en pausa.
+Con Lua 5.3, `lua pruebas/ciencia.lua` recorre las nueve tecnologías y las tres recetas. `pruebas/integracion.lua` se ejecuta en DFHack con la fortaleza en pausa.
 
 Ejecuta `lua pruebas/constitucion.lua` para verificar debates, derogaciones, mayorías, mandatos y efectos sobre el plan. Con `lua pruebas/bienestar.lua` se prueban el reparto de vivienda, la protección de trabajos activos, los descansos y las órdenes textiles.
 

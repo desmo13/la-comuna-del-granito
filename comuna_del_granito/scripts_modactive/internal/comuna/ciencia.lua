@@ -2,11 +2,8 @@
 -- Catálogo declarativo. Una muestra de tiempo equivale a 100 ticks libres.
 branches={
     {key='metal',name='Industria y metalurgia',skill='SMELT',label='Fundición'},
-    {key='campo',name='Agricultura y alimentación',skill='PLANT',label='Agricultura'},
-    {key='sanidad',name='Medicina y sanidad',skill='DIAGNOSE',label='Diagnóstico'},
-    {key='vivienda',name='Ingeniería y construcción',skill='CARPENTRY',label='Carpintería'},
-    {key='ciencia',name='Ciencia y educación',skill='KNOWLEDGE_ACQUISITION',label='Aprendizaje'},
-    {key='gestion',name='Administración y planificación económica',skill='ORGANIZATION',label='Organización'},
+    {key='campo',name='Agricultura y abastecimiento',skill='PLANT',label='Agricultura'},
+    {key='gestion',name='Administración y planificación',skill='ORGANIZATION',label='Organización'},
 }
 -- Tarea, producto, taller, nombre en castellano y recurso.
 recipes={
@@ -14,13 +11,8 @@ recipes={
     mesa={'ConstructTable','TABLE','Carpenters','mesa'},
     barril={'MakeBarrel','BARREL','Carpenters','barril'},
     cubo={'MakeBucket','BUCKET','Carpenters','cubo'},
-    cama={'ConstructBed','BED','Carpenters','cama'},
-    puerta={'ConstructDoor','DOOR','Carpenters','puerta'},
     arcon={'ConstructChest','BOX','Carpenters','cofre'},
     cajon={'ConstructBin','BIN','Carpenters','cajón'},
-    ferula={'ConstructSplint','SPLINT','Carpenters','férula'},
-    muleta={'ConstructCrutch','CRUTCH','Carpenters','muleta'},
-    bloque={'ConstructBlocks','BLOCKS','Masons','bloques','stone'},
     molino={'ConstructQuern','QUERN','Masons','molino manual','stone'},
     mecanismo={'ConstructMechanisms','TRAPPARTS','Mechanics','mecanismo','stone'},
     carbon={'MakeCharcoal','BAR','WoodFurnace','carbón vegetal'},
@@ -34,7 +26,7 @@ local function add(branch,key,title,short,days,prototype,count,benefit,effect,cr
     if cross then requires[#requires+1]=cross end
     assert(not projects[key] and recipes[prototype])
     projects[key]={key=key,branch=b.key,name=title,short=short,skill=b.skill,field=b.label,
-        cost=days*120,prototype=prototype,count=count,benefit=benefit,reserve=effect,requires=requires}
+        cost=days*1200,prototype=prototype,count=count,benefit=benefit,reserve=effect,requires=requires}
     b.nodes[#b.nodes+1]=key
 end
 add(1,'series','Piezas normalizadas','Piezas',3,'cajon',1,'Reserva automática de mecanismos de piedra.','mecanismo')
@@ -43,42 +35,75 @@ add(1,'turnos','Turnos de fundición','Turnos',9,'carbon',3,'Revisa hornos autom
 add(2,'silos','Conservación de cosechas','Silos',2,'barril',1,'Repone barriles según recipientes vacíos.','barril')
 add(2,'molienda','Molienda descentralizada','Molinos',5,'cubo',2,'Reserva de molinos manuales de piedra.','molino')
 add(2,'raciones','Raciones por habitante','Raciones',8,'molino',1,'El plan repone comida y bebida por habitante.',nil,'censo')
-add(3,'higiene','Higiene de las salas','Higiene',2,'cubo',1,'Reserva automática de cubos para el hospital.','cubo')
-add(3,'fracturas','Traumatología','Férulas',4,'ferula',1,'Reserva automática de férulas de madera.','ferula')
-add(3,'movilidad','Rehabilitación','Muletas',7,'muleta',2,'Reserva automática de muletas de madera.','muleta')
-add(4,'modulos','Construcción modular','Bloques',3,'puerta',1,'Reserva automática de bloques de piedra.','bloque')
-add(4,'dormitorios','Vivienda obrera','Camas',5,'cama',2,'Reserva de camas según los adultos sin dormitorio.','cama')
-add(4,'privacidad','Aislamiento de estancias','Puertas',8,'bloque',3,'Repone puertas para dormitorios sin cerrar.','puerta')
-add(5,'aulas','Aulas de formación','Aulas',1,'banco',1,'Admite dos investigadores por mesa en vez de uno.')
-add(5,'grupos','Grupos de estudio','Grupos',4,'mesa',2,'Permite trabajar en dos proyectos a la vez.')
-add(5,'tutoria','Tutoría científica','Tutoría',7,'arcon',2,'El mejor docente comparte su pericia con el equipo.',nil,'censo')
-add(6,'censo','Censo de almacenes','Censo',2,'mesa',1,'Reserva automática de cajones de transporte.','cajon')
-add(6,'revision','Revisión del quinquenio','Revisión',5,'cajon',2,'Permite cambiar prioridades con el plan en marcha.')
-add(6,'ritmo','Nivelación de cargas','Ritmo',9,'arcon',3,'Asigna antes los encargos con mayor retraso relativo.',nil,'grupos')
+add(3,'censo','Censo de almacenes','Censo',2,'mesa',1,'Reserva automática de cajones de transporte.','cajon')
+add(3,'revision','Revisión del quinquenio','Revisión',5,'cajon',2,'Permite cambiar prioridades con el plan en marcha.')
+add(3,'ritmo','Nivelación de cargas','Ritmo',9,'arcon',3,'Asigna antes los encargos con mayor retraso relativo.',nil,'series')
 -- Recetas de conjunto. El gestor produce las piezas mediante trabajos nativos.
 kits={
-    aulas={name='Puesto docente',items={'mesa','banco'}},
+    series={name='Almacén de piezas',items={'cajon','arcon'}},
     silos={name='Estación de trasiego',items={'barril','cubo'}},
-    fracturas={name='Puesto de primeros auxilios',items={'ferula','cubo','cama'}},
-    movilidad={name='Equipo de rehabilitación',items={'muleta','ferula','banco'}},
-    dormitorios={name='Dormitorio equipado',items={'cama','puerta','arcon'}},
     censo={name='Puesto de contabilidad',items={'cajon','mesa','banco'}},
 }
-preferences={consejos='vivienda',central='metal',anarquia='ciencia',reforma='sanidad',corona='gestion',apolitico='campo'}
-interests={minas='metal',metal='metal',campo='campo',industria='ciencia',vivienda='vivienda',
-    transporte='gestion',sanidad='sanidad',milicia='sanidad'}
+preferences={consejos='gestion',central='metal',anarquia='campo',reforma='gestion',corona='metal',apolitico='campo'}
+interests={minas='metal',metal='metal',campo='campo',industria='metal',vivienda='gestion',
+    transporte='gestion',sanidad='campo',milicia='metal'}
+local sectors={metal={'metal','minas','industria'},campo={'campo','bebidas'},gestion={'vivienda','sanidad'}}
+local governments={central='metal',anarquia='campo',reforma='gestion'}
+-- Las urnas y los pactos desempatan las prioridades fijadas por el jugador.
+function agenda(state,roll,shortage)
+    local vote={}
+    for _,b in ipairs(branches) do vote[b.key]=0 end
+    local system=state.charter and state.charter.system
+    local laws=state.charter and state.charter.laws or {}
+    local plan=state.planning and state.planning.active
+    for _,v in ipairs(roll) do
+        local k=preferences[v.profile.ideology]
+        if k and vote[k] then vote[k]=vote[k]+1 end
+    end
+    local result={urgent=shortage and laws.reparto or false,shortage=shortage,branches={},petitions={}}
+    for _,b in ipairs(branches) do
+        local level=0
+        if plan then
+            for _,k in ipairs(sectors[b.key] or {}) do
+                local goal=plan.goals[k]
+                if goal and goal.target>0 then level=math.max(level,goal.priority) end
+            end
+        end
+        local share=vote[b.key]*100//math.max(1,#roll)
+        local score=share+level*20+(governments[system]==b.key and 25 or 0)
+        if b.key=='campo' and shortage then score=score+60 end
+        result.branches[b.key]={votes=vote[b.key],level=level,score=score}
+    end
+    for sector in pairs(interests) do
+        local g=state.unions and state.unions[sector]
+        local c=g and g.claim
+        if c and c.kind=='ciencia' and not c.rejected and projects[c.project] then
+            local weight=30+(system=='consejos' and 30 or 0)+(laws.autonomia and 20 or 0)+(c.agreed and 40 or 0)
+            result.petitions[c.project]=(result.petitions[c.project] or 0)+weight
+        end
+    end
+    return result
+end
+function backing(d,p)
+    local a=d.agenda
+    if not a then return 0 end
+    return a.branches[p.branch].score+(a.petitions[p.key] or 0)
+end
 function new()
-    return {team={},work={},done={},history={},reserves={},messages={}}
+    return {version=1,team={},work={},done={},history={},reserves={},messages={}}
 end
 function missing(d,p)
     for _,k in ipairs(p.requires) do if not d.done[k] then return projects[k] end end
 end
 function request(d,key,priority)
     local p=projects[key]
-    if not p or d.done[key] or missing(d,p) or priority<0 or priority>3 then return false end
-    local w=d.work[key] or {points=0,samples=0,authors={}}
+    if not p or d.done[key] or missing(d,p) or math.type(priority)~="integer" or priority<0 or priority>3 then return false end
+    local w=d.work[key] or {study=0,samples=0,authors={}}
     w.priority=priority
-    if priority==0 then w.follow=nil end
+    if priority==0 then
+        w.follow=nil
+        for id,project in pairs(d.present or {}) do if project==key then d.present[id]=nil end end
+    end
     d.work[key]=w
     return true
 end
@@ -96,7 +121,12 @@ function queue(d)
     end
     table.sort(q,function(a,b)
         local x,y=d.work[a.key],d.work[b.key]
+        if d.agenda and d.agenda.urgent and (a.branch=='campo')~=(b.branch=='campo') then
+            return a.branch=='campo'
+        end
         if x.priority~=y.priority then return x.priority>y.priority end
+        local ax,bx=backing(d,a),backing(d,b)
+        if ax~=bx then return ax>bx end
         return a.key<b.key
     end)
     return q
@@ -126,44 +156,50 @@ function specimen(d,job,tick,id,owner)
         end
     end
 end
-function slots(d,tables) return tables*(d.done.aulas and 2 or 1) end
+function slots(d,tables) return tables end
+function current(d)
+    for _,p in ipairs(queue(d)) do
+        if d.work[p.key].study<p.cost then return p end
+    end
+end
+-- Cada turno se comprueba en sus dos extremos. No se recupera tiempo
+-- de una pausa, ausencia o periodo sin sede.
 function step(d,now,tables,people,day,discover)
     if d.last and now<d.last+100 then return false end
-    d.last=now
-    local q=queue(d)
-    if #q==0 or tables<1 then return false end
-    local active={}
-    for _,p in ipairs(q) do
-        if d.work[p.key].points<p.cost then active[#active+1]=p end
-        if #active>=(d.done.grupos and 2 or 1) then break end
-    end
-    local n=math.min(slots(d,tables),#people)
-    local bonus=0
-    if d.done.tutoria and n>1 then
-        for i=1,n do bonus=math.max(bonus,people[i].teach//2+2) end
-    end
+    local prior=(d.last and now-d.last==100) and d.present or nil
+    d.last,d.present=now,{}
+    if tables<1 then return false end
+    local p=current(d)
     local changed=false
-    for i=1,n do
-        if #active==0 then break end
-        local p=active[1+(i-1)%#active]
-        local w,u=d.work[p.key],people[i]
-        local amount=math.min(p.cost-w.points,10+u.skills[p.skill]+u.logic//2+bonus)
-        if amount>0 then
+    if p then
+        local w=d.work[p.key]
+        local ready={}
+        for _,u in ipairs(people) do
+            local key=tostring(u.id)
+            d.present[key]=p.key
+            if prior and prior[key]==p.key then ready[#ready+1]=u end
+        end
+        for i=1,math.min(slots(d,tables),#ready) do
+            if w.study>=p.cost then break end
+            local u=ready[i]
             local k=tostring(u.id)
-            local a=w.authors[k] or {id=u.id,hf=u.hf,name=u.name,points=0}
-            a.points=a.points+amount
+            local efficiency=100+math.min(80,5*u.skills[p.skill])+math.min(20,2*u.logic)
+            if u.stressed then efficiency=efficiency//2 end
+            local amount=math.min(p.cost-w.study,efficiency)
+            local a=w.authors[k] or {id=u.id,hf=u.hf,name=u.name,study=0,ticks=0}
+            a.study,a.ticks=a.study+amount,a.ticks+100
             w.authors[k]=a
-            w.points=w.points+amount
+            w.study=w.study+amount
             changed=true
         end
     end
-    for _,p in ipairs(q) do
+    for _,p in ipairs(queue(d)) do
         local w=d.work[p.key]
-        if w.points>=p.cost and w.samples>=p.count then
+        if w.study>=p.cost and w.samples>=p.count then
             local authors={}
             for _,a in pairs(w.authors) do authors[#authors+1]=a end
             table.sort(authors,function(a,b)
-                if a.points~=b.points then return a.points>b.points end
+                if a.study~=b.study then return a.study>b.study end
                 return a.id<b.id
             end)
             local record={key=p.key,day=day,authors=authors}

@@ -22,8 +22,8 @@ local function status(d,p)
     local w=d.work[p.key]
     if not w then return 'Libre' end
     if w.priority==0 then return 'Pausa' end
-    if w.points>=p.cost then return 'Muestra' end
-    return ('%d%%'):format(w.points*100//p.cost)
+    if w.study>=p.cost then return 'Muestra' end
+    return ('%d%%'):format(w.study*100//p.cost)
 end
 local function line(d,b)
     local nodes={}
@@ -52,8 +52,8 @@ function open(state,save,back)
             local r=d.history[i]
             local p=science.projects[r.key]
             items[#items+1]=row(('Año %d · %s · %s'):format(r.day//336,p.name,r.authors[1].name),function()
-                local body={('Año %d · día %d'):format(r.day//336,r.day%336+1),benefit(p),'Autoría por puntos de estudio'}
-                for _,a in ipairs(r.authors) do body[#body+1]=a.name..' · '..a.points end
+                local body={('Año %d · día %d'):format(r.day//336,r.day%336+1),benefit(p),'Autores · Tiempo observado y contribución'}
+                for _,a in ipairs(r.authors) do body[#body+1]=('%s · %.2f jornadas · %d%%'):format(a.name,a.ticks/1200,a.study*100//p.cost) end
                 menu(p.name,body,{row('Homenajes en la Casa de la Memoria',function()
                     reqscript('internal/comuna/memoria').open(state,save,history)
                 end)},history,'rama_'..p.branch)
@@ -71,10 +71,11 @@ function open(state,save,back)
             end
             local label=('%s %s · %s %d · %s'):format(d.team[id] and '[+]' or '[ ]',u.name,best,rank,u.reason or 'Disponible')
             rows[#rows+1]=row(label,function()
-                local lines={('Lógica %d · Enseñanza %d'):format(u.logic,u.teach)}
+                local lines={('Lógica %d · %s'):format(u.logic,u.stressed and 'Estrés alto · ritmo reducido' or u.reason or 'Disponible')}
                 for _,b in ipairs(science.branches) do lines[#lines+1]=b.label..' · '..u.skills[b.skill] end
                 menu(u.name,lines,{row(d.team[id] and 'Retirar del equipo' or 'Designar investigador',function()
                     if d.team[id] then d.team[id]=nil else d.team[id]=u.name end
+                    if d.present then d.present[id]=nil end
                     save();team()
                 end)},team)
             end)
@@ -112,21 +113,47 @@ function open(state,save,back)
         local w=d.work[p.key]
         local done=d.done[p.key]
         local r=science.recipes[p.prototype]
-        local body={benefit(p),('Especialidad · %s · %d %s de estudio básico'):format(p.field,p.cost//120,p.cost==120 and 'día' or 'días'),
+        local body={benefit(p),('Especialidad · %s · %d %s de estudio básico'):format(p.field,p.cost//1200,p.cost==1200 and 'día' or 'días'),
             ('Tandas de muestra · %s · %d/%d'):format(r[4],done and p.count or w and w.samples or 0,p.count),
             'Coste del encargo · '..p.count..' de '..(r[5]=='stone' and 'piedra' or 'madera'),
-            ('Estudio · %d/%d puntos · %s'):format(done and p.cost or w and w.points or 0,p.cost,status(d,p))}
+            ('Jornadas equivalentes · %.2f de %d · %s'):format((done and p.cost or w and w.study or 0)/1200,p.cost//1200,status(d,p))}
         local rows={}
         for _,k in ipairs(p.requires) do
             local parent=science.projects[k]
             body[#body+1]=(d.done[k] and '[+] ' or '[ ] ')..'Requiere '..parent.name
             if not d.done[k] then rows[#rows+1]=row('Ir a '..parent.name,function() project(parent,refresh) end) end
         end
+        if w and w.priority==0 then
+            body[#body+1]='Elige una prioridad para reanudar el proyecto.'
+        end
+        if not done and d.agenda then
+            local a=d.agenda
+            if a.petitions[p.key] then body[#body+1]='Reivindicación sindical pendiente.' end
+            if w and w.priority>0 then
+                body[#body+1]='Respaldo para desempates · '..science.backing(d,p)
+            end
+        end
+        if w and next(w.authors) then
+            rows[#rows+1]=row('Ver participantes y jornadas',function()
+                local names={}
+                for _,a in pairs(w.authors) do
+                    names[#names+1]=('%s · %.2f jornadas · %d%% del estudio'):format(a.name,a.ticks/1200,a.study*100//p.cost)
+                end
+                table.sort(names)
+                tell(table.concat(names,'\n'),refresh)
+            end)
+        end
         if w and w.priority>0 and w.samples<p.count then
             body[#body+1]='También sirven trabajos manuales del mismo tipo.'
             if w.notice then body[#body+1]=w.notice end
         end
         if done then
+            body[#body+1]=('Descubierto en el año %d · día %d'):format(done//336,done%336+1)
+            for _,r in ipairs(d.history) do
+                if r.key==p.key then
+                    body[#body+1]='Autor principal · '..r.authors[1].name
+                end
+            end
             local kit=science.kits[p.key]
             if kit then
                 local parts={}
@@ -170,6 +197,10 @@ function open(state,save,back)
     end
     local function branch(b)
         local rows,body={}, {line(d,b),'Especialidad · '..b.label}
+        local support=d.agenda and d.agenda.branches[b.key]
+        if support then
+            body[#body+1]=('Ciudadanos afines %d · Prioridad sectorial %s'):format(support.votes,levels[support.level] or 'Sin meta')
+        end
         for _,v in ipairs(politics.currents) do
             if science.preferences[v.key]==b.key then body[#body+1]='Preferencia · '..v.label end
         end
@@ -187,8 +218,17 @@ function open(state,save,back)
             if not u.reason then ready=ready+1 end
         end
     end
-    local body={('Mesas %d · Puestos %d · Disponibles %d/%d'):format(tables,science.slots(d,tables),ready,count),
-        ('Descubrimientos %d · Proyectos simultáneos %d'):format(#d.history,d.done.grupos and 2 or 1)}
+    local total=0
+    for _ in pairs(science.projects) do total=total+1 end
+    local body={('Mesas %d · Investigadores disponibles %d de %d'):format(tables,ready,count),
+        ('Descubrimientos %d de %d'):format(#d.history,total)}
+    local active=science.current(d)
+    if active then
+        local w=d.work[active.key]
+        body[#body+1]=('En estudio · %s · %s'):format(active.name,status(d,active))
+        body[#body+1]=('Jornadas %.2f/%d · Muestras %d/%d'):format(w.study/1200,active.cost//1200,w.samples,active.count)
+    elseif #science.queue(d)>0 then body[#body+1]='Estudio completo · revisa las muestras pendientes.' end
+    if d.agenda and d.agenda.urgent then body[#body+1]='Escasez · la ley da preferencia al abastecimiento.' end
     if tables<1 then body[#body+1]='Falta sede activa con mesa terminada.'
     elseif count==0 then body[#body+1]='Designa al menos un investigador.'
     elseif ready==0 then body[#body+1]='El equipo está ocupado.' end
@@ -199,10 +239,12 @@ function open(state,save,back)
             local choices={}
             for _,p in ipairs(q) do
                 local w=d.work[p.key]
-                choices[#choices+1]=row(('%s · %s · %s · muestras %d/%d'):format(levels[w.priority],p.name,
+                local mandate=d.agenda and d.agenda.petitions[p.key] and ' · Sindicato' or ''
+                choices[#choices+1]=row(('%s · %s · %s · %d/%d'):format(levels[w.priority],p.name..mandate,
                     status(d,p),w.samples,p.count),function() project(p,home) end)
             end
-            menu('Prioridades científicas',{'Se atiende primero la prioridad más alta.',
+            menu('Prioridades científicas',{'La prioridad más alta se atiende primero salvo emergencia.',
+                'Desempatan población, gobierno, sindicatos y plan.',
                 'Al terminar el estudio, la mesa pasa al siguiente proyecto.'},choices,home)
         end)
     end

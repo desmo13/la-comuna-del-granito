@@ -9,22 +9,24 @@ local lab=reqscript('internal/comuna/laboratorio')
 local art=reqscript('internal/comuna/graficos')
 local d=assert(s.science)
 local saved=dfhack.persistent.getSiteData('comuna_del_granito')
+assert(#science.branches==3 and d.version==1)
 local seen,areas={},{}
 for i,r in ipairs(d.history) do
     local p=assert(science.projects[r.key])
     assert(d.done[r.key]==r.day and not seen[r.key] and not d.work[r.key] and #r.authors>0)
     for _,k in ipairs(p.requires) do assert(seen[k]) end
-    local points=0
+    local study=0
     for _,a in ipairs(r.authors) do
-        assert(a.name and a.id and a.hf and a.points>0)
-        points=points+a.points
+        assert(a.name and a.id and a.hf and a.study>0 and a.ticks>0 and a.ticks%100==0)
+        study=study+a.study
     end
-    assert(points==p.cost and saved.science.history[i].key==r.key)
+    assert(study==p.cost and saved.science.history[i].key==r.key)
     seen[r.key],areas[p.branch]=true,true
 end
 local n=0
 for id in pairs(d.done) do assert(seen[id]) end
 for _,b in ipairs(science.branches) do
+    assert(#b.nodes==3)
     if areas[b.key] then n=n+1 end
     assert(df.job_skill[b.skill])
     if dfhack.screen.inGraphicsMode() then assert(art.icon('rama_'..b.key)) end
@@ -34,7 +36,7 @@ for _,r in pairs(science.recipes) do
 end
 for key,w in pairs(d.work) do
     local p=science.projects[key]
-    assert(w.samples<=p.count and w.points<=p.cost and not science.missing(d,p))
+    assert(w.samples<=p.count and w.study<=p.cost and not science.missing(d,p))
 end
 for id in pairs(d.reserves) do assert(d.done[id] and science.projects[id].reserve) end
 assert(s.welfare and s.unions and c.welfare and c.council and c.foundry and c.academy)

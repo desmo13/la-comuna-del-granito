@@ -25,7 +25,7 @@ function approve(book,regime,day)
     for _,s in ipairs(sectors) do
         local g=book.draft[s.key]
         if not g or math.type(g.target)~='integer' or g.target<0 or g.target>99999
-            or s.manual and (g.auto or g.target>(book.remaining or 18))
+            or s.manual and (g.auto or g.target>(book.remaining or 9))
             or math.type(g.priority)~='integer' or g.priority<1 or g.priority>3 then return false end
         any=any or g.target>0
     end

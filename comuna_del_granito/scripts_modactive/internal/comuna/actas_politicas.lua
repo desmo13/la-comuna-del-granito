@@ -29,6 +29,10 @@ local function sheet(v,name,back)
         ('Estado de ánimo: %s. Necesidades desatendidas: %d de %d.'):format(mood[s.mood+1],s.unmet,s.needs),
         'Hambre grave: '..(s.hungry and 'sí' or 'no')..'. Sed grave: '..(s.thirsty and 'sí' or 'no')..'.',
     }
+    local research=reqscript('internal/comuna/ciencia')
+    for _,b in ipairs(research.branches) do
+        if b.key==research.preferences[p.ideology] then lines[#lines+1]='Preferencia científica · '..b.name end
+    end
     if s.goodLabel then table.insert(lines,'Experiencia favorable: '..s.goodLabel..'.') end
     if s.badLabel then table.insert(lines,'Experiencia desfavorable: '..s.badLabel..'.') end
     if s.lossLabel then table.insert(lines,'Recuerdo adverso: '..s.lossLabel..'.') end

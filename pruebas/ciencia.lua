@@ -12,10 +12,34 @@ end
 local people={person(42,0),person(43,8)}
 local d=m.new()
 d.hall={id=11}
-assert(#m.branches==6 and m.slots(d,2)==2)
+assert(#m.branches==3 and m.slots(d,2)==2)
 assert(not m.request(d,'ritmo',3) and not m.request(d,'inexistente',2))
-assert(m.request(d,'silos',2) and m.request(d,'aulas',3))
-assert(m.favored(d,'anarquia') and not m.favored(d,'apolitico'))
+assert(not m.request(d,'silos',nil) and not m.request(d,'series',2.1))
+assert(m.request(d,'silos',2) and m.request(d,'series',2))
+local roll={{profile={ideology='central'}},{profile={ideology='anarquia'}}}
+local state={charter={system='central',laws={}}}
+d.agenda=m.agenda(state,roll,false)
+assert(m.current(d).key=='series')
+state.charter.system='anarquia'
+d.agenda=m.agenda(state,roll,false)
+assert(m.current(d).key=='silos')
+state.charter.system='consejos'
+state.unions={campo={claim={kind='ciencia',project='silos',agreed=true}}}
+state.charter.laws.autonomia=true
+d.agenda=m.agenda(state,roll,false)
+assert(d.agenda.petitions.silos==120 and m.current(d).key=='silos')
+state.unions=nil
+d.agenda=m.agenda(state,{{profile={ideology='apolitico'}}},false)
+assert(m.current(d).key=='silos')
+state.planning={active={goals={metal={target=5,priority=3}}}}
+d.agenda=m.agenda(state,roll,false)
+assert(m.current(d).key=='series')
+assert(m.request(d,'series',3))
+assert(m.favored(d,'central') and not m.favored(d,'apolitico'))
+state.charter.laws.reparto=true
+d.agenda=m.agenda(state,roll,true)
+assert(m.current(d).key=='silos')
+assert(m.request(d,'silos',0) and m.current(d).key=='series')
 local found=0
 local function announce(p,r)
     found=found+1
@@ -23,35 +47,30 @@ local function announce(p,r)
 end
 assert(not m.step(d,100,0,people,1,announce))
 assert(not m.step(d,200,1,{},1,announce))
-assert(m.step(d,300,1,people,1,announce))
-assert(d.work.aulas.points==10 and d.work.silos.points==0)
-assert(not m.step(d,301,1,people,1,announce))
-assert(m.request(d,'aulas',0))
-assert(m.step(d,400,1,people,1,announce))
-assert(d.work.aulas.points==10 and d.work.silos.points==10)
-assert(not m.specimen(d,'ConstructThrone',450,3))
-assert(m.request(d,'aulas',3))
-for i=5,16 do m.step(d,100*i,1,people,2,announce) end
-assert(found==0 and d.work.aulas.points==m.projects.aulas.cost)
-assert(m.specimen(d,'ConstructThrone',1650,7)=='aulas')
-assert(not m.specimen(d,'ConstructThrone',1650,7))
-m.step(d,1700,1,people,2,announce)
-assert(found==1 and not m.request(d,'aulas',3))
-assert(m.slots(d,1)==2 and d.history[1].authors[1].hf==142)
-assert(m.request(d,'grupos',3))
-assert(m.specimen(d,'ConstructTable',1760,6))
-assert(not m.specimen(d,'ConstructTable',1760,6))
-assert(m.specimen(d,'ConstructTable',1761,6))
-for i=18,37 do m.step(d,100*i,1,people,3,announce) end
-local w=d.work.silos
-assert(d.done.grupos and #d.history[2].authors==2 and d.history[2].authors[1].id==43)
+assert(not m.step(d,300,1,people,1,announce))
+assert(m.step(d,400,2,people,1,announce))
+assert(d.work.series.study==240 and d.work.silos.study==0)
+assert(not m.step(d,401,1,people,1,announce))
+assert(not m.step(d,700,1,people,1,announce))
+people[1].stressed=true
+assert(m.step(d,800,1,people,1,announce))
+assert(d.work.series.study==290)
+people[1].stressed=nil
+assert(m.request(d,'series',0))
+assert(not m.specimen(d,'ConstructBin',850,7))
+assert(not m.step(d,900,2,people,1,announce))
+assert(d.work.series.study==290 and found==0)
 assert(m.request(d,'series',3))
-local before=w.points
-m.step(d,3800,1,people,4,announce)
-assert(w.points==before+18 and d.work.series.points==10)
-d.done.tutoria=4
-m.step(d,3900,1,people,4,announce)
-assert(d.work.series.points==25)
+for i=10,30 do m.step(d,100*i,2,people,2,announce) end
+assert(found==0 and d.work.series.study==m.projects.series.cost)
+assert(m.specimen(d,'ConstructBin',3090,7)=='series')
+assert(not m.specimen(d,'ConstructBin',3090,7))
+m.step(d,3100,1,people,2,announce)
+assert(found==1 and not m.request(d,'series',3))
+assert(#d.history[1].authors==2 and d.history[1].authors[1].hf==143)
+assert(d.history[1].authors[1].ticks>0)
+d=m.new()
+d.hall={id=11}
 assert(m.petition(d,'minas')=='series')
 local councils=module('consejos')
 local members={minas={{id=1,skill=1,ideology='central',conviction=80,support=70,
@@ -79,6 +98,7 @@ for _,b in ipairs(m.branches) do
         if p.reserve then assert(m.recipes[p.reserve]) end
     end
 end
+assert(size==9)
 for n=1,size do
     local nextKey
     for id,p in pairs(m.projects) do
@@ -87,7 +107,7 @@ for n=1,size do
     assert(nextKey and m.request(full,nextKey,2),'Requisitos circulares')
     local p=m.projects[nextKey]
     for j=1,p.count do assert(m.specimen(full,m.recipes[p.prototype][1],clock,j)) end
-    for t=1,p.cost//10 do
+    for t=1,p.cost//100+2 do
         clock=clock+100
         m.step(full,clock,2,people,clock//1200,function() end)
         if full.done[nextKey] then break end
@@ -104,7 +124,7 @@ book2.draft.ciencia.auto=true
 assert(not plan.approve(book2,'commune',1))
 book2.draft.ciencia.auto=false
 assert(plan.approve(book2,'commune',1))
-print('OK: 18 proyectos, costes, tiempo, pausa, prioridades, autoría, tutoría y pactos científicos.')
+print('OK: 9 proyectos, costes, tiempo, pausa, prioridades, autoría, constitución, escasez y pactos científicos.')
 
 local jobs,orders={},{}
 local raw={job_type={},workshop_type={[0]='Carpenters'},building_type={Workshop=1},
@@ -122,14 +142,14 @@ local lab=module('laboratorio',{df=raw,require=function() return {listpairs=ipai
     end})
 local state={science=m.new()}
 stock.wood=30
-assert(lab.assemble(state,'aulas'):find('Falta el descubrimiento') and #submitted==0)
+assert(lab.assemble(state,'censo'):find('Falta el descubrimiento') and #submitted==0)
 state.science=full
 stock.wood=1
-assert(lab.assemble(state,'aulas'):find('Falta madera') and #submitted==0)
+assert(lab.assemble(state,'censo'):find('Falta madera') and #submitted==0)
 stock.wood=30
 raw.job_type[1]='ConstructTable'
 jobs[1]={job_type=1}
-assert(lab.assemble(state,'aulas'):find('produciendo') and #submitted==0)
+assert(lab.assemble(state,'censo'):find('produciendo') and #submitted==0)
 jobs[1]=nil
 for key,kit in pairs(m.kits) do
     assert(lab.assemble(state,key):find('encargado') and #submitted==#kit.items)
@@ -147,10 +167,11 @@ raw.global.world.manager_orders.manager_order_next_id=101
 local chain={science=m.new()}
 local session=repeating.attach(chain,function() return 0 end,function() end,function() end,function() end)
 chain.science.hall={id=11}
-chain.science.done.aulas=1
-assert(m.request(chain.science,'grupos',2) and m.request(chain.science,'censo',3))
-repeating.prototype(chain,m.projects.grupos)
-local w=chain.science.work.grupos
+chain.science.done.silos=1
+raw.job_type[1]='MakeBucket'
+assert(m.request(chain.science,'molienda',2) and m.request(chain.science,'censo',3))
+repeating.prototype(chain,m.projects.molienda)
+local w=chain.science.work.molienda
 assert(w.order==101 and submitted[1].amount_total==1)
 local finish=hooks.onJobCompleted['comuna_del_granito/academia']
 finish({id=1000,job_type=1,order_id=101,completion_timer=12})
@@ -167,4 +188,4 @@ assert(w.samples==2 and not w.follow)
 session.close()
 assert(not next(hooks.onJobCompleted))
 print('OK: muestras unitarias, colisión de prioridades y baja de eventos.')
-print('OK: seis recetas de conjunto, bloqueo tecnológico, materiales y encargos duplicados.')
+print('OK: tres recetas de conjunto, bloqueo tecnológico, materiales y encargos duplicados.')

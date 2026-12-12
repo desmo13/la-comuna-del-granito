@@ -67,7 +67,7 @@ local function updateCalendar()
     local roll = voters()
     council.tick(roll)
     welfare.tick()
-    academy.daily()
+    academy.daily(roll)
     if planner then planner.tick() end
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()

@@ -153,6 +153,7 @@ local aggregate=model.summary({{profile={ideology='central',satisfaction=56,awar
 assert(aggregate.support==1 and aggregate.unhappy==1 and aggregate.awareness==30 and aggregate.distribution.central==2)
 local empty=model.summary({})
 assert(empty.total==0 and empty.support==0 and empty.unhappy==0 and empty.awareness==0)
+loadModule('ciencia')
 local dialog={}
 local ui=loadModule('actas_politicas',{require=function()
     return {showListPrompt=function(title,body,_,choices) dialog={title=title,body=body,choices=choices} end,
@@ -164,6 +165,7 @@ ui.open(getRoll,function() returned=true end)
 assert(dialog.title=='Estado político de la población' and #dialog.choices==3)
 for _,c in ipairs(model.currents) do assert(dialog.body:find(c.label,1,true)) end
 dialog.choices[1].on_select()
+assert(dialog.body:find('Preferencia científica'))
 assert(dialog.title==u.name and dialog.body:find('Convicción',1,true) and dialog.body:find('requisa',1,true))
 dialog.back()
 dialog.choices[#dialog.choices].on_select()

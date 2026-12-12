@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.12.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.13.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -26,9 +26,9 @@ Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destilerías
 
 ## Academia de Ciencias
 
-Abre **Academia** (Ctrl+G) o ejecuta `comuna academia`. Elige una zona de reunión libre con mesa, designa investigadores y selecciona un proyecto en el árbol. Para empezar, prueba **Aulas de formación**. Pide la silla de muestra al gestor y deja que transcurra el tiempo. Hay 18 tecnologías en seis ramas, seis recetas de conjunto y un registro de autoría conectado con la Casa de la Memoria.
+Abre **Academia** (Ctrl+G) o ejecuta `comuna academia`. Elige una zona de reunión libre con mesa, designa investigadores y selecciona un proyecto. Prueba primero **Conservación de cosechas** y encarga el barril de muestra. Investigación v1 cuenta con nueve tecnologías, tres ramas y tres recetas de conjunto. Crea un mundo nuevo para esta versión. Los registros de investigación anteriores no se migran.
 
-[Catálogo, costes y condiciones de cada proyecto](documentacion/academia.md) · [Pruebas en Dwarf Fortress y simulaciones](documentacion/pruebas-0.12.md)
+[Catálogo y cuatro vistas reconstruidas](documentacion/academia.md) · [Pruebas y lista de comprobación visual](documentacion/pruebas-0.13.md)
 
 ## Constitución y leyes
 
@@ -126,7 +126,7 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta. Al abrir una campaña anterior con los scripts actualizados se crean las fichas a partir de la situación presente y se conservan el régimen, los mandatos y las votaciones registradas.
 
-Para usar todas las funciones de la versión 0.12.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
+Para usar todas las funciones de la versión 0.13.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
 
 ## Secretaría del partido
 
@@ -169,7 +169,7 @@ El panel cuenta los trabajos que DFHack comunica como terminados desde la aproba
 
 ## Casa de la Memoria
 
-1. Abre **Casa de la Memoria** en el libro de actas o ejecuta `comuna memoria` en DFHack. Elige un dirigente actual o anterior de tu fortaleza. El archivo incluye a los provisionales y recupera nombramientos que ya figuren en la historia local.
+1. Abre **Casa de la Memoria** en el libro de actas o ejecuta `comuna memoria` en DFHack. Elige un dirigente actual o anterior de tu fortaleza o un investigador que figure en un descubrimiento. El archivo incluye a los provisionales y recupera nombramientos que ya figuren en la historia local.
 2. Pulsa **Encargar una estatua de piedra**. Un taller de cantería necesita piedra y un trabajador disponible. Puedes consultar o cancelar el encargo en las órdenes de trabajo. Mientras esté pendiente, la ficha te lo indica. Cuando termine podrás encargar otra copia.
 3. Dibuja una **zona de reunión** en la sala que quieres dedicar. Desde la ficha del dirigente, pulsa **Dedicar una sala a este dirigente**, elige la zona y confirma su nuevo nombre. Solo aparecen zonas libres de otra institución. La sala puede dedicarse mientras el cantero trabaja.
 4. Cuando la estatua esté tallada, constrúyela como mobiliario dentro de esa zona. En la selección de objetos puedes consultar a quién representa. La ficha de la Casa de la Memoria muestra el nombre de la sala, el año de la dedicatoria y **Retrato instalado en la sala** cuando encuentra allí una estatua del dirigente elegido.
@@ -196,7 +196,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.12.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.13.0 activa.
 
 ## Equipar a la milicia
 

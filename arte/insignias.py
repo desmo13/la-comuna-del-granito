@@ -203,3 +203,35 @@ for y,n in [(11,2),(15,3),(19,1)]:
         x=9+3*i+(3 if i>=n else 0)
         rect(x,y-1,x+1,y+1,light if i<n else coral)
 save('rama_gestion')
+
+# Pliego doblado, cabecera a dos tintas y columnas.
+canvas()
+rect(5,6,29,28,oak,dark)
+rect(3,3,26,26,paper,dark)
+rect(5,5,24,9,ruby)
+for x in [7,10,14,18,21]:
+    rect(x,6,x+1,8,light)
+rect(5,11,14,17,blue)
+poly([(5,16),(9,12),(11,15),(13,14),(14,17),(5,17)],teal)
+for x,h in [(5,19),(16,11)]:
+    for y in range(h,25,2):
+        stroke([(x,y),(x+8-(y%3),y)],brown)
+poly([(21,26),(26,21),(26,26)],gold,wood)
+save('prensa')
+
+# Estrado con tres delegados y estandartes de los talleres.
+canvas()
+for x,c in [(4,ruby),(13,red),(22,ruby)]:
+    rect(x,2,x+6,15,c,dark)
+    rect(x+2,4,x+4,6,gold)
+for x,y,c in [(8,12,teal),(24,12,teal),(16,9,coral)]:
+    rect(x-4,y+4,x+4,22,c,dark)
+    rect(x-3,y,x+3,y+6,wood,dark)
+    rect(x-2,y+1,x+2,y+3,light)
+    rect(x-1,y+4,x+1,y+6,brown)
+rect(2,20,29,26,brown,dark)
+rect(3,21,28,22,oak)
+rect(10,18,21,29,ruby,dark)
+rect(11,19,20,20,gold)
+poly([(16,21),(17,23),(19,23),(17,25),(18,27),(16,26),(13,27),(14,25),(12,23),(15,23)],light)
+save('congreso')

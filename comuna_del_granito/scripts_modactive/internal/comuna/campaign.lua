@@ -56,11 +56,11 @@ end
 function canNominate(s, season)
     if s.local_editions == 0 or s.secretariat then return false end
     local last = s.last_nomination
-    return not last or last.season ~= season or last.yes > last.no
+    return not last or last.season ~= season or last.won or last.won==nil and last.yes > last.no
 end
 
 -- Una candidatura se somete a ratificación por los adultos presentes.
-function electSecretary(s, season, candidate, voters, appoint, supports)
+function electSecretary(s, season, candidate, voters, appoint, supports, scrutiny)
     if not canNominate(s, season) then return end
     local yes, nominated = 0, false
     for _, voter in ipairs(voters) do
@@ -72,11 +72,13 @@ function electSecretary(s, season, candidate, voters, appoint, supports)
     end
     if not nominated then return end
     local no = #voters - yes
-    if yes > no and appoint and not appoint() then
+    local won=yes>no
+    if scrutiny then won=scrutiny.pass end
+    if won and appoint and not appoint() then
         return 'El puesto o la candidatura ya no están disponibles. El congreso puede repetir la votación.'
     end
-    s.last_nomination = {name=candidate.name, season=season, yes=yes, no=no}
-    if yes > no then
+    s.last_nomination = {name=candidate.name, season=season, yes=yes, no=no, won=won, id=candidate.id}
+    if won then
         local term=s.charter and (s.charter.laws.mandato and 2 or s.charter.term) or 4
         s.secretariat = {id=candidate.id, name=candidate.name, until_season=season+term, manifesto='unused'}
         return ('%s ocupa la secretaría durante %d estaciones. A favor: %d. En contra: %d.'):format(candidate.name,term,yes,no)

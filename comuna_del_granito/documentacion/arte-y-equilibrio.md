@@ -2,6 +2,10 @@
 
 ![Muestrario de la Comuna](muestrario.png)
 
+## Vida pública · 0.14.0
+
+El archivo usa la columna 3 que se había reservado para esta institución. El pliego de prensa y el estrado del congreso ocupan las columnas 15 y 16. Las facciones comparten el estrado. La lámina de cabeceras mide 544 × 32 y la de mapa 32 × 544. Los dos dibujos nuevos se generan con `arte/insignias.py`. Ejecuta después `python arte/atlas.py` para reunir las piezas.
+
 ## Investigación v1 · 0.13.0
 
 El árbol activo usa el observatorio y los emblemas de industria, abastecimiento y gestión en las columnas 8, 9, 10 y 14. Las columnas 11 a 13 quedan reservadas. Las [vistas de la Academia](academia.md) reconstruyen la disposición observada en el juego.
@@ -27,7 +31,7 @@ La imprenta se reconoce por el papel claro entre los montantes. El arsenal lleva
 | Casa de la Memoria | Sala con nombre | Busto en el panel y sobre la sala dedicada al seleccionarla |
 | Comisión Estatal de Planificación | Panel de texto | Mesa de planos en la cabecera |
 
-Las estatuas siguen siendo retratos históricos de Dwarf Fortress. El busto indica la dedicatoria de la zona aunque todavía falte la estatua. El distintivo es temporal y deja libre el mapa al salir de la selección. Los talleres comunes, bebidas y demás bienes del juego siguen teniendo su aspecto habitual. Desde la versión 0.10.0 la Casa de los Sindicatos usa su distintivo en el panel y en la sede elegida. Archivo y Tribunal quedan disponibles para futuras instituciones.
+Las estatuas siguen siendo retratos históricos de Dwarf Fortress. El busto indica la dedicatoria de la zona aunque todavía falte la estatua. El distintivo es temporal y deja libre el mapa al salir de la selección. Los talleres comunes, bebidas y demás bienes del juego siguen teniendo su aspecto habitual. Desde la versión 0.10.0 la Casa de los Sindicatos usa su distintivo en el panel y en la sede elegida. El Tribunal queda reservado.
 
 ## Cómo ampliar los gráficos
 

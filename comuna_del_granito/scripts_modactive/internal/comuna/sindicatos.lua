@@ -20,6 +20,7 @@ end
 local function freeHall(state,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
         and z.location_id<0 and not (state.science and state.science.hall and state.science.hall.id==z.id)
+        and not (state.archiveHall and state.archiveHall.id==z.id)
         and not (state.memoria and state.memoria.halls[tostring(z.id)])
 end
 local function office(state,save,home)
@@ -136,7 +137,10 @@ function attach(state,dayNumber,save,announce)
             local rec=book.records[id] or {}
             book.records[id]=rec
             local k,p=member(v,rec,day,reactions)
-            if k then table.insert(members[k],p) end
+            if k then
+                table.insert(members[k],p)
+                if p.injured then announce(model.names[k]..' · Posible accidente laboral','accidente',k,nil,v) end
+            end
         end
         local result=model.tick(book,day,members,state.planning and state.planning.active,announce,
             state.charter and state.charter.laws.autonomia,state.science,

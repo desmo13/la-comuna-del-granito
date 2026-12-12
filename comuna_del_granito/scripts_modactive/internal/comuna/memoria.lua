@@ -117,7 +117,7 @@ local function chooseRoom(data, leader, nameOfLeader, save, back, office)
     local target = title .. ' de ' .. nameOfLeader
     local choices = {}
     for _,zone in ipairs(df.global.world.buildings.other.ACTIVITY_ZONE) do
-        if meeting(zone) and (not office or office.id~=zone.id) and not (data.academy==zone.id) then
+        if meeting(zone) and (not office or office.id~=zone.id) and data.archiveRoom~=zone.id and not (data.academy==zone.id) then
             local id, name = zone.id, roomName(zone)
             local label = ('%s  (x %d, y %d, z %d)'):format(name,zone.centerx,zone.centery,zone.z)
             table.insert(choices,row(label,function()
@@ -143,10 +143,10 @@ local function chooseRoom(data, leader, nameOfLeader, save, back, office)
     dialogs.showListPrompt('Elegir sala',enc('Elige una zona de reunión. Podrás confirmar su nombre.'),COLOR_WHITE,choices,nil,back)
 end
 
-local function portrait(data, leader, save, back, office)
+local function portrait(data, leader, save, back, office, ctx)
     local fig = df.historical_figure.find(leader.id)
     if not fig then return message('La figura histórica ya no está disponible.',back) end
-    local function refresh() portrait(data,leader,save,back,office) end
+    local function refresh() portrait(data,leader,save,back,office,ctx) end
     local name = figureName(fig)
     local site = dfhack.world.getCurrentSite().id
     local lines = {'Homenaje a ' .. name}
@@ -172,28 +172,39 @@ local function portrait(data, leader, save, back, office)
         end))
     end
     table.insert(choices,row('Dedicar una sala en su honor',function() chooseRoom(data,leader,name,save,refresh,office) end))
+    if ctx then
+        table.insert(choices,row('Consultar el archivo histórico',function()
+            reqscript('internal/comuna/hemeroteca').timeline(ctx,refresh,{name=name,hf=leader.id})
+        end))
+    end
     table.insert(choices,row('Volver al archivo',back))
     for i,line in ipairs(lines) do lines[i]=(line:gsub('[^\n]+',enc)) end
     dialogs.showListPrompt(title,art.heading('memoria',table.concat(lines,'\n')),COLOR_WHITE,choices,nil,back)
 end
 
-function open(state,save,leave,selected)
+function open(state,save,leave,selected,ctx,hf)
     local office=state.unions and state.unions.hall
     local data = archive(state,save)
+    data.archiveRoom=state.archiveHall and state.archiveHall.id
     data.academy=state.science and state.science.hall and state.science.hall.id
     local _,_,a = cargo.manager()
     local choices = {}
-    local function refresh() open(state,save,leave) end
+    local function refresh() open(state,save,leave,nil,ctx) end
+    if hf then
+        local leader=data.leaders[tostring(hf)]
+        if leader then return portrait(data,leader,save,leave,office,ctx) end
+        return message('No consta un mandato ni una investigación de esta persona.',leave)
+    end
     local hall=meeting(selected) and data.halls[tostring(selected.id)]
     local owner=hall and data.leaders[tostring(hall.figure)]
     if owner and df.historical_figure.find(owner.id) then
-        return portrait(data,owner,save,refresh,office)
+        return portrait(data,owner,save,refresh,office,ctx)
     end
     for _,leader in pairs(data.leaders) do
         local fig = df.historical_figure.find(leader.id)
         if fig then
             local status = a and a.histfig == fig.id and 'titular actual' or leader.scientist and 'investigación' or 'antiguo titular'
-            table.insert(choices,row(figureName(fig) .. '  (' .. status .. ')',function() portrait(data,leader,save,refresh,office) end))
+            table.insert(choices,row(figureName(fig) .. '  (' .. status .. ')',function() portrait(data,leader,save,refresh,office,ctx) end))
         end
     end
     if #choices == 0 then return message('Aún no consta ningún dirigente ni investigador. Nombra al secretario provisional desde Secretaría del partido.',leave) end

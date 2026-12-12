@@ -92,7 +92,7 @@ function tick(book,day,members,plan,announce,autonomy,science,petition)
         if count==0 then
             g.rep,g.claim,g.stop,g.satisfaction,g.weight=nil,nil,nil,nil,0
         else
-            local function news(msg) announce(names[k]..' · '..msg) end
+            local function news(msg,kind) announce(names[k]..' · '..msg,kind,k,g) end
             if not rep or day-g.elected>=(autonomy and 42 or 84) then elect(g,rows,day) end
             local accident=g.incident and day-g.incident<28
             local policy=plan and (level==0 and -6 or (level-2)*4) or 0
@@ -101,7 +101,7 @@ function tick(book,day,members,plan,announce,autonomy,science,petition)
             g.weight=math.floor(voice*(1+.1*level+.15*mandate))
             total=total+g.weight
             if g.stop and day>=g.stop then
-                g.stop=nil;g.cooldown=day+14;news('Fin de la huelga.')
+                g.stop=nil;g.cooldown=day+14;news('Fin de la huelga.','huelga')
             end
             if g.claim then
                 local c=g.claim
@@ -117,7 +117,7 @@ function tick(book,day,members,plan,announce,autonomy,science,petition)
                         g.stop=day+(c.agreed and 5 or 3)
                         g.last='Huelga de '..(g.stop-day)..' días'
                     end
-                    news(g.last..'. '..claims[c.kind]..'.')
+                    news(g.last..'. '..claims[c.kind]..'.',success and 'demanda' or 'huelga')
                     g.claim=nil
                 end
             elseif not g.stop and day>=(g.cooldown or 0) then
@@ -135,7 +135,7 @@ function tick(book,day,members,plan,announce,autonomy,science,petition)
                 if kind then
                     g.claim={kind=kind,start=day,due=day+12,base=g.stressed}
                     if kind=='ciencia' then g.claim.project=project;g.claim.due=day+28 end
-                    news('Reivindicación pendiente. '..claims[kind]..'.')
+                    news('Reivindicación pendiente. '..claims[kind]..'.','demanda')
                 end
             end
         end

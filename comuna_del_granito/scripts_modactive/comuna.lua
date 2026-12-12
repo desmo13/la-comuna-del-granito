@@ -21,6 +21,13 @@ local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
 local dialogs = require('gui.dialogs')
 local key = 'comuna_del_granito'
+local archiveKey=key..'/archivo'
+local history=reqscript('internal/comuna/archivo')
+local library=reqscript('internal/comuna/hemeroteca')
+local groups=reqscript('internal/comuna/facciones')
+local congress=reqscript('internal/comuna/congreso')
+local chronicler=reqscript('internal/comuna/cronista')
+local ui=reqscript('internal/comuna/tribuna')
 local function enc(text)
     return (text:gsub('[^\n]+',dfhack.utf2df))
 end
@@ -32,6 +39,11 @@ local function site()
 end
 
 local function save()
+    history.sync(book,state)
+    if book.dirty then
+        book.dirty=nil
+        dfhack.persistent.saveSiteData(archiveKey,book)
+    end
     dfhack.persistent.saveSiteData(key, state)
 end
 
@@ -65,10 +77,25 @@ end
 local function updateCalendar()
     cargo.rename()
     local roll = voters()
+    local day=dayNumber()
+    local stock
+    if not state.observation or state.observation.day<day then
+        stock=economy.stocks()
+        chronicler.observe(state,book,day,stock)
+    end
+    ui.identify(roll)
     council.tick(roll)
     welfare.tick()
-    academy.daily(roll)
-    if planner then planner.tick() end
+    academy.daily(roll,stock)
+    if planner then planner.tick(stock) end
+    if stock or not state.factions then
+        groups.organize(state,roll,day)
+        if state.local_editions>0 and state.congressNotice~=day//336 then
+            state.congressNotice=day//336
+            announce('Se puede convocar el congreso anual desde el libro de actas.')
+        end
+        save()
+    end
     if campaign.openWinter(state, df.global.cur_year, df.global.cur_season) then
         save()
         announce('La corona exige publicar su edicto sobre la cerveza. Abre «comuna» en DFHack.')
@@ -82,9 +109,11 @@ local function updateCalendar()
         end
     end
     if state.secretariat then
-        local titular = currentAgent(state.secretariat.id)
+        local outgoing=state.secretariat
+        local titular = currentAgent(outgoing.id)
         local message = campaign.reviewMandate(state, seasonId(), titular and dfhack.units.isAlive(titular))
         if message then
+            history.add(book,day,'gobierno','Termina el mandato de '..outgoing.name,message,{history.person(outgoing)})
             save()
             announce(message)
         elseif titular then
@@ -96,8 +125,12 @@ end
 
 local function printed(reaction, product, worker, inputs, reagents, outputs)
     if reaction.code ~= 'COMUNA_IMPRIMIR_HOJA' or #outputs == 0 then return end
-    updateCalendar()
+    local roll=updateCalendar()
     local message, event = campaign.printEdition(state,dayNumber())
+    if event=='prensa' then
+        local authors=ui.identify(roll)
+        history.issue(book,state,dayNumber(),authors[state.editor] or worker and authors[worker.id],roll)
+    end
     voters(event)
     save()
     announce(message)
@@ -107,16 +140,36 @@ local function attach()
     local current = site()
     if not current or attached_site == current.id then return end
     state = dfhack.persistent.getSiteData(key, campaign.newCampaign())
+    book=dfhack.persistent.getSiteData(archiveKey,history.new())
     attached_site = current.id
-    council=unions.attach(state,dayNumber,save,announce)
+    council=unions.attach(state,dayNumber,save,function(message,kind,k,g,v)
+        announce(message)
+        if not kind then return end
+        local title=reqscript('internal/comuna/consejos').names[k]
+        local body=message
+        if v then
+            body=v.name..' presenta una herida nueva sin atacante ni síndrome tras actividad laboral reciente. La causa no está confirmada.'
+            title=message
+        else
+            local claim=g.claim
+            local subject=claim and claim.project and science.projects[claim.project]
+            body=message..' Afiliados: '..#g.members..'.'..(subject and ' Proyecto: '..subject.name..'.' or '')
+            title=title..' · '..(kind=='huelga' and (g.stop and 'Comienza la huelga' or 'Fin de la huelga')
+                or claim and claim.start==dayNumber() and 'Nueva reivindicación' or 'Reivindicación satisfecha')
+        end
+        history.add(book,dayNumber(),kind,title,body,v and {history.person(v)} or {})
+    end)
     foundry=smelters.attach(state,dayNumber)
     welfare=welfareModule.attach(state,dayNumber,save)
     planner=commission.attach(state,dayNumber,save,function(plan,report,day)
         population.census(state,day,function() end,'balance_plan',function(p,u)
             return planModel.impact(p,economy.occupation(u),report,plan)
         end)
-    end,announce,foundry.managed)
+    end,announce,foundry.managed,function(day,plan,previous,current)
+        if history.supplyReport(book,day,plan.number,planModel.sectors,previous,current) then save() end
+    end)
     academy=research.attach(state,dayNumber,save,announce,function(p,record)
+        history.discovery(book,p,record)
         if planner then planner.discovery(p.key,record.day) end
         population.census(state,record.day,function() end,'ciencia_'..p.key,function(profile)
             if science.preferences[profile.ideology]==p.branch then return 2+profile.conviction/20 end
@@ -148,7 +201,7 @@ dfhack.onStateChange[key] = function(change)
         council,welfare=nil,nil
         if planner then planner.close(); planner=nil end
         eventful.onReactionComplete[key] = nil
-        state, attached_site = nil, nil
+        state, attached_site, book = nil, nil, nil
         dfhack.onStateChange[key] = nil
     end
 end
@@ -199,57 +252,13 @@ local function chooseCitizen(title, notice, onPick, onReturn, currents)
         end, onReturn)
 end
 
-local function partyCongress(onReturn)
-    local choices, lines = {}, {}
-    local last, office = state.last_nomination, state.secretariat
-    if last then
-        table.insert(lines, ('Última candidatura: %s. A favor: %d. En contra: %d.'):format(last.name, last.yes, last.no))
-    end
-    if office then
-        table.insert(lines, ('Secretaría: %s. Restan %d estaciones.'):format(office.name, office.until_season - seasonId()))
-        if office.manifesto == 'unused' then
-            table.insert(choices, {text='Encargar un manifiesto de autogobierno', on_select=function()
-                if campaign.commissionManifesto(state) then save() end
-                onReturn()
-            end})
-        elseif office.manifesto == 'queued' then
-            table.insert(lines, 'Manifiesto encargado. Ordena imprimir una hoja en la imprenta.')
-        else
-            table.insert(lines, 'El manifiesto circula por la fortaleza hasta el fin del mandato.')
-        end
-    elseif campaign.canNominate(state, seasonId()) then
-        table.insert(lines, 'El congreso valora la corriente de la candidatura. La convicción\ny la satisfacción con el titular también influyen en el voto.')
-        table.insert(choices, {text='Presentar una candidatura', on_select=function()
-            local currents = {}
-            for _,v in ipairs(voters()) do currents[v.id]=politics.label(v.profile.ideology) end
-            chooseCitizen('Candidatura a la secretaría', 'Al elegir un nombre se celebra la votación.',
-                function(id, name)
-                    local roll = voters()
-                    for _, candidate in ipairs(roll) do
-                        if candidate.id == id then
-                            candidate.name = name
-                            local holder = cargo.holder()
-                            local incumbent = holder and holder.id == id
-                            local result = campaign.electSecretary(state, seasonId(), candidate, roll,
-                                function() return cargo.appoint(currentAgent(id)) end,
-                                function(v) return politics.supportsCandidate(v,candidate,incumbent) end)
-                            if result then
-                                if state.secretariat then voters('congreso') end
-                                save()
-                                announce(result)
-                                dialogs.showMessage('Acta del congreso', enc(result), COLOR_WHITE, onReturn)
-                                return
-                            end
-                        end
-                    end
-                    onReturn()
-                end, onReturn, currents)
-        end})
-    else
-        table.insert(lines, 'Se admitirán candidaturas la próxima estación.')
-    end
-    table.insert(choices, {text='Volver a la asamblea', on_select=onReturn})
-    dialogs.showListPrompt('Congreso del partido', enc(table.concat(lines, '\n')), COLOR_WHITE, choices, nil, onReturn)
+local function context()
+    local ctx={state=state,book=book,day=dayNumber,save=save,voters=voters,choose=chooseCitizen}
+    function ctx.profile(v,back) politicalBook.sheet(v,ui.name(v.unit),back,ctx) end
+    function ctx.history(back) library.open(ctx,back) end
+    function ctx.memory(back,hf) memoria.open(state,save,back,nil,ctx,hf) end
+    function ctx.laws(back) legislation.open(state,dayNumber,voters,welfare.needs,save,back) end
+    return ctx
 end
 
 local function openDossier(onReturn)
@@ -326,11 +335,14 @@ local function assembly()
     add('Academia de Ciencias',function() academy.open(assembly) end)
     add('Comisariado de Bienestar Social',function() welfare.open(assembly) end)
     add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(assembly) end)
-    add('Estado político de la población', function() politicalBook.open(voters,assembly) end)
+    add('Estado político de la población', function() politicalBook.open(voters,assembly,context()) end)
     add('Casa de los Sindicatos',function() council.open(assembly) end)
-    add('Casa de la Memoria', function() memoria.open(state,save,assembly) end)
+    add('Casa de la Memoria', function() context().memory(assembly) end)
+    add('La Voz del Granito',function() library.press(context(),assembly) end)
+    add('Archivo histórico de la república',function() library.open(context(),assembly) end)
+    add('Facciones políticas',function() congress.open(context(),assembly,true) end)
+    add('Congreso del partido',function() congress.open(context(),assembly) end)
     if campaign.inquiryStatus(state) ~= 'unavailable' then
-        add('Congreso del partido', function() partyCongress(assembly) end)
         add('Expediente: Las actas desaparecidas', function() openDossier(assembly) end)
     else
         table.insert(lines, 'Construye la imprenta obrera e imprime tu primera hoja.')
@@ -345,6 +357,7 @@ local function assembly()
             local ballotYes, ballotNo = countVotes(voters())
             local voted, result = campaign.vote(state, seasonId(), ballotYes, ballotNo)
             if voted then
+                history.add(book,dayNumber(),'gobierno',state.regime=='commune' and 'Independencia de la comuna' or 'Continúa el gobierno real',lineOfVotes(ballotYes,ballotNo))
                 voters(state.regime == 'commune' and 'independencia' or 'reino')
                 save()
                 announce(result)
@@ -363,7 +376,12 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...) == 'academia' then
+if (...)=='prensa' or (...)=='archivo' or (...)=='congreso' or (...)=='facciones' then
+    updateCalendar()
+    if (...)=='prensa' then library.press(context(),assembly)
+    elseif (...)=='archivo' then library.open(context(),assembly)
+    else congress.open(context(),assembly,(...)=='facciones') end
+elseif (...) == 'academia' then
     updateCalendar()
     academy.open(assembly)
 elseif (...) == 'leyes' then
@@ -389,10 +407,11 @@ elseif (...) == 'plan' then
 elseif (...) == 'reservas' then
     reqscript('comuna-reservas').chooseWorkshop(assembly)
 elseif (...) == 'politica' then
-    politicalBook.open(voters,assembly)
+    updateCalendar()
+    politicalBook.open(voters,assembly,context())
 elseif (...) == 'memoria' then
     updateCalendar()
-    memoria.open(state,save,assembly,dfhack.gui.getSelectedCivZone(true))
+    memoria.open(state,save,assembly,dfhack.gui.getSelectedCivZone(true),context())
 elseif (...) == 'secretario' then
     updateCalendar()
     supplies.panel(state,chooseCitizen,assembly,planner.open)

@@ -54,3 +54,34 @@ if s.planning and s.planning.active then
     print('Descubrimientos del quinquenio',total)
 end
 print('Academia verificada. Mesas, ciudadanos, descubrimientos y ramas',lab.facilities(s),#lab.roster(s),#d.history,n)
+
+local b=assert(c.book)
+local archive=dfhack.persistent.getSiteData('comuna_del_granito/archivo',{events={},issues={}})
+assert(#archive.events==#b.events and #archive.issues==#b.issues and b.cursor<=#b.events)
+local published={}
+for i,e in ipairs(b.events) do assert(e.id==i and e.title and e.body and e.day) end
+for _,issue in ipairs(b.issues) do
+    assert(#issue.articles>0 and issue.number<=s.local_editions)
+    for _,a in ipairs(issue.articles) do
+        if a.ref then
+            assert(b.events[a.ref] and not published[a.ref] and a.ref<=b.cursor)
+            published[a.ref]=true
+        end
+    end
+end
+for i=1,b.cursor do assert(published[i]) end
+if s.factions then
+    for k,g in pairs(s.factions.groups) do
+        assert(s.factions.affiliation[tostring(g.leader)]==k)
+        for _,id in ipairs(g.members) do assert(s.factions.affiliation[tostring(id)]==k) end
+    end
+end
+if s.archiveHall then
+    assert(not d.hall or s.archiveHall.id~=d.hall.id)
+    assert(not s.unions.hall or s.archiveHall.id~=s.unions.hall.id)
+    assert(not s.memoria or not s.memoria.halls[tostring(s.archiveHall.id)])
+end
+if dfhack.screen.inGraphicsMode() then
+    for _,key in ipairs({'archivo','congreso','prensa'}) do assert(art.icon(key)) end
+end
+print('Actas y ediciones verificadas',#b.events,#b.issues)

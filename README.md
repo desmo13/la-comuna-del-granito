@@ -6,11 +6,17 @@ Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigi
 
 En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctrl+E), **Población** (Ctrl+P), **Memoria** (Ctrl+O) y **Academia** (Ctrl+G). También puedes pulsar los botones con el ratón. [Arte y equilibrio de la milicia](comuna_del_granito/documentacion/arte-y-equilibrio.md)
 
-## Novedades de la versión 0.13.0
+## Novedades de la versión 0.14.0
+
+Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las portadas con la libertad de prensa. Las facciones presentan candidaturas, pactan reformas y votan la confianza en el congreso anual. El **Archivo histórico de la república** conserva los acontecimientos y enlaza las fichas personales con la Casa de la Memoria.
+
+![Reconstrucción de la portada tras aprobar la libertad de prensa](comuna_del_granito/documentacion/vista-tribuna.png)
+
+[Guía de vida pública y cinco vistas de los menús](comuna_del_granito/documentacion/vida-publica.md) · [Pruebas dentro del juego y simulaciones](comuna_del_granito/documentacion/pruebas-0.14.md)
+
+## Academia de Ciencias
 
 **Investigación v1** reúne nueve tecnologías en tres ramas. Pulsa **Ctrl+G** para abrir la Academia. Elige una zona de reunión con mesa, designa investigadores y encarga las muestras. El equipo dedica jornadas de estudio a un proyecto cada vez. Las decisiones políticas, los pactos sindicales y el abastecimiento influyen en el orden de trabajo.
-
-Crea un mundo nuevo. Los registros de investigación de la versión anterior tienen otra estructura.
 
 ![Reconstrucción del árbol tecnológico a partir de las celdas del juego](comuna_del_granito/documentacion/vista-arbol.png)
 
@@ -32,13 +38,13 @@ Crea un mundo nuevo. Los registros de investigación de la versión anterior tie
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Probar la versión 0.13.0
+## Probar la versión 0.14.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Descarga el [ZIP de la versión 0.13.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.13.0/La-Comuna-del-Granito-0.13.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
+2. Descarga el [ZIP de la versión 0.14.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.14.0/La-Comuna-del-Granito-0.14.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
-5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Comuna** en la imprenta para presentar una candidatura.
+5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Congreso** en la imprenta, convoca el pleno anual y elige una candidatura.
 6. En **Casa de la Memoria** elige a un dirigente, encarga su estatua y dedica una zona de reunión con su nombre. También puedes abrir su archivo con `comuna memoria`.
 7. Abre **Estado político de la población** o ejecuta `comuna politica` para consultar las seis corrientes, el apoyo al gobierno y la ficha de cada adulto. Está disponible antes de construir la imprenta. Para probar todas las funciones crea un mundo con la nueva versión activa.
 
@@ -46,9 +52,11 @@ Para automatizar la comida o la bebida, ve a **Secretaría → Reservas de cocin
 
 Después de la independencia, la **Comisión Estatal de Planificación** permite aprobar objetivos quinquenales para nueve sectores, seguir la producción y las carencias y consultar el efecto del balance anual sobre los ciudadanos. Abre la comisión desde la secretaría o con `comuna plan`. [Guía de los planes quinquenales](comuna_del_granito/README.md#comisión-estatal-de-planificación)
 
-## Pruebas de la versión 0.13.0
+## Pruebas de la versión 0.14.0
 
-En una copia aislada de Dwarf Fortress se terminaron tres descubrimientos, uno por rama. Se comprobaron la pausa y reanudación, la autoría, la reserva de mecanismos, las demandas científicas y el recuento del quinquenio. [Resultados y límites de las pruebas](comuna_del_granito/documentacion/pruebas-0.13.md)
+En la fortaleza de prueba se eligió a la portavoz de Tribuna Social, se votó la confianza y se negociaron medidas de abastecimiento. Las actas enlazan con las personas y las ediciones del periódico. [Resultados y límites de las pruebas](comuna_del_granito/documentacion/pruebas-0.14.md)
+
+Ejecuta `lua pruebas/vida_publica.lua` para probar las facciones, las votaciones, las noticias y el registro de acontecimientos.
 
 ## Desarrollo
 

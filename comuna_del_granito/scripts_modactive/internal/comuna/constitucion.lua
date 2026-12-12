@@ -26,7 +26,7 @@ laws={
         groups='milicia',votes={1,-3,3,2,-2,0}},
     {key='acogida',name='Derecho de acogida',effect='Reserva la primera asignación de dormitorios libres a recién llegados sin vivienda durante su primera estación.',
         groups='transporte vivienda',votes={2,-1,2,3,-2,-1}},
-    {key='prensa',name='Libertad de prensa',effect='Cada hoja impresa durante el debate adelanta la votación dos días. El expediente se abre a testigos.',
+    {key='prensa',name='Libertad de prensa',effect='Cada hoja impresa durante el debate adelanta la votación dos días. El expediente se abre a testigos. La redacción puede destacar conflictos y publicar su opinión.',
         groups='industria',votes={2,-3,3,3,-2,0}},
 }
 local index={consejos=1,central=2,anarquia=3,reforma=4,corona=5,apolitico=6}
@@ -85,10 +85,9 @@ local function ballot(law,b,p,member,need)
     return a+(p.satisfaction-50)/65>0
 end
 
-function count(state,roll,needs)
-    local c=state.charter
-    local b=c.bill
-    local l=definitions[b.key]
+-- Escrutinio compartido por la legislatura, las elecciones y las mociones.
+function scrutinize(state,roll,choice)
+    local c=state.charter or {system='colonia'}
     local r={yes=0,total=#roll,sy=0,st=0,party={},votes={},unions={}}
     local membership={}
     for k,g in pairs(state.unions or {}) do
@@ -99,10 +98,7 @@ function count(state,roll,needs)
     end
     for _,v in ipairs(roll) do
         local p,k=v.profile,membership[v.id]
-        local n=needs[v.id] or {}
-        local g=k and state.unions[k]
-        local yes=ballot(l,b,p,k,{prayer=n.prayer,homeless=n.homeless,newcomer=n.newcomer,
-            squad=n.squad,claim=g and g.claim})
+        local yes=choice(v,k)
         r.votes[v.id]=yes
         if yes then r.yes=r.yes+1 end
         local bloc=r.party[p.ideology] or {yes=0,total=0}
@@ -142,6 +138,23 @@ function count(state,roll,needs)
     if c.system=='consejos' and r.st>0 then r.pass=r.pass and r.sy*2>r.st end
     if c.system=='anarquia' then r.pass=r.total>0 and r.yes*5>=r.total*3 end
     return r
+end
+function count(state,roll,needs)
+    local c=state.charter
+    local b=c.bill
+    local l=definitions[b.key]
+    return scrutinize(state,roll,function(v,k)
+        local p=v.profile
+        local n=needs[v.id] or {}
+        local g=k and state.unions[k]
+        local yes=ballot(l,b,p,k,{prayer=n.prayer,homeless=n.homeless,newcomer=n.newcomer,
+            squad=n.squad,claim=g and g.claim})
+        if b.pact and not b.repeal and state.factions then
+            local bloc=state.factions.affiliation[tostring(v.id)]
+            if (bloc==b.pact.a or bloc==b.pact.b) and p.conviction<75 then return true end
+        end
+        return yes
+    end)
 end
 function resolve(state,day,roll,needs)
     local c=state.charter

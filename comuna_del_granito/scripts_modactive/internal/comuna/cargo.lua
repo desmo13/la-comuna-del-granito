@@ -20,7 +20,7 @@ function rename()
     pos.name[0], pos.name[1] = 'secretario del partido', 'secretarios del partido'
     pos.name_male[0], pos.name_male[1] = pos.name[0], pos.name[1]
     pos.name_female[0], pos.name_female[1] = 'secretaria del partido', 'secretarias del partido'
-    pos.description = dfhack.utf2df('Valida las órdenes de trabajo de la fortaleza. El congreso elige a su titular por un año.')
+    pos.description = dfhack.utf2df('Valida las órdenes de trabajo de la fortaleza. El congreso elige a su titular por el plazo vigente.')
 end
 
 function holder()

@@ -7,7 +7,7 @@ local ui=reqscript('internal/comuna/actas_plan')
 local eventful=require('plugins.eventful')
 local key='comuna_del_granito/diario_quinquenal'
 
-function attach(state,dayNumber,save,assess,announce,managed)
+function attach(state,dayNumber,save,assess,announce,managed,shortages)
     local site=dfhack.world.getCurrentSite().id
     local controller={}
     local log,reactions
@@ -32,7 +32,7 @@ function attach(state,dayNumber,save,assess,announce,managed)
         eventful.onJobCompleted[key]=nil
         log,reactions=nil,nil
     end
-    function controller.tick()
+    function controller.tick(observed)
         local book=state.planning
         if not book or not book.active or not present() then return end
         local p=book.active
@@ -58,9 +58,11 @@ function attach(state,dayNumber,save,assess,announce,managed)
         end
         if changed then save() end
         if day<=log.lastDay or y<1 then return end
-        local stock=native.stocks()
+        local stock=observed or native.stocks()
         model.sample(p,log,day,stock)
+        local previous=log.status or {}
         log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed(),state.charter and state.charter.laws,state.science and state.science.done)
+        if shortages then shortages(day,p,previous,log.status) end
         flush()
     end
     function controller.discovery(id,day)

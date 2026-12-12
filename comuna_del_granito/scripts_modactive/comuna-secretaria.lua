@@ -17,6 +17,10 @@ local actions={
     bienestar={'B','Bienestar'},
     leyes={'I','Leyes'},
     academia={'G','Academia'},
+    prensa={'V','La Voz'},
+    archivo={'H','Archivo'},
+    congreso={'J','Congreso'},
+    facciones={'F','Facciones'},
     textil={'X','Producción automática'},
 }
 
@@ -57,9 +61,9 @@ PoblacionOverlay=defclass(PoblacionOverlay,overlay.OverlayWidget)
 PoblacionOverlay.ATTRS{
     desc=enc('Estado político, sindicatos y bienestar de los ciudadanos.'),
     viewscreens={'dwarfmode/Info/CREATURES/CITIZEN'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=58,h=1},
+    default_pos={x=2,y=-5},frame={w=77,h=1},
 }
-function PoblacionOverlay:init() buttons(self,{'politica','sindicatos','bienestar'}) end
+function PoblacionOverlay:init() buttons(self,{'politica','sindicatos','bienestar','facciones'}) end
 
 TextilOverlay=defclass(TextilOverlay,overlay.OverlayWidget)
 TextilOverlay.ATTRS{
@@ -87,19 +91,19 @@ SalaOverlay=defclass(SalaOverlay,overlay.OverlayWidget)
 SalaOverlay.ATTRS{
     desc=enc('Memoria, academia y sindicatos desde una zona de reunión libre.'),
     viewscreens={'dwarfmode/Zone/Some'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=55,h=1},
+    default_pos={x=2,y=-5},frame={w=73,h=1},
     visible=function()
         local zone=dfhack.gui.getSelectedCivZone(true)
         return zone and zone.type==df.civzone_type.MeetingHall and zone.location_id<0 or false
     end,
 }
-function SalaOverlay:init() buttons(self,{'memoria','sindicatos','academia'}) end
+function SalaOverlay:init() buttons(self,{'memoria','sindicatos','academia','archivo'}) end
 
 ImprentaOverlay=defclass(ImprentaOverlay,overlay.OverlayWidget)
 ImprentaOverlay.ATTRS{
     desc=enc('Libro de actas desde la imprenta obrera.'),
     viewscreens={'dwarfmode/ViewSheets/BUILDING/Workshop'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=17,h=1},
+    default_pos={x=2,y=-5},frame={w=54,h=1},
     visible=function()
         local b=dfhack.gui.getSelectedBuilding(true)
         if not b or b:getType()~=df.building_type.Workshop or b:getCustomType()<0 then return false end
@@ -107,7 +111,7 @@ ImprentaOverlay.ATTRS{
         return def and def.code=='COMUNA_IMPRENTA' or false
     end,
 }
-function ImprentaOverlay:init() buttons(self,{'actas'}) end
+function ImprentaOverlay:init() buttons(self,{'prensa','congreso','actas'}) end
 
 MemoriaOverlay=defclass(MemoriaOverlay,overlay.OverlayWidget)
 MemoriaOverlay.ATTRS{
@@ -125,7 +129,8 @@ function MemoriaOverlay:onRenderFrame()
     local halls=state and state.memoria and state.memoria.halls
     local union=state and state.unions and state.unions.hall
     local school=state and state.science and state.science.hall
-    local emblem=school and school.id==zone.id and 'academia' or union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
+    local archive=state and state.archiveHall
+    local emblem=archive and archive.id==zone.id and 'archivo' or school and school.id==zone.id and 'academia' or union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
     if not emblem then return end
     local tile=art.icon(emblem)
     if not tile then return end

@@ -9,6 +9,7 @@ local function finished(b) return b:getBuildStage()==b:getMaxBuildStage() end
 function suitable(state,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
         and z.location_id<0 and z.spec_sub_flag.active
+        and not (state.archiveHall and state.archiveHall.id==z.id)
         and not (state.memoria and state.memoria.halls[tostring(z.id)])
         and not (state.unions and state.unions.hall and state.unions.hall.id==z.id)
 end
@@ -217,12 +218,12 @@ function attach(state,dayNumber,save,announce,discovered)
             announce('Descubrimiento · '..p.name..' · '..record.authors[1].name)
         end) then save() end
     end
-    function c.daily(roll)
+    function c.daily(roll,observed)
         local day=dayNumber()
         if d.day==day then return end
         d.day=day
         if not d.hall and not next(d.work) and not next(d.reserves) then return end
-        local stock=economy.stocks()
+        local stock=observed or economy.stocks()
         d.agenda=science.agenda(state,roll,stock.foodLow or stock.drinkLow)
         if next(d.reserves) then replenish(state,day,stock) end
         save()

@@ -22,6 +22,7 @@ assert(not campaign.openWinter(state, 2, 3))
 assert(not campaign.vote(state, 9, 3, 1))
 print('OK: calendario, edicto, empate, nueva convocatoria y mayoria.')
 
+local archives={}
 local data, reports, shown, message, day = {}, {}, nil, nil, nil
 local currentSite, citizens = 101, {}
 local hooks = {onReactionComplete={}}
@@ -31,7 +32,7 @@ local function clone(obj)
     for k, v in pairs(obj) do copy[k] = clone(v) end
     return copy
 end
-df = {global={cur_year=100, cur_year_tick=0, cur_season=0}, value_type={COOPERATION=1, TRADITION=2}}
+df = {job_skill={LEADERSHIP=0},global={cur_year=100, cur_year_tick=0, cur_season=0}, value_type={COOPERATION=1, TRADITION=2}}
 df.unit = {find=function(id)
     for _, unit in ipairs(citizens) do if unit.id == id then return unit end end
 end}
@@ -45,10 +46,12 @@ dfhack = {
     },
     persistent={
         getSiteData=function(k, default)
+            if k==key.."/archivo" then return clone(archives[currentSite] or default) end
             assert(k == key)
             return clone(data[currentSite] or default)
         end,
         saveSiteData=function(k, v)
+            if k==key.."/archivo" then archives[currentSite]=clone(v);return end
             assert(k == key and currentSite)
             data[currentSite] = clone(v)
         end,
@@ -56,6 +59,7 @@ dfhack = {
     gui={showAnnouncement=function(s) table.insert(reports, s) end},
     translation={translateName=function(name) return name end},
     units={
+        getNominalSkill=function() return 0 end,
         getCitizens=function(exclude_residents) assert(exclude_residents) return citizens end,
         isAdult=function(unit) return unit.adult end,
         isAlive=function(unit) return not unit.dead end,
@@ -79,6 +83,7 @@ local deps = {
         showListPrompt=function(title, text, color, rows, selectRow)
             shown = {text=text, rows=rows, selectRow=selectRow}
         end,
+        showYesNoPrompt=function(_,_,_,action) action() end,
         showMessage=function(title, text) message = text end,
     },
 }
@@ -108,7 +113,9 @@ local api = {
     ['internal/comuna/legislacion']={},
     ['internal/comuna/bienestar']={attach=function() return {tick=function() end} end},
     ['internal/comuna/fundicion']={attach=function() return {tick=function() end,close=function() end} end},
-    ['internal/comuna/quinquenio']={},['internal/comuna/economia_df']={},
+    ['internal/comuna/quinquenio']={},['internal/comuna/economia_df']={stocks=function() return {} end},
+    ['internal/comuna/cronista']={observe=function(s,b,d) s.observation={day=d} end},
+    ['internal/comuna/graficos']={heading=function(_,text) return text end},
     ['internal/comuna/campaign']=campaign,
     ['internal/comuna/cargo']={rename=function() end, holder=function() return df.unit.find(appointed[currentSite]) end, appoint=function(u)
         if not u or not acceptAppointment then return false end
@@ -121,6 +128,14 @@ local api = {
     ['internal/comuna/ideologia']=model,
     ['internal/comuna/actas_politicas']={},
 }
+for _,name in ipairs({'constitucion','archivo','tribuna','facciones','hemeroteca','congreso'}) do
+    local env=scriptEnv()
+    env.reqscript=function(k) return assert(api[k],k) end
+    env.require=function(k) return assert(deps[k],k) end
+    local k='internal/comuna/'..name
+    assert(loadfile(base..k..'.lua','t',env))()
+    api[k]=env
+end
 local function fresh()
     local env = scriptEnv()
     env.reqscript = function(name) return assert(api[name]) end
@@ -158,7 +173,7 @@ run(true)
 assert(hooks.onReactionComplete[key] and day)
 printJob('MAKE_QUIRE', {1})
 printJob('COMUNA_IMPRIMIR_HOJA', {})
-assert(not data[101])
+assert(data[101].local_editions==0 and not archives[101])
 run(false)
 pressChoice('Secretaría del partido')
 assert(openedSecretary.local_editions == 0)
@@ -275,15 +290,17 @@ reload(505)
 local function nominate(name)
     run(false)
     pressChoice('Congreso del partido')
+    if not data[505].congress or data[505].congress.year~=df.global.cur_year then pressChoice('Convocar el pleno') end
     pressChoice('Presentar una candidatura')
     pressChoice(name)
+    pressChoice("Confirmar")
 end
 appointed[505] = 2
 nominate('Ciudadano 1')
 assert(data[505].last_nomination.yes == 1 and data[505].last_nomination.no == 1)
 assert(appointed[505] == 2)
 assert(not data[505].secretariat and not campaign.canNominate(data[505], 408))
-df.global.cur_season = 1
+df.global.cur_season,df.global.cur_year_tick = 1,84*1200
 table.insert(citizens, {id=4, hist_figure_id=104, adult=true, status={current_soul=true}, beliefs={48,2}})
 acceptAppointment = false
 nominate('Ciudadano 1')
@@ -307,6 +324,7 @@ for _, result in ipairs({'edict','appeal','manifesto','paper'}) do
     if result == 'manifesto' then assert(data[505].secretariat.manifesto == 'printed' and data[505].local_editions == 1) end
     if result == 'paper' then assert(data[505].local_editions == 2) end
 end
+assert(#archives[505].issues==1 and #archives[101].issues==1 and not archives[202])
 assert(not campaign.commissionManifesto(data[505]))
 df.global.cur_year, df.global.cur_season = 103, 1
 day()

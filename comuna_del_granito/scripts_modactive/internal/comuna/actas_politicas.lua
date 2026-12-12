@@ -18,7 +18,7 @@ local function strongest(values,labels,center)
     return ('%s %d, %s %d'):format(rows[1].label,rows[1].value,rows[2].label,rows[2].value)
 end
 
-local function sheet(v,name,back)
+function sheet(v,name,back,ctx)
     local p,s=v.profile,v.profile.signals
     local lines={
         model.label(p.ideology),
@@ -44,13 +44,21 @@ local function sheet(v,name,back)
         table.insert(lines,('Cambio de satisfacción en aquel momento: %+.1f.'):format(p.event_effect))
     end
     for i,line in ipairs(lines) do lines[i]=enc(line) end
+    if ctx then
+        local k=ctx.state.factions.affiliation[tostring(v.id)]
+        lines[#lines+1]=enc(k and 'Facción · '..reqscript('internal/comuna/facciones').programs[k].name or 'Sin afiliación')
+        local choices={{text=enc('Consultar historial personal'),on_select=function()
+            reqscript('internal/comuna/hemeroteca').timeline(ctx,back,{name=name,id=v.id,hf=v.unit.hist_figure_id})
+        end},{text='Volver',on_select=back}}
+        return dialogs.showListPrompt(enc(name),table.concat(lines,'\n'),COLOR_WHITE,choices,nil,back)
+    end
     dialogs.showMessage(enc(name),table.concat(lines,'\n'),COLOR_WHITE,back)
 end
 
-function open(getRoll,leave)
+function open(getRoll,leave,ctx)
     local roll=getRoll()
     local s=model.summary(roll)
-    local function refresh() open(getRoll,leave) end
+    local function refresh() open(getRoll,leave,ctx) end
     local function percent(n) return model.rounded(n*100/math.max(1,s.total)) end
     local lines={('Ciudadanos adultos presentes: %d'):format(s.total)}
     for _,c in ipairs(model.currents) do
@@ -65,7 +73,7 @@ function open(getRoll,leave)
     for _,v in ipairs(roll) do
         local name=dfhack.df2utf(dfhack.translation.translateName(dfhack.units.getVisibleName(v.unit)))
         if name=='' then name='Ciudadano '..v.id end
-        table.insert(choices,{text=enc(name..' · '..model.label(v.profile.ideology)),on_select=function() sheet(v,name,refresh) end})
+        table.insert(choices,{text=enc(name..' · '..model.label(v.profile.ideology)),on_select=function() sheet(v,name,refresh,ctx) end})
     end
     table.sort(choices,function(a,b) return a.text<b.text end)
     table.insert(choices,{text='Volver a la asamblea',on_select=leave})

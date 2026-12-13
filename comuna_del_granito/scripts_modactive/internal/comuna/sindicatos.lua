@@ -3,7 +3,7 @@ local model=reqscript('internal/comuna/consejos')
 local politics=reqscript('internal/comuna/ideologia')
 local native=reqscript('internal/comuna/economia_df')
 local art=reqscript('internal/comuna/graficos')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('sindicatos',false) or require('gui.dialogs')
 local utils=require('utils')
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
 local function name(id)
@@ -20,6 +20,7 @@ end
 local function freeHall(state,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
         and z.location_id<0 and not (state.science and state.science.hall and state.science.hall.id==z.id)
+        and not (state.foreign and state.foreign.hall and state.foreign.hall.id==z.id)
         and not (state.archiveHall and state.archiveHall.id==z.id)
         and not (state.memoria and state.memoria.halls[tostring(z.id)])
 end

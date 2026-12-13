@@ -6,6 +6,7 @@ local row,menu,show=ui.row,ui.menu,ui.message
 local title='Archivo histórico de la república'
 local function count(n,one,many) return n..' '..(n==1 and one or many) end
 local categories={
+    {'Asuntos exteriores',{diplomacia=true,acogida=true,comercio=true}},
     {'Gobiernos y elecciones',{gobierno=true,eleccion=true,congreso=true}},
     {'Constitución y leyes',{ley=true,gobierno=true}},
     {'Trabajo y sindicatos',{huelga=true,demanda=true,accidente=true}},
@@ -62,6 +63,7 @@ end
 local function suitable(s,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
         and z.location_id<0 and not (s.memoria and s.memoria.halls[tostring(z.id)])
+        and not (s.foreign and s.foreign.hall and s.foreign.hall.id==z.id)
         and not (s.unions.hall and s.unions.hall.id==z.id)
         and not (s.science.hall and s.science.hall.id==z.id)
 end

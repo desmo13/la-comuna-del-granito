@@ -31,13 +31,14 @@ end
 function assign(rows,rooms,options,move)
     local queue,done={},{}
     for _,p in ipairs(rows) do
-        if p.adult and not p.room and (options.house or options.welcome and p.newcomer)
+        if p.adult and not p.room and (options.house or p.protected or options.welcome and p.newcomer)
             or p.adult and p.room and p.managed and options.equal then
             queue[#queue+1]=p
         end
     end
     table.sort(queue,function(a,b)
         if (a.room==nil)~=(b.room==nil) then return not a.room end
+        if not a.room and not b.room and not not a.protected~=not not b.protected then return a.protected end
         if not a.room and options.welcome and a.newcomer~=b.newcomer then return a.newcomer end
         if a.room and a.room.score~=b.room.score then return a.room.score<b.room.score end
         if a.mood~=b.mood then return a.mood<b.mood end

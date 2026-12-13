@@ -103,6 +103,7 @@ function pop.signals(u)
     return {values=values,traits=traits,mood=3,unmet=0,needs=1,loss=0,comfort=0}
 end
 local api = {
+    ['internal/comuna/exterior_df']={attach=function() return {tick=function() end,close=function() end} end},
     ['internal/comuna/comision']={attach=function() return {open=function() end,tick=function() end,close=function() end} end},
     ['internal/comuna/sindicatos']={attach=function() return {tick=function() end,enforce=function() end} end},
     ['internal/comuna/ciencia']={},

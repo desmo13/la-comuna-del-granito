@@ -1,6 +1,6 @@
 --@ module=true
 local art=reqscript('internal/comuna/graficos')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('congreso',false) or require('gui.dialogs')
 local function wrap(s)
     return (s:gsub('[^\n]+',function(line)
         local width=0
@@ -18,6 +18,7 @@ function row(text,action)
 end
 function menu(icon,title,body,items,back)
     items[#items+1]=row('Volver',back)
+    if dialogs.section then return dialogs.section(icon,title,body,items,back) end
     dialogs.showListPrompt(dfhack.utf2df(title),art.heading(icon,wrap(table.concat(body,'\n'))),
         COLOR_WHITE,items,nil,back,nil,#items>14)
 end

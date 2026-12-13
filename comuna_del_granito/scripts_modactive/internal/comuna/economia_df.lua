@@ -67,7 +67,7 @@ end
 
 local edible={FOOD=true,MEAT=true,FISH=true,CHEESE=true,EGG=true}
 local plants={PLANT=true,PLANT_GROWTH=true}
-local materials={WOOD='wood',SKIN_TANNED='leather',CLOTH='cloth',THREAD='thread',DRINK='drink'}
+local materials={FIGURINE='craft',AMULET='craft',BRACELET='craft',CROWN='craft',RING='craft',EARRING='craft',SCEPTER='craft',WOOD='wood',SKIN_TANNED='leather',CLOTH='cloth',THREAD='thread',DRINK='drink'}
 local function available(item)
     local f=item.flags
     return not (f.forbid or f.dump or f.trader or f.garbage_collect or f.removed or f.rotten or f.on_fire
@@ -84,8 +84,8 @@ function accessible(item)
         item=container
     end
 end
-function stocks()
-    local s={food=0,drink=0,wood=0,stone=0,ore=0,metal=0,fuel=0,leather=0,cloth=0,thread=0,
+function stocks(visit)
+    local s={craft=0,food=0,drink=0,wood=0,stone=0,ore=0,metal=0,fuel=0,leather=0,cloth=0,thread=0,
         containers=0,brewable=0,pop=0,hungry=0,thirsty=0}
     for _,u in ipairs(dfhack.units.getCitizens(true,true)) do
         s.pop=s.pop+1
@@ -117,7 +117,10 @@ function stocks()
                 if (typ=='BARREL' or item:hasToolUse(df.tool_uses.FOOD_STORAGE))
                     and #dfhack.items.getContainedItems(item)==0 then k='containers' end
             end
-            if k then s[k]=s[k]+item:getStackSize() end
+            if k then
+                s[k]=s[k]+item:getStackSize()
+                if visit then visit(item,k) end
+            end
         end
     end
     s.foodLow=s.food<s.pop or s.hungry>0

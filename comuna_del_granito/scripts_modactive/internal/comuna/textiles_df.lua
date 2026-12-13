@@ -2,7 +2,7 @@
 local model=reqscript('internal/comuna/textiles')
 local economy=reqscript('internal/comuna/economia_df')
 local art=reqscript('internal/comuna/graficos')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('textil',true) or require('gui.dialogs')
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
 
 function kind(b)

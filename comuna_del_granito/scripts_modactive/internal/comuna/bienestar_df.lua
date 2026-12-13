@@ -140,7 +140,11 @@ function daily(state,data,day)
     local rows,_,free=census(data,day,true)
     local function active(k) return laws.active(state,k) end
     local options={house=data.house or active('bienes'),equal=data.equal or active('bienes'),
-        welcome=active('acogida'),rest=data.rest,jornada=active('jornada'),culto=active('culto'),servicio=active('servicio')}
+        welcome=active('acogida') or state.foreign and (state.foreign.reception or (state.foreign.corridor or 0)>day),rest=data.rest,jornada=active('jornada'),culto=active('culto'),servicio=active('servicio')}
+    for _,p in ipairs(rows) do
+        local r=state.foreign and state.foreign.people[tostring(p.id)]
+        p.protected=r and r.protected and not r.citizen
+    end
     data.assigned=homes.assign(rows,free,options,function(p,r) return house(data,p,r) end)
     for _,p in ipairs(rows) do
         local reason,duration=homes.reason(p,options,day)
@@ -148,4 +152,5 @@ function daily(state,data,day)
     end
     textile.dispatch(data.textile,rows)
     data.day=day
+    return rows
 end

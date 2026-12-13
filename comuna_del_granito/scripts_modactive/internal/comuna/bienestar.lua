@@ -4,7 +4,7 @@ local homes=reqscript('internal/comuna/hogares')
 local textile=reqscript('internal/comuna/textiles_df')
 local policy=reqscript('internal/comuna/constitucion')
 local art=reqscript('internal/comuna/graficos')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('bienestar',false) or require('gui.dialogs')
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
 local function row(text,cb) return {text=enc(text),on_select=cb} end
 local function menu(title,lines,items,back,search)
@@ -28,8 +28,9 @@ function attach(state,dayNumber,save)
     function c.tick()
         local day=dayNumber()
         if d.day==day then return end
-        native.daily(state,d,day)
+        local rows=native.daily(state,d,day)
         save()
+        return rows
     end
     function c.needs()
         local _,byId=native.census(d,dayNumber())

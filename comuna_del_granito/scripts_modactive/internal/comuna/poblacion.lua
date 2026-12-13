@@ -92,7 +92,7 @@ function census(state,day,save,event,assessment)
             local p=stored and profileFormat(stored,true)
             local observe=not p or day>p.day
             if observe then
-                p=model.observe(p,signals(unit,day),day,state)
+                p=model.observe(p,signals(unit,day),day,state,unit.id)
             end
             if apply and assessment then
                 local previous=p.satisfaction

@@ -63,3 +63,9 @@ Se busca que cada impacto tenga más peso en el combate de DF y que la ballesta 
 La prueba `python pruebas/balance.py` comprueba la clase de munición, los tiempos, los márgenes de los parámetros y el lote. Para comparar con otra versión pasa como argumento la ruta de Dwarf Fortress entre comillas. Los datos de referencia proceden de `item_weapon.txt` e `item_ammo.txt` de la instalación base.
 
 La prueba compara definiciones. El resultado de cada combate también depende del material, la protección, la habilidad y las condiciones del encuentro. Para valorar próximos ajustes en la arena del juego conviene registrar por separado aciertos, heridas y tiempo por encuentro con los mismos combatientes y equipo de protección.
+
+## Exteriores e interfaz de la versión 0.15.0
+
+Las columnas 17 a 21 corresponden a Exteriores, comercio, acogida, actas y reservas. Cada insignia ocupa 32 × 32 píxeles. La lámina de paneles mide 704 × 32 y la de mapa, 32 × 704. El Comisariado es una zona de reunión identificada por un emblema cuando se selecciona. Los retratos y las texturas personales pertenecen a los ciudadanos del juego.
+
+Para añadir otro emblema, dibújalo en `arte/insignias.py`, actualiza el índice y el ancho en `graficos.lua` y las dimensiones esperadas en las pruebas gráficas. Regenera las dos láminas y comprueba la textura en ambas escalas. Los paneles usan `graficos.paint` para las cabeceras y `graficos.icon` para el mapa.

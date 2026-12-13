@@ -3,7 +3,7 @@ local science=reqscript('internal/comuna/ciencia')
 local lab=reqscript('internal/comuna/laboratorio')
 local art=reqscript('internal/comuna/graficos')
 local politics=reqscript('internal/comuna/ideologia')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('academia',false) or require('gui.dialogs')
 local title='Academia de Ciencias'
 local levels={'Baja','Media','Alta'}
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
@@ -222,6 +222,7 @@ function open(state,save,back)
     for _ in pairs(science.projects) do total=total+1 end
     local body={('Mesas %d · Investigadores disponibles %d de %d'):format(tables,ready,count),
         ('Descubrimientos %d de %d'):format(#d.history,total)}
+    if d.cooperation then body[#body+1]='Cooperación científica exterior · 10% más estudio por jornada' end
     local active=science.current(d)
     if active then
         local w=d.work[active.key]

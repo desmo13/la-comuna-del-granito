@@ -91,9 +91,12 @@ local function blend(old,target,days,halfLife)
     return target+(old-target)*.5^(days/halfLife)
 end
 
-function observe(p,s,day,ctx)
+function observe(p,s,day,ctx,id)
     if p and p.day>=day then return p end
     local scores,satisfaction,awareness=direction(s,ctx)
+    if p and ctx.foreign and id then
+        satisfaction=pct(satisfaction+reqscript('internal/comuna/exterior').opinion(ctx.foreign,id,p.ideology,day))
+    end
     if p and ctx.science and ctx.science.hall and reqscript('internal/comuna/ciencia').favored(ctx.science,p.ideology) then
         satisfaction=pct(satisfaction+4)
     end

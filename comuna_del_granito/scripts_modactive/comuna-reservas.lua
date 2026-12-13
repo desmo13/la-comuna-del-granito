@@ -1,7 +1,7 @@
 -- Configura las reservas de la cocina o destilería seleccionada.
 --@ module=true
 
-local dialogs = require('gui.dialogs')
+local dialogs = dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('reservas',true) or require('gui.dialogs')
 local widgets = require('gui.widgets')
 local overlay = require('plugins.overlay')
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
@@ -218,12 +218,23 @@ end
 ReservasOverlay = defclass(ReservasOverlay, overlay.OverlayWidget)
 ReservasOverlay.ATTRS {
     desc=enc('Configura las reservas de la cocina o la destilería seleccionada.'),
-    default_enabled=true, default_pos={x=2, y=-5}, frame={w=23, h=1},
+    default_enabled=true, default_pos={x=2, y=-5}, frame={w=31, h=4},
     viewscreens={'dwarfmode/ViewSheets/BUILDING/Workshop/Kitchen','dwarfmode/ViewSheets/BUILDING/Workshop/Still'},
     visible=function() return workshopKind(dfhack.gui.getSelectedBuilding(true)) ~= nil end,
 }
 
 function ReservasOverlay:init()
+    if widgets.Panel and dfhack.screen.inGraphicsMode() then
+        local gui=require('gui')
+        local art=reqscript('internal/comuna/graficos')
+        self:addviews{widgets.Panel{frame={l=0,r=0,h=4},frame_style=gui.INTERIOR_FRAME,frame_background=gui.CLEAR_PEN,
+            on_render=function(dc)
+                art.paint(dc,'reservas',0,0)
+                local b=dfhack.gui.getSelectedBuilding(true)
+                if b then dc:seek(6,1):string('Taller '..b.id,COLOR_BROWN) end
+            end,subviews={widgets.HotkeyLabel{frame={l=6,t=0},key='CUSTOM_CTRL_R',label='Reservas',on_activate=function() openPanel() end}}}}
+        return
+    end
     self:addviews{widgets.BannerPanel{frame={l=0, r=0, h=1}, subviews={
         widgets.HotkeyLabel{frame={l=1}, key='CUSTOM_CTRL_R', label='Reservas', on_activate=function() openPanel() end},
     }}}

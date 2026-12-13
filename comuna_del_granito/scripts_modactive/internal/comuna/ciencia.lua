@@ -184,6 +184,7 @@ function step(d,now,tables,people,day,discover)
             local u=ready[i]
             local k=tostring(u.id)
             local efficiency=100+math.min(80,5*u.skills[p.skill])+math.min(20,2*u.logic)
+            if d.cooperation then efficiency=efficiency*110//100 end
             if u.stressed then efficiency=efficiency//2 end
             local amount=math.min(p.cost-w.study,efficiency)
             local a=w.authors[k] or {id=u.id,hf=u.hf,name=u.name,study=0,ticks=0}

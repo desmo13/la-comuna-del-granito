@@ -6,7 +6,17 @@ Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigi
 
 En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctrl+E), **Población** (Ctrl+P), **Memoria** (Ctrl+O) y **Academia** (Ctrl+G). También puedes pulsar los botones con el ratón. [Arte y equilibrio de la milicia](comuna_del_granito/documentacion/arte-y-equilibrio.md)
 
-## Novedades de la versión 0.14.0
+## Novedades de la versión 0.15.0
+
+**Ctrl+L → Exterior** abre el Comisariado de Asuntos Exteriores. Negocia con civilizaciones y asentamientos del mundo, responde a la corona y tramita el asilo y la ciudadanía municipal. La diplomacia local respeta el estado de guerra del juego. En el depósito puedes reservar existencias, revisar qué conviene importar y encargar el transporte de excedentes para la caravana. Tú cierras el trato.
+
+![Captura real del inventario de comercio en Dwarf Fortress](pruebas/capturas/juego-comercio.jpg)
+
+[Relaciones y sede](pruebas/capturas/juego-exterior.jpg) · [Barra nativa de residentes](pruebas/capturas/juego-residentes.jpg) · [Informe político](pruebas/capturas/juego-poblacion.jpg)
+
+[Guía del Comisariado y controles](comuna_del_granito/documentacion/exteriores.md) · [Pruebas, límites y simulaciones](comuna_del_granito/documentacion/pruebas-0.15.md)
+
+## Vida pública en la versión 0.14.0
 
 Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las portadas con la libertad de prensa. Las facciones presentan candidaturas, pactan reformas y votan la confianza en el congreso anual. El **Archivo histórico de la república** conserva los acontecimientos y enlaza las fichas personales con la Casa de la Memoria.
 
@@ -38,10 +48,10 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Probar la versión 0.14.0
+## Probar la versión 0.15.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Descarga el [ZIP de la versión 0.14.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.14.0/La-Comuna-del-Granito-0.14.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
+2. Descarga el [ZIP de la versión 0.15.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.15.0/La-Comuna-del-Granito-0.15.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Congreso** en la imprenta, convoca el pleno anual y elige una candidatura.
@@ -51,6 +61,10 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 Para automatizar la comida o la bebida, ve a **Secretaría → Reservas de cocinas y destilerías** o selecciona una cocina o destilería terminada, pulsa **Reservas**, elige una receta y escribe el mínimo. Por ejemplo, pide que se elabore vino enano al bajar de 50. También puedes seguir encargando trabajos a mano. [Guía de campaña y talleres](comuna_del_granito/README.md)
 
 Después de la independencia, la **Comisión Estatal de Planificación** permite aprobar objetivos quinquenales para nueve sectores, seguir la producción y las carencias y consultar el efecto del balance anual sobre los ciudadanos. Abre la comisión desde la secretaría o con `comuna plan`. [Guía de los planes quinquenales](comuna_del_granito/README.md#comisión-estatal-de-planificación)
+
+## Pruebas de la versión 0.15.0
+
+Una caravana convocada con DFHack aceptó cinco troncos por un bloque de piedra. Se comprobó el transporte al depósito y el registro de una única operación. Ejecuta `lua pruebas/exterior.lua` desde la raíz para comprobar las decisiones diplomáticas, la acogida, los límites de exportación, los envases, el registro y las tablas.
 
 ## Pruebas de la versión 0.14.0
 

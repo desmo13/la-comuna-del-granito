@@ -2,7 +2,7 @@
 --@ module=true
 local model=reqscript('internal/comuna/ideologia')
 local population=reqscript('internal/comuna/poblacion')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('acogida',false) or require('gui.dialogs')
 local enc=dfhack.utf2df
 local title=enc('Estado político de la población')
 local mood={'miserable','infeliz','disgustado','conforme','satisfecho','feliz','eufórico'}
@@ -45,6 +45,8 @@ function sheet(v,name,back,ctx)
     end
     for i,line in ipairs(lines) do lines[i]=enc(line) end
     if ctx then
+        local migration=ctx.state.foreign and ctx.state.foreign.people[tostring(v.id)]
+        if migration then lines[#lines+1]=enc(migration.citizen and 'Ciudadanía municipal' or 'Integración · '..migration.progress..'%') end
         local k=ctx.state.factions.affiliation[tostring(v.id)]
         lines[#lines+1]=enc(k and 'Facción · '..reqscript('internal/comuna/facciones').programs[k].name or 'Sin afiliación')
         local choices={{text=enc('Consultar historial personal'),on_select=function()
@@ -73,7 +75,10 @@ function open(getRoll,leave,ctx)
     for _,v in ipairs(roll) do
         local name=dfhack.df2utf(dfhack.translation.translateName(dfhack.units.getVisibleName(v.unit)))
         if name=='' then name='Ciudadano '..v.id end
-        table.insert(choices,{text=enc(name..' · '..model.label(v.profile.ideology)),on_select=function() sheet(v,name,refresh,ctx) end})
+        table.insert(choices,{text=enc(name..' · '..model.label(v.profile.ideology)),unit=v.id,
+            percent=model.rounded(v.profile.satisfaction),metric=model.rounded(v.profile.satisfaction),
+            tip=enc(('Satisfacción %d · Convicción %d · Conciencia %d'):format(model.rounded(v.profile.satisfaction),
+                model.rounded(v.profile.conviction),model.rounded(v.profile.awareness))),on_select=function() sheet(v,name,refresh,ctx) end})
     end
     table.sort(choices,function(a,b) return a.text<b.text end)
     table.insert(choices,{text='Volver a la asamblea',on_select=leave})

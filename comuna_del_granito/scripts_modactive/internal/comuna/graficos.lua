@@ -1,8 +1,9 @@
 -- Sprites de salas y paneles. Las coordenadas se resuelven en el mundo cargado.
 --@ module=true
 local columns={memoria=0,comision=1,sindicatos=2,archivo=3,tribunal=4,leyes=5,bienestar=6,textil=7,
-    academia=8,rama_metal=9,rama_campo=10,rama_sanidad=11,rama_vivienda=12,rama_ciencia=13,rama_gestion=14,prensa=15,congreso=16}
-local widthPixels=544
+    academia=8,rama_metal=9,rama_campo=10,rama_sanidad=11,rama_vivienda=12,rama_ciencia=13,rama_gestion=14,prensa=15,congreso=16,
+    exterior=17,comercio=18,acogida=19,actas=20,reservas=21}
+local widthPixels=704
 
 -- Las páginas exclusivas de la interfaz no reciben identificadores de DF.
 -- Conservamos los manejadores y consultamos la textura al dibujar.
@@ -24,6 +25,15 @@ local function texture(name,width,x,y)
     local handle=sheets[width] and sheets[width][offset]
     local tile=handle and dfhack.textures.getTexposByHandle(handle)
     if tile and tile>0 then return tile end
+end
+
+function paint(dc,name,x,y)
+    for row=0,1 do
+        for col=0,3 do
+            local tile=texture(name,8,col,row)
+            if tile then dc:seek(x+col,y+row):tile(32,tile,COLOR_WHITE) end
+        end
+    end
 end
 
 function icon(name)

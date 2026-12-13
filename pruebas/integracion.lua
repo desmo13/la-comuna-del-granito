@@ -85,3 +85,35 @@ if dfhack.screen.inGraphicsMode() then
     for _,key in ipairs({'archivo','congreso','prensa'}) do assert(art.icon(key)) end
 end
 print('Actas y ediciones verificadas',#b.events,#b.issues)
+
+local foreign=assert(s.foreign)
+assert(c.foreign and saved.foreign and saved.foreign.day==foreign.day)
+local civs,sites,goods=0,0,0
+for key,p in pairs(foreign.partners) do
+    assert(key==p.key and p.relation>=0 and p.relation<=100)
+    if p.live then
+        assert(df.historical_entity.find(p.civ))
+        if p.site then
+            local site=assert(df.world_site.find(p.site))
+            assert(site.civ_id==p.civ and foreign.partners[p.parent].civ==p.civ)
+            sites=sites+1
+        else civs=civs+1 end
+    end
+end
+assert(foreign.partners[foreign.crown].civ==df.global.plotinfo.civ_id)
+for k,row in pairs(foreign.counts) do
+    assert(row.stock-row.minimum==row.surplus-row.need and row.surplus*row.need==0)
+    assert(row.minimum>=row.automatic and row.minimum>=(foreign.floor[k] or 0))
+    goods=goods+1
+end
+assert(goods==#reqscript('internal/comuna/intercambio').goods)
+assert(#foreign.ledger==#saved.foreign.ledger)
+for _,rec in ipairs(foreign.ledger) do
+    local n,m=0,0
+    for _,v in pairs(rec.goods) do n,m=n+v.imports,m+v.exports end
+    assert(rec.imports==n and rec.exports==m and n+m>0)
+end
+if dfhack.screen.inGraphicsMode() then
+    for _,key in ipairs({'exterior','comercio','acogida','actas','reservas'}) do assert(art.icon(key)) end
+end
+print('Exteriores. Civilizaciones, asentamientos, recursos e intercambios',civs,sites,goods,#foreign.ledger)

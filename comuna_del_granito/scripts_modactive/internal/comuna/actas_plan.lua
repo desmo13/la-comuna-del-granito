@@ -2,7 +2,7 @@
 --@ module=true
 local model=reqscript('internal/comuna/quinquenio')
 local art=reqscript('internal/comuna/graficos')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('comision',false) or require('gui.dialogs')
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end
 local title='Comisión Estatal de Planificación'
 local function row(text,action) return {text=enc(text),on_select=action} end
@@ -42,6 +42,9 @@ local function report(p,r,annual,back)
     local lines={r.verdict,('Cumplimiento ponderado: %d%%. Balance material: %d/100.'):format(r.output,r.balance),
         ('Días observados: %d de %d.'):format(r.days,annual and 336 or 1680),
         ('Días con escasez de comida: %d. De bebida: %d.'):format(r.foodDays,r.drinkDays)}
+    if not annual and p.external then
+        lines[#lines+1]=('Comercio · %d recibidas y %d entregadas, fuera de las cuotas.'):format(p.external.imports,p.external.exports)
+    end
     for _,s in ipairs(model.sectors) do
         local goal=p.goals[s.key].target
         local result=rate(r.totals[s.key],annual and model.milestone(goal,r.year) or goal)
@@ -122,6 +125,9 @@ function open(book,log,day,save,approve,refresh,back,readStock)
         if b.stock then
             lines[3]=('Comida: %s · Bebida: %s'):format(b.stock.foodLow and 'escasez' or 'suficiente',
                 b.stock.drinkLow and 'escasez' or 'suficiente')
+        end
+        if p.external then
+            lines[#lines+1]=('Comercio · %d recibidas · %d entregadas'):format(p.external.imports,p.external.exports)
         end
         for _,s in ipairs(model.sectors) do
             local g=p.goals[s.key]

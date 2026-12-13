@@ -1,6 +1,6 @@
 # La Comuna del Granito
 
-Versión 0.14.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.15.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
@@ -10,6 +10,9 @@ Versión 0.14.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-
 
 | Acceso | Tecla | También aparece en |
 | --- | --- | --- |
+| Exteriores | Ctrl+D | Zona de reunión libre, depósito y comercio |
+| Comercio | Ctrl+M | Depósito, comercio, órdenes y nobles |
+| Acogida | Ctrl+N | Residentes |
 | Comuna | Ctrl+L | Imprenta obrera |
 | La Voz | Ctrl+V | Imprenta obrera |
 | Congreso | Ctrl+J | Imprenta obrera |
@@ -27,6 +30,12 @@ Versión 0.14.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-
 | Producción automática | Ctrl+X | Taller de agricultor, telar o sastrería |
 
 Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destilerías**. Los talleres se distinguen por nombre, identificador y coordenadas. Al guardar un mínimo vuelves a la lista de recetas. Pulsa Esc para retroceder. Si tienes la barra oculta, abre el lanzador de DFHack con **Ctrl + Mayús + P** y ejecuta `comuna` o `comuna reservas`.
+
+## Comisariado de Asuntos Exteriores
+
+Entra por **Ctrl+L → Exterior**. Abre una civilización o uno de sus asentamientos, negocia un acuerdo y revisa la pestaña **Comercio**. Activa solo las categorías que quieras enviar. En **Acogida** puedes atender solicitudes de asilo y conceder ciudadanía municipal. Revisa **Crisis** antes de que venza el plazo de 14 días. Las relaciones internacionales se simulan sobre contactos reales.
+
+[Guía de relaciones, reservas y ciudadanía](documentacion/exteriores.md) · [Pruebas y límites de la versión 0.15.0](documentacion/pruebas-0.15.md)
 
 ## Vida pública
 
@@ -136,7 +145,7 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta.
 
-Para usar todas las funciones de la versión 0.14.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
+Para usar todas las funciones de la versión 0.15.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
 
 ## Secretaría del partido
 
@@ -206,7 +215,7 @@ Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R*
 - **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.14.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.15.0 activa.
 
 ## Equipar a la milicia
 

@@ -1,7 +1,7 @@
 --@ module=true
 local native=reqscript('internal/comuna/hornos_df')
 local model=reqscript('internal/comuna/reparto')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('rama_metal',true) or require('gui.dialogs')
 local eventful=require('plugins.eventful')
 local key='comuna_del_granito/fundicion'
 local function enc(s) return (s:gsub('[^\n]+',dfhack.utf2df)) end

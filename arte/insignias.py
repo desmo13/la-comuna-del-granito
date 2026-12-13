@@ -235,3 +235,71 @@ rect(10,18,21,29,ruby,dark)
 rect(11,19,20,20,gold)
 poly([(16,21),(17,23),(19,23),(17,25),(18,27),(16,26),(13,27),(14,25),(12,23),(15,23)],light)
 save('congreso')
+
+# Asuntos exteriores. Globo de cobre entre dos banderas sobre pie de granito.
+canvas()
+for x,c in [(2,ruby),(24,teal)]:
+    rect(x,3,x+1,26,gold,dark)
+    rect(x+1,4,x+5,16,c,dark)
+    rect(x+2,5,x+4,6,light)
+rect(6,25,25,28,grey,dark)
+rect(12,21,19,25,oak,dark)
+draw.ellipse((4,2,27,24),brown,dark)
+draw.ellipse((5,3,26,23),blue,gold)
+draw.ellipse((10,4,21,22),None,cyan)
+stroke([(7,9),(24,9)],teal)
+stroke([(6,15),(25,15)],teal)
+poly([(8,7),(14,6),(15,9),(12,11),(14,14),(10,13),(8,11)],light)
+poly([(18,12),(21,10),(24,12),(22,18),(18,20),(19,16),(16,14)],gold)
+stroke([(5,20),(26,6)],maroon,3)
+stroke([(5,19),(26,5)],red)
+save('exterior')
+
+# Balanza del depósito.
+canvas()
+rect(5,25,26,29,wood,dark)
+rect(8,24,23,26,gold,dark)
+rect(14,3,17,25,oak,dark)
+for x in [6,25]:
+    stroke([(x-5,17),(x,7),(x+5,17)],gold)
+    poly([(x-6,17),(x+6,17),(x+3,21),(x-3,21)],teal,dark)
+    stroke([(x-5,18),(x+4,18)],shine)
+rect(4,6,27,8,light,brown)
+poly([(16,1),(20,6),(16,11),(11,6)],red,maroon)
+rect(15,5,16,7,paper)
+save('comercio')
+
+# Acogida. Portal de sillería con lámpara y un camino encendido.
+canvas()
+rect(3,10,28,27,iron,dark)
+for y in (11,16,21):
+    for x in (4,21):
+        rect(x,y,x+6,y+4,grey,dark)
+        stroke([(x+1,y+1),(x+4,y+1)],steel)
+rect(11,10,20,26,brown)
+rect(13,13,18,24,oak)
+poly([(1,12),(15,1),(30,12),(28,15),(15,6),(3,15)],red,dark)
+rect(13,5,18,10,light,maroon)
+poly([(12,23),(19,23),(25,30),(6,30)],gold,dark)
+stroke([(12,26),(19,26)],light)
+save('acogida')
+
+# Libro de actas, engranaje y sello de la comuna.
+badge()
+rect(6,7,24,22,maroon,dark)
+rect(7,8,23,20,ruby)
+rect(9,8,10,20,light)
+rect(13,10,21,11,gold)
+rect(13,13,19,14,oak)
+draw.ellipse((15,15,23,23),gold,brown)
+rect(18,18,20,20,ruby)
+save('actas')
+
+# Almacén de provisiones.
+canvas()
+for x,y,c in [(4,14,wood),(15,14,brown),(9,3,oak)]:
+    rect(x,y,x+12,y+13,c,dark)
+    rect(x+2,y+2,x+10,y+11,None,gold)
+    stroke([(x+2,y+11),(x+10,y+2)],light)
+    rect(x+4,y+4,x+8,y+8,ruby,maroon)
+save('reservas')

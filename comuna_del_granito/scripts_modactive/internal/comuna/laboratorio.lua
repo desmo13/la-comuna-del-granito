@@ -9,6 +9,7 @@ local function finished(b) return b:getBuildStage()==b:getMaxBuildStage() end
 function suitable(state,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
         and z.location_id<0 and z.spec_sub_flag.active
+        and not (state.foreign and state.foreign.hall and state.foreign.hall.id==z.id)
         and not (state.archiveHall and state.archiveHall.id==z.id)
         and not (state.memoria and state.memoria.halls[tostring(z.id)])
         and not (state.unions and state.unions.hall and state.unions.hall.id==z.id)

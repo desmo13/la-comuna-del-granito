@@ -8,6 +8,9 @@ local enc=dfhack.utf2df
 
 local actions={
     actas={'L','Comuna'},
+    exterior={'D','Exteriores'},
+    comercio={'M','Comercio'},
+    acogida={'N','Acogida'},
     secretario={'E','Secretaría'},
     politica={'P','Población'},
     memoria={'O','Memoria'},
@@ -25,25 +28,65 @@ local actions={
 }
 
 local function buttons(self,names)
-    local views,left={},1
+    local icons={secretario='reservas',politica='acogida',fundicion='rama_metal',facciones='congreso'}
+    local symbol=icons[names[1]] or names[1]
+    local graphics=widgets.Panel and dfhack.screen.inGraphicsMode()
+    local views,left={},graphics and 6 or 1
     for _,name in ipairs(names) do
         local action=actions[name]
         local caption=enc(action[2])
         local width=#caption+8
         table.insert(views,widgets.HotkeyLabel{
-            frame={l=left,w=width,h=1},key='CUSTOM_CTRL_'..action[1],label=caption,
+            frame={l=left,w=width,h=1},text_pen=COLOR_WHITE,text_hpen=COLOR_YELLOW,key='CUSTOM_CTRL_'..action[1],label=caption,
             on_activate=function() dfhack.run_script('comuna',name) end,
         })
         left=left+width+2
     end
-    self:addviews{widgets.BannerPanel{frame={l=0,r=0,h=1},subviews=views}}
+    if graphics then
+        local gui=require('gui')
+        local width=self.frame.w
+        local wrapped=false
+        self.preUpdateLayout=function(widget,rect)
+            local f=widget.frame
+            local available=rect.width-(f.l or f.r or 0)
+            if names[1]=='politica' and (f.l==48 or f.l==1) then
+                f.l=rect.width>=width+49 and 48 or 1
+                f.b=f.l==1 and 8 or 4
+                available=rect.width-f.l
+            end
+            f.w=math.min(width,available)
+            local x,y=6,0
+            for _,label in ipairs(views) do
+                local b=label.frame
+                if x+b.w>f.w-2 then x,y=6,y+1 end
+                b.l,b.t=x,y
+                x=x+b.w+2
+            end
+            wrapped=y>0
+        end
+        self:addviews{widgets.Panel{frame={l=0,r=0,h=4},frame_style=gui.INTERIOR_FRAME,
+            frame_background=gui.CLEAR_PEN,subviews=views,on_render=function(dc)
+                art.paint(dc,symbol,0,0)
+                if wrapped then return end
+                local text=enc('La Comuna del Granito')
+                if names[1]=='fundicion' or names[1]=='textil' then
+                    local b=dfhack.gui.getSelectedBuilding(true)
+                    if b then text='Taller '..b.id end
+                elseif names[1]=='comercio' then
+                    local mod=reqscript('comuna')
+                    local d=mod.state and mod.state.foreign
+                    if d then text=enc(d.caravan or 'Sin caravana') end
+                end
+                dc:seek(6,1):string(text:sub(1,math.max(1,dc.width-7)),COLOR_BROWN)
+            end}}
+    else self:addviews{widgets.BannerPanel{frame={l=0,r=0,h=1},subviews=views}} end
 end
 
 BarraOverlay=defclass(BarraOverlay,overlay.OverlayWidget)
 BarraOverlay.ATTRS{
     desc=enc('Libro de actas, secretaría, población y memoria.'),
     viewscreens={'dwarfmode/Default'},default_enabled=true,
-    default_pos={x=2,y=-7},frame={w=90,h=1},
+    default_pos={x=2,y=-7},frame={w=98,h=4},
 }
 function BarraOverlay:init()
     buttons(self,{'actas','secretario','politica','memoria','academia'})
@@ -52,24 +95,25 @@ end
 SecretariaOverlay=defclass(SecretariaOverlay,overlay.OverlayWidget)
 SecretariaOverlay.ATTRS{
     desc=enc('Secretaría del partido, reservas y leyes.'),
-    viewscreens={'dwarfmode/Info/WORK_ORDERS/Default','dwarfmode/Info/ADMINISTRATORS/Default'},
-    default_enabled=true,default_pos={x=2,y=-5},frame={w=54,h=1},
+    viewscreens={'dwarfmode/Info/WORK_ORDERS/Default','dwarfmode/Info/ADMINISTRATORS'},
+    default_enabled=true,default_pos={x=2,y=-5},frame={w=82,h=4},
 }
-function SecretariaOverlay:init() buttons(self,{'secretario','reservas','leyes'}) end
+function SecretariaOverlay:init() buttons(self,{'secretario','reservas','leyes','comercio'}) end
 
 PoblacionOverlay=defclass(PoblacionOverlay,overlay.OverlayWidget)
 PoblacionOverlay.ATTRS{
     desc=enc('Estado político, sindicatos y bienestar de los ciudadanos.'),
-    viewscreens={'dwarfmode/Info/CREATURES/CITIZEN'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=77,h=1},
+    viewscreens={'dwarfmode/Info/CREATURES'},default_enabled=true,
+    visible=function() return df.global.game.main_interface.info.creatures.current_mode==0 end,
+    default_pos={x=49,y=-5},frame={w=102,h=4},
 }
-function PoblacionOverlay:init() buttons(self,{'politica','sindicatos','bienestar','facciones'}) end
+function PoblacionOverlay:init() buttons(self,{'politica','sindicatos','bienestar','facciones','acogida'}) end
 
 TextilOverlay=defclass(TextilOverlay,overlay.OverlayWidget)
 TextilOverlay.ATTRS{
     desc=enc('Hilo, tela y ropa según las necesidades del censo.'),
     viewscreens={'dwarfmode/ViewSheets/BUILDING'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=32,h=1},
+    default_pos={x=2,y=-5},frame={w=40,h=4},
     visible=function()
         return reqscript('internal/comuna/textiles_df').kind(dfhack.gui.getSelectedBuilding(true))~=nil
     end,
@@ -80,7 +124,7 @@ FundicionOverlay=defclass(FundicionOverlay,overlay.OverlayWidget)
 FundicionOverlay.ATTRS{
     desc=enc('Distribuye menas entre los hornos de fundición.'),
     viewscreens={'dwarfmode/ViewSheets/BUILDING'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=31,h=1},
+    default_pos={x=2,y=-5},frame={w=39,h=4},
     visible=function()
         return reqscript('internal/comuna/hornos_df').kind(dfhack.gui.getSelectedBuilding(true))~=nil
     end,
@@ -91,19 +135,19 @@ SalaOverlay=defclass(SalaOverlay,overlay.OverlayWidget)
 SalaOverlay.ATTRS{
     desc=enc('Memoria, academia y sindicatos desde una zona de reunión libre.'),
     viewscreens={'dwarfmode/Zone/Some'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=73,h=1},
+    default_pos={x=2,y=-5},frame={w=102,h=4},
     visible=function()
         local zone=dfhack.gui.getSelectedCivZone(true)
         return zone and zone.type==df.civzone_type.MeetingHall and zone.location_id<0 or false
     end,
 }
-function SalaOverlay:init() buttons(self,{'memoria','sindicatos','academia','archivo'}) end
+function SalaOverlay:init() buttons(self,{'memoria','sindicatos','academia','archivo','exterior'}) end
 
 ImprentaOverlay=defclass(ImprentaOverlay,overlay.OverlayWidget)
 ImprentaOverlay.ATTRS{
     desc=enc('Libro de actas desde la imprenta obrera.'),
     viewscreens={'dwarfmode/ViewSheets/BUILDING/Workshop'},default_enabled=true,
-    default_pos={x=2,y=-5},frame={w=54,h=1},
+    default_pos={x=2,y=-5},frame={w=62,h=4},
     visible=function()
         local b=dfhack.gui.getSelectedBuilding(true)
         if not b or b:getType()~=df.building_type.Workshop or b:getCustomType()<0 then return false end
@@ -130,7 +174,8 @@ function MemoriaOverlay:onRenderFrame()
     local union=state and state.unions and state.unions.hall
     local school=state and state.science and state.science.hall
     local archive=state and state.archiveHall
-    local emblem=archive and archive.id==zone.id and 'archivo' or school and school.id==zone.id and 'academia' or union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
+    local consulate=state and state.foreign and state.foreign.hall
+    local emblem=consulate and consulate.id==zone.id and 'exterior' or archive and archive.id==zone.id and 'archivo' or school and school.id==zone.id and 'academia' or union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
     if not emblem then return end
     local tile=art.icon(emblem)
     if not tile then return end
@@ -140,6 +185,19 @@ function MemoriaOverlay:onRenderFrame()
     guidm.renderMapOverlay(function() return {tile=tile,keep_lower=true} end,{x1=x,x2=x,y1=y,y2=y})
 end
 
-OVERLAY_WIDGETS={barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
+ComercioOverlay=defclass(ComercioOverlay,overlay.OverlayWidget)
+ComercioOverlay.ATTRS{
+    desc=enc('Excedentes, importaciones y acuerdos comerciales.'),
+    viewscreens={'dwarfmode/ViewSheets/BUILDING/TradeDepot','dwarfmode/AssignTrade','dwarfmode/Trade/Default'},
+    default_enabled=true,default_pos={x=2,y=-2},frame={w=48,h=4},
+}
+function ComercioOverlay:init() buttons(self,{'comercio','exterior'}) end
+function ComercioOverlay:onRenderFrame()
+    if not dfhack.gui.matchFocusString('dwarfmode/Trade/Default') then return end
+    local mod=reqscript('comuna')
+    if mod.foreign then mod.foreign.observe() end
+end
+
+OVERLAY_WIDGETS={comercio=ComercioOverlay,barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
     sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay,fundicion=FundicionOverlay,textil=TextilOverlay}
 if not dfhack_flags.module then dfhack.run_script('comuna','secretario') end

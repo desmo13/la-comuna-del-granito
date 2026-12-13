@@ -11,7 +11,7 @@ PAGES = {
     "talleres": (64, ["obra_imprenta", "imprenta", "obra_arsenal", "arsenal", "hoja"]),
     "instituciones": (32, ["memoria", "comision", "sindicatos", "archivo", "tribunal",
                            "leyes", "bienestar", "textil", "academia", "rama_metal", "rama_campo",
-                           "rama_sanidad", "rama_vivienda", "rama_ciencia", "rama_gestion", "prensa", "congreso"]),
+                           "rama_sanidad", "rama_vivienda", "rama_ciencia", "rama_gestion", "prensa", "congreso", "exterior", "comercio", "acogida", "actas", "reservas"]),
 }
 
 

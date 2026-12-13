@@ -103,6 +103,9 @@ local function partner(s,day,k)
 end
 
 function elect(s,day,roll,candidate,incumbent,appoint,support)
+    if s.foreign and not reqscript('internal/comuna/exterior').eligible(s,candidate.id) then
+        return 'Se necesita la ciudadanía municipal. Consulta la sección de acogida.'
+    end
     local k=s.factions.affiliation[tostring(candidate.id)]
     local ally=k and partner(s,day,k)
     local r=law.scrutinize(s,roll,function(v)

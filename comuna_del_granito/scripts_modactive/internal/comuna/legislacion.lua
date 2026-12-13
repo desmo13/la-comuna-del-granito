@@ -3,7 +3,7 @@ local model=reqscript('internal/comuna/constitucion')
 local councils=reqscript('internal/comuna/consejos')
 local politics=reqscript('internal/comuna/ideologia')
 local art=reqscript('internal/comuna/graficos')
-local dialogs=require('gui.dialogs')
+local dialogs=dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('leyes',false) or require('gui.dialogs')
 local function enc(s)
     return (s:gsub('[^\n]+',function(line)
         local width=0

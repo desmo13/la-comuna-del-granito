@@ -1,7 +1,7 @@
 -- Pesca, ordeño y recipientes de la fortaleza.
 --@ module=true
 
-local dialogs = require('gui.dialogs')
+local dialogs = dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('reservas',true) or require('gui.dialogs')
 local cargo = reqscript('internal/comuna/cargo')
 local enc = dfhack.utf2df
 local key = 'comuna_del_granito/recipientes'

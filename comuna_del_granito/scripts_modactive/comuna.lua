@@ -19,9 +19,11 @@ local science = reqscript('internal/comuna/ciencia')
 local legislation = reqscript('internal/comuna/legislacion')
 local eventful = require('plugins.eventful')
 local repeatutil = require('repeat-util')
-local dialogs = require('gui.dialogs')
+local dialogs = dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('actas',false) or require('gui.dialogs')
 local key = 'comuna_del_granito'
 local archiveKey=key..'/archivo'
+local context
+local diplomacy=reqscript('internal/comuna/exterior_df')
 local history=reqscript('internal/comuna/archivo')
 local library=reqscript('internal/comuna/hemeroteca')
 local groups=reqscript('internal/comuna/facciones')
@@ -78,14 +80,14 @@ local function updateCalendar()
     cargo.rename()
     local roll = voters()
     local day=dayNumber()
-    local stock
-    if not state.observation or state.observation.day<day then
-        stock=economy.stocks()
-        chronicler.observe(state,book,day,stock)
-    end
     ui.identify(roll)
     council.tick(roll)
-    welfare.tick()
+    local rows=welfare.tick()
+    local stock=foreign.tick(roll,rows)
+    if not state.observation or state.observation.day<day then
+        stock=stock or economy.stocks()
+        chronicler.observe(state,book,day,stock)
+    end
     academy.daily(roll,stock)
     if planner then planner.tick(stock) end
     if stock or not state.factions then
@@ -175,6 +177,7 @@ local function attach()
             if science.preferences[profile.ideology]==p.branch then return 2+profile.conviction/20 end
         end)
     end)
+    foreign=diplomacy.attach(context())
     eventful.onReactionComplete[key] = printed
     repeatutil.scheduleEvery(key, 1, 'days', updateCalendar)
     repeatutil.scheduleEvery(key..'/hornos',600,'ticks',foundry.tick)
@@ -198,6 +201,7 @@ dfhack.onStateChange[key] = function(change)
         repeatutil.cancel(key..'/ciencia')
         repeatutil.cancel(key..'/turnos')
         if academy then academy.close();academy=nil end
+        if foreign then foreign.close();foreign=nil end
         council,welfare=nil,nil
         if planner then planner.close(); planner=nil end
         eventful.onReactionComplete[key] = nil
@@ -252,8 +256,8 @@ local function chooseCitizen(title, notice, onPick, onReturn, currents)
         end, onReturn)
 end
 
-local function context()
-    local ctx={state=state,book=book,day=dayNumber,save=save,voters=voters,choose=chooseCitizen}
+context=function()
+    local ctx={state=state,book=book,day=dayNumber,save=save,voters=voters,choose=chooseCitizen,announce=announce,scan=function() foreign.scan() end}
     function ctx.profile(v,back) politicalBook.sheet(v,ui.name(v.unit),back,ctx) end
     function ctx.history(back) library.open(ctx,back) end
     function ctx.memory(back,hf) memoria.open(state,save,back,nil,ctx,hf) end
@@ -332,6 +336,9 @@ local function assembly()
             function() legislation.open(state,dayNumber,voters,welfare.needs,save,assembly) end)
         add('Comisión Estatal de Planificación',function() planner.open(assembly) end)
     end
+    add('Comisariado de Asuntos Exteriores',function() foreign.open(1,assembly) end)
+    add('Comercio exterior y caravanas',function() foreign.open(2,assembly) end)
+    add('Acogida y ciudadanía',function() foreign.open(3,assembly) end)
     add('Academia de Ciencias',function() academy.open(assembly) end)
     add('Comisariado de Bienestar Social',function() welfare.open(assembly) end)
     add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(assembly) end)
@@ -369,6 +376,7 @@ local function assembly()
         table.insert(lines, block)
     end
     add('Cerrar el libro de actas', function() end)
+    if dialogs.assembly then return dialogs.assembly(lines,choices) end
     dialogs.showListPrompt('La Comuna del Granito', enc(table.concat(lines, '\n')),
         COLOR_WHITE, choices)
 end
@@ -376,7 +384,11 @@ end
 attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
-if (...)=='prensa' or (...)=='archivo' or (...)=='congreso' or (...)=='facciones' then
+local offices={exterior=1,comercio=2,acogida=3}
+if offices[(...)] then
+    updateCalendar()
+    foreign.open(offices[(...)],assembly)
+elseif (...)=='prensa' or (...)=='archivo' or (...)=='congreso' or (...)=='facciones' then
     updateCalendar()
     if (...)=='prensa' then library.press(context(),assembly)
     elseif (...)=='archivo' then library.open(context(),assembly)

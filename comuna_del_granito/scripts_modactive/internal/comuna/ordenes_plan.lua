@@ -103,7 +103,7 @@ function dispatch(plan,log,day,stock,reactions,managed,laws,tech)
     local remainingDays=336-(day-plan.start)%336
     for _,w in ipairs(waiting) do
         local k=w.key
-        if k=='metal' and managed then status[k]='El reparto de mena corresponde a los fundidores y al consejo'
+        if k=='metal' and managed then status[k]='El reparto de mineral corresponde a los fundidores y al consejo'
         elseif busy[k] then status[k]='Ya hay una orden, reserva o trabajo del sector'
         else
             local order,reason=spec(k,stock,shops,reactions)

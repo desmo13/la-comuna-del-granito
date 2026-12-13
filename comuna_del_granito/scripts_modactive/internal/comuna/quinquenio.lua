@@ -1,10 +1,10 @@
 -- Calendario, contabilidad e incidencia política. Todas las cifras guardadas son enteras.
 --@ module=true
 sectors={
-    {key='campo',name='Agricultura y alimentación',unit='Cosechas y tandas alimentarias',order='Comida sencilla'},
-    {key='bebidas',name='Producción de bebidas',unit='Tandas de destilería',order='Bebida de plantas'},
+    {key='campo',name='Agricultura y alimentación',unit='Cosechas y tandas alimentarias',order='Comida fácil'},
+    {key='bebidas',name='Producción de bebidas',unit='Tandas de destilador',order='Bebida de plantas'},
     {key='minas',name='Minería',unit='Excavaciones y extracciones',order='Recogida de arcilla en zona designada'},
-    {key='metal',name='Metalurgia',unit='Fundiciones y trabajos de metal',order='Fundición de mena disponible'},
+    {key='metal',name='Metalurgia',unit='Fundiciones y trabajos de metal',order='Fundición de mineral disponible'},
     {key='industria',name='Industria y artesanía',unit='Tandas de manufactura y artesanía',order='Barril de madera'},
     {key='vivienda',name='Construcción y vivienda',unit='Construcciones terminadas y camas fabricadas',order='Cama de madera'},
     {key='sanidad',name='Sanidad',unit='Actos clínicos y tandas de material sanitario',order='Férula de madera'},

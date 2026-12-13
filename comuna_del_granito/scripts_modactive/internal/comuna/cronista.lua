@@ -93,7 +93,7 @@ function observe(state,b,day,stock)
         end
     end
     if arrival then
-        history.add(b,arrival,'llegada','Llegan inmigrantes','La fortaleza anuncia la llegada de nuevos pobladores.')
+        history.add(b,arrival,'llegada','Llegan migrantes','La fortaleza anuncia la llegada de nuevos pobladores.')
     end
     if born then
         local names={}

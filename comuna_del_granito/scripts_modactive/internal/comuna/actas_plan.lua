@@ -22,13 +22,13 @@ local function reserves(s)
         ('Ciudadanos: %d. Comida disponible: %d. Bebidas: %d.'):format(s.pop,s.food,s.drink),
         ('Con hambre grave: %d. Con sed grave: %d.'):format(s.hungry,s.thirsty),
         ('Alimentos: %s. Bebida: %s.'):format(s.foodLow and 'escasez' or 'suficiente',s.drinkLow and 'escasez' or 'suficiente'),
-        ('Madera: %d. Piedra sin mena: %d. Mena: %d.'):format(s.wood,s.stone,s.ore),
+        ('Madera: %d. Piedra sin mineral: %d. Mineral: %d.'):format(s.wood,s.stone,s.ore),
         ('Barras de metal: %d. Combustible: %d.'):format(s.metal,s.fuel),
         ('Cuero: %d. Tela: %d. Hilo: %d. Recipientes vacíos: %d.'):format(s.leather,s.cloth,s.thread,s.containers),
     }
     if s.brewable then lines[#lines+1]=('Plantas aptas para elaborar bebida: %d.'):format(s.brewable) end
     local missing={}
-    for _,r in ipairs({{'wood','madera'},{'ore','mena'},{'metal','metal'},{'fuel','combustible'},
+    for _,r in ipairs({{'wood','madera'},{'ore','mineral'},{'metal','metal'},{'fuel','combustible'},
         {'cloth','tela'},{'thread','hilo'},{'leather','cuero'},{'containers','recipientes vacíos'}}) do
         if s[r[1]]==0 then missing[#missing+1]=r[2] end
     end

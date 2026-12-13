@@ -1,0 +1,160 @@
+termino_en,traduccion_es,genero,categoria,estado,humor,notas
+dwarf,enano,m,razas,validado,,fem. enana; pl. enanos
+dwarves,enanos,m,razas,validado,,
+elf,elfo,m,razas,validado,,fem. elfa
+goblin,goblin,m,razas,validado,,pl. goblins; validado: se queda goblin
+human,humano,m,razas,validado,,
+kobold,kóbold,m,razas,validado,,pl. kóbolds
+fortress,fortaleza,f,lugares,validado,,
+stockpile,almacén,m,fortaleza,validado,,pl. almacenes; hoy también 'pila'
+workshop,taller,m,fortaleza,validado,,
+zone,zona,f,fortaleza,validado,,
+burrow,madriguera,f,fortaleza,validado,,
+meeting area,zona de reunión,f,fortaleza,validado,,
+dining room,comedor,m,fortaleza,validado,,
+bedroom,dormitorio,m,fortaleza,validado,,no 'alcoba'
+barracks,cuartel,m,fortaleza,validado,,hoy 'barracas' (incorrecto)
+office,despacho,m,fortaleza,validado,,"hoy oficina (23 cadenas). Despacho es lo natural en España para la sala de un noble; si prefieres no tocar, se deja oficina"
+tomb,tumba,f,fortaleza,validado,,
+tavern,taberna,f,fortaleza,validado,,no 'taverna'
+temple,templo,m,fortaleza,validado,,
+library,biblioteca,f,fortaleza,validado,,no 'librería' (falso amigo)
+guildhall,sede gremial,f,fortaleza,validado,,hoy 'gremio'/'sede'
+hospital,hospital,m,fortaleza,validado,,
+pasture,pasto,m,fortaleza,validado,,
+pit,fosa,f,fortaleza,validado,,
+pond,estanque,m,fortaleza,validado,,
+trade depot,depósito comercial,m,fortaleza,validado,,"actual, se mantiene"
+depot,depósito,m,fortaleza,validado,,Trade depot = depósito comercial (evita choque con stockpile=almacén)
+floor,suelo,m,construcción,validado,,no 'piso'
+wall,pared,f,construcción,validado,,mayoritaria: se mantiene; muro solo si el original es literario
+ramp,rampa,f,construcción,validado,,
+stairs,escaleras,f,construcción,validado,,up/down stair: escalera ascendente/descendente
+channel,canal,m,construcción,validado,,verbo: canalizar
+fortification,fortificación,f,construcción,validado,,mayoritaria y correcta: se mantiene
+bridge,puente,m,construcción,validado,,
+lever,palanca,f,construcción,validado,,
+pressure plate,placa de presión,f,construcción,validado,,
+floodgate,compuerta,f,construcción,validado,,
+cage,jaula,f,construcción,validado,,
+restraint,cepo,m,construcción,validado,,
+bin,contenedor,m,objetos,validado,,mayoritaria y correcta: se mantiene
+barrel,barril,m,objetos,validado,,
+bag,bolsa,f,objetos,validado,,
+item,objeto,m,objetos,validado,,hoy objeto/artículo/elemento: se unifica
+goods,mercancías,f,comercio,validado,,en comercio; bienes/productos se aceptan según contexto
+boulder,roca,f,materiales,validado,,corta para menús; hoy roca/bloque mezclados
+ore,mineral,f,materiales,validado,,mayoritaria y correcta en España: se mantiene
+bar,barra,f,materiales,validado,,de metal: barra de hierro. Hoy barras/barrotes mezclados (barrote = bars de reja)
+block,bloque,m,materiales,validado,,
+rough gem,gema en bruto,f,materiales,validado,,
+cut gem,gema tallada,f,materiales,validado,,
+magma,magma,m,lugares,validado,,
+aquifer,acuífero,m,lugares,validado,,
+cavern,caverna,f,lugares,validado,,
+embark,expedición,f,partida,validado,,sustantivo; verbo 'embark' = partir/embarcarse. Hoy 'embarque'
+expedition leader,líder de la expedición,m,cargos,validado,,
+militia commander,comandante de la milicia,m,cargos,validado,,
+militia captain,capitán de la milicia,m,cargos,validado,,
+squad,escuadrón,m,militar,validado,,no 'escuadra'
+militia,milicia,f,militar,validado,,
+mayor,alcalde,m,cargos,validado,,fem. alcaldesa
+manager,gerente,m,cargos,validado,,
+bookkeeper,contable,m,cargos,validado,,
+broker,agente comercial,m,cargos,validado,,hoy vendedor/agente/bróker
+chief medical dwarf,médico jefe,m,cargos,validado,,
+sheriff,alguacil,m,cargos,validado,,
+captain of the guard,capitán de la guardia,m,cargos,validado,,
+hammerer,martilleador,m,cargos,validado,sí,"verdugo a martillazos: el nombre tiene gracia, se mantiene"
+noble,noble,m,cargos,validado,,
+baron,barón,m,cargos,validado,,fem. baronesa
+count,conde,m,cargos,validado,,solo el título nobiliario; count = recuento en el resto
+duke,duque,m,cargos,validado,,fem. duquesa
+migrant,migrante,m,población,validado,,mayoritaria y correcta: se mantiene
+caravan,caravana,f,comercio,validado,,
+merchant,comerciante,m,comercio,validado,,mayoritaria: se mantiene; mercader solo si el original es literario
+trade,comerciar,,comercio,validado,,sustantivo: comercio
+siege,asedio,m,amenazas,validado,,
+ambush,emboscada,f,amenazas,validado,,
+thief,ladrón,m,amenazas,validado,,
+forgotten beast,bestia olvidada,f,amenazas,validado,,hoy a veces sin traducir
+megabeast,megabestia,f,amenazas,validado,,
+titan,titán,m,amenazas,validado,,
+werebeast,bestia licántropa,f,amenazas,validado,,were-X: hombre lobo-X
+night creature,criatura nocturna,f,amenazas,validado,,
+necromancer,nigromante,m,amenazas,validado,,
+vampire,vampiro,m,amenazas,validado,,
+ghost,fantasma,m,amenazas,validado,,validado por el usuario: fantasma (hoy 'ánima' en 24 cadenas)
+bogeyman,hombre del saco,m,amenazas,validado,sí,hoy sin traducir. Peninsular y da el mismo miedo infantil
+legends,leyendas,f,modos,validado,,modo Leyendas
+adventurer,aventurero,m,modos,validado,,
+arena,arena,f,modos,validado,,
+world generation,generación del mundo,f,modos,validado,,
+artifact,artefacto,m,estado,validado,,
+strange mood,arrebato extraño,m,estado,validado,,hoy 'estado de ánimo extraño' / sin traducir
+fey mood,arrebato feérico,m,estado,validado,,hoy 4 versiones distintas
+secretive mood,arrebato reservado,m,estado,validado,,validado por el usuario
+possessed,poseído,m,estado,validado,,
+macabre mood,arrebato macabro,m,estado,validado,,
+berserk,enloquecido,m,estado,validado,,went berserk = perdió la cabeza
+tantrum,rabieta,m,estado,validado,,"mayoritaria, peninsular: se mantiene"
+stress,estrés,m,estado,validado,,
+happiness,felicidad,f,estado,validado,,
+need,necesidad,f,estado,validado,,
+labor,labor,f,trabajo,validado,,pl. labores; menú de labores
+job,trabajo,f,trabajo,validado,,mayoritaria: se mantiene
+work order,orden de trabajo,f,trabajo,validado,,
+miner,minero,m,oficios,validado,,
+mason,cantero,m,oficios,validado,,hoy constructor (incorrecto: es quien trabaja la piedra)
+carpenter,carpintero,m,oficios,validado,,
+woodcutter,leñador,m,oficios,validado,,
+engraver,grabador,m,oficios,validado,,
+mechanic,mecánico,m,oficios,validado,,
+brewer,cervecero,m,oficios,validado,,
+cook,cocinero,m,oficios,validado,,
+farmer,agricultor,m,oficios,validado,,hoy agricultor/granjero a partes iguales; el cargo es de cultivar
+butcher,carnicero,m,oficios,validado,,
+fisherdwarf,pescaenano,m,oficios,validado,sí,juego de palabras de DF (fisherman→fisherdwarf). Se adapta: pescaenano
+fish dissector,diseccionador de peces,m,oficios,validado,,
+dig,excavar,,órdenes,validado,,
+mine,excavar,,órdenes,validado,,sustantivo: mina
+chop,talar,,órdenes,validado,,
+gather,recolectar,,órdenes,validado,,
+smooth,alisar,,órdenes,validado,,liso/lisa como adjetivo; no 'suave'
+engrave,grabar,,órdenes,validado,,
+designate,designar,,órdenes,validado,,
+select,selecciona,,interfaz,validado,,tuteo imperativo; no 'seleccione'
+click,haz clic,,interfaz,validado,,no 'haga clic'
+choose,elige,,interfaz,validado,,no 'elija'
+press,pulsa,,interfaz,validado,,no 'presione'
+add,añadir,,interfaz,validado,,no 'agregar'
+remove,quitar,,interfaz,validado,,eliminar si es borrar definitivo; nunca 'remover'
+take,coger,,interfaz,validado,,solo cuando es coger un objeto (hoy tomar); take time etc. no se toca
+grab,agarrar,,combate,validado,,en combate 'agarrar' sí es correcto en España (presa)
+save,guardar,,interfaz,validado,,
+load,cargar,,interfaz,validado,,
+settings,ajustes,m,interfaz,validado,,
+menu,menú,m,interfaz,validado,,
+computer,ordenador,m,interfaz,validado,,no 'computadora'
+mouse,ratón,m,interfaz,validado,,
+juice,zumo,m,comida,validado,,no 'jugo'
+booze,priva,f,comida,validado,sí,"'drinking the same old booze' → 'bebiendo la misma priva de siempre'. Coloquial peninsular, mantiene el tono"
+ale,birra,f,comida,validado,sí,"'dwarven ale' = birra enana (traducción actual, se conserva por gracia)"
+meal,comida,f,comida,validado,,prepared meal = comida preparada
+plump helmet,casco regordete,m,plantas,validado,sí,hoy 'Cascos Regordetes' / 'galerina' / 'seta': se unifica conservando la gracia del nombre
+plump helmet man,hombre casco regordete,m,criaturas,validado,sí,hoy 'hombre-galerina'
+pig tail,puercola,f,plantas,validado,sí,"adaptación existente, se conserva"
+dimple cup,copa hoyuelo,f,plantas,validado,,hoy 'copica hoyuela': marcar revisión
+sweet pod,legumeloso,m,plantas,validado,sí,"adaptación existente, se conserva"
+quarry bush,cantorral,m,plantas,validado,sí,"adaptación existente, se conserva"
+losing is fun,perder es divertido,,frases,validado,sí,lema de DF; hoy a veces sin traducir
+fun,diversión,f,frases,validado,sí,!!FUN!! del jugador: '¡diversión!'
+legendary,legendario,m,habilidades,validado,,
+masterful,magistral,,habilidades,validado,,
+civilization,civilización,f,mundo,validado,,
+site,sitio,m,mundo,validado,,mayoritaria y válida: se mantiene
+region,región,f,mundo,validado,,
+hillocks,montículos,m,mundo,validado,,"actual, se mantiene"
+mountainhall,salón de la montaña,m,mundo,validado,,
+dark fortress,fortaleza oscura,f,mundo,validado,,
+forest retreat,refugio forestal,m,mundo,validado,,

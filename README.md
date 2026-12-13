@@ -2,6 +2,17 @@
 
 Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigir una colonia del reino a organizar una imprenta, elegir la secretaría del partido y someter la independencia a votación. La milicia puede equiparse con fusiles de cerrojo fabricados en su propio arsenal.
 
+## 0.15.5 · Instalación conjunta con Urist Habla Español
+
+[Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.15.5/Instalar-La-Comuna-0.15.5.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.15.5/La-Comuna-del-Granito-0.15.5.zip) · [Guía de instalación y restauración](INSTALACION.md)
+
+El instalador permite elegir la campaña, **Urist Habla Español 1.1.1**, el corrector, los nombres y los complementos. Incluye la fuente CP850 y protege el cargador compartido. La Comuna requiere DFHack 53.17. Urist funciona también por separado. La distribución es gratuita y sin explotación comercial.
+
+Esta actualización intermedia conserva las reglas de la 0.15.0. Se ha comprobado la compilación y el contenido del paquete. Quedan pendientes las pruebas de instalación, desinstalación y juego. Las capturas siguientes pertenecen a versiones anteriores.
+
+[Créditos y licencias](CREDITS.md) · [Cambios](CHANGELOG.md) · [Preparar el instalador](instalador/README.md)
+
+
 ![Talleres, instituciones y milicia](comuna_del_granito/documentacion/muestrario.png)
 
 En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctrl+E), **Población** (Ctrl+P), **Memoria** (Ctrl+O) y **Academia** (Ctrl+G). También puedes pulsar los botones con el ratón. [Arte y equilibrio de la milicia](comuna_del_granito/documentacion/arte-y-equilibrio.md)
@@ -46,21 +57,21 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 
 - **Carga de partidas**. Pasa el ratón por un guardado para consultar la sesión más reciente, la fecha del archivo y la versión de la Comuna cuando conste.
 - **Casa de los Sindicatos**. Abre el libro de actas o pulsa Ctrl+Y en Ciudadanos para consultar los ocho consejos, elegir una sede y negociar sus demandas.
-- **Fundición automática**. Selecciona un fundidor y pulsa Ctrl+U. Puedes proteger un mínimo de cada mena y dar preferencia a determinados metales. El plan cuenta las tandas terminadas.
+- **Fundición automática**. Selecciona un fundidor y pulsa Ctrl+U. Puedes proteger un mínimo de cada mineral y dar preferencia a determinados metales. El plan cuenta las tandas terminadas.
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Probar la versión 0.15.0
+## Empezar una campaña con la 0.15.5
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Descarga el [ZIP de la versión 0.15.0](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.15.0/La-Comuna-del-Granito-0.15.0.zip) y extráelo en la carpeta `mods` del juego. Comprueba que `info.txt` queda directamente dentro de `mods/comuna_del_granito/`.
+2. Abre el [instalador o el ZIP manual de la 0.15.5](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.15.5). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Congreso** en la imprenta, convoca el pleno anual y elige una candidatura.
 6. En **Casa de la Memoria** elige a un dirigente, encarga su estatua y dedica una zona de reunión con su nombre. También puedes abrir su archivo con `comuna memoria`.
 7. Abre **Estado político de la población** o ejecuta `comuna politica` para consultar las seis corrientes, el apoyo al gobierno y la ficha de cada adulto. Está disponible antes de construir la imprenta. Para probar todas las funciones crea un mundo con la nueva versión activa.
 
-Para automatizar la comida o la bebida, ve a **Secretaría → Reservas de cocinas y destilerías** o selecciona una cocina o destilería terminada, pulsa **Reservas**, elige una receta y escribe el mínimo. Por ejemplo, pide que se elabore vino enano al bajar de 50. También puedes seguir encargando trabajos a mano. [Guía de campaña y talleres](comuna_del_granito/README.md)
+Para automatizar la comida o la bebida, ve a **Secretaría → Reservas de cocinas y destiladores** o selecciona una cocina o un destilador terminado, pulsa **Reservas**, elige una receta y escribe el mínimo. Por ejemplo, pide que se elabore vino enano al bajar de 50. También puedes seguir encargando trabajos a mano. [Guía de campaña y talleres](comuna_del_granito/README.md)
 
 Después de la independencia, la **Comisión Estatal de Planificación** permite aprobar objetivos quinquenales para nueve sectores, seguir la producción y las carencias y consultar el efecto del balance anual sobre los ciudadanos. Abre la comisión desde la secretaría o con `comuna plan`. [Guía de los planes quinquenales](comuna_del_granito/README.md#comisión-estatal-de-planificación)
 
@@ -80,7 +91,7 @@ Con Lua 5.3, `lua pruebas/ciencia.lua` recorre las nueve tecnologías y las tres
 
 Ejecuta `lua pruebas/constitucion.lua` para verificar debates, derogaciones, mayorías, mandatos y efectos sobre el plan. Con `lua pruebas/bienestar.lua` se prueban el reparto de vivienda, la protección de trabajos activos, los descansos y las órdenes textiles.
 
-Ejecuta `lua pruebas/instituciones.lua` para comprobar las fechas, la elección de representantes, los compromisos, las huelgas y las sedes. Con `lua pruebas/fundicion.lua` se comprueban menas externas, reservas, combustible y reparto de lotes entre hornos. Las pruebas utilizan Lua 5.3.
+Ejecuta `lua pruebas/instituciones.lua` para comprobar las fechas, la elección de representantes, los compromisos, las huelgas y las sedes. Con `lua pruebas/fundicion.lua` se comprueban minerales externos, reservas, combustible y reparto de lotes entre hornos. Las pruebas utilizan Lua 5.3.
 
 Con Python 3 y Pillow, ejecuta `python pruebas/graficos.py` para comprobar los atlas. Ejecuta `python pruebas/balance.py` para comparar el perfil de la milicia con la referencia de DF 53.17. Puedes añadir la ruta de la carpeta de Dwarf Fortress como argumento para usar los archivos de tu instalación. La prueba `lua pruebas/interfaz.lua` cubre atajos, accesos contextuales y distintivos.
 

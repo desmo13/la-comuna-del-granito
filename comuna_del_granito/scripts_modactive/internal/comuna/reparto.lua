@@ -27,16 +27,16 @@ function choose(f,ores,pool)
     if f.waiting then return nil,'Pendiente de validación por la secretaría' end
     if f.busy then return nil,'Hay trabajos u órdenes pendientes' end
     if pool.strike then return nil,'Huelga de metalúrgicos' end
-    if pool.manual then return nil,'Una orden manual reserva mena sin especificar' end
+    if pool.manual then return nil,'Una orden manual reserva mineral sin especificar' end
     if f.magma and not f.hot then return nil,'Magma insuficiente bajo el horno' end
-    local why='Sin mena libre de los tipos elegidos'
+    local why='Sin mineral libre de los tipos elegidos'
     for _,o in ipairs(arrange(ores,cfg)) do
         local n=pool.stock[o.id] or 0
         if n>0 and (cfg.all or cfg.selected[o.id]) then
             local recipe=o[f.kind]
             if not recipe then why='Sin reacción compatible con el horno'
             elseif n-recipe.amount<(pool.floor[o.id] or 0) then why='Reserva mínima o lote incompleto'
-            elseif (f.access[o.id] or 0)<recipe.amount then why='Mena sin acceso o fuera de los almacenes enlazados'
+            elseif (f.access[o.id] or 0)<recipe.amount then why='Mineral sin acceso o fuera de los almacenes enlazados'
             elseif recipe.fuel and (pool.fuel<1 or f.coal<1) then why='Falta combustible accesible'
             else return {ore=o,recipe=recipe,minimum=pool.floor[o.id] or 0} end
         end

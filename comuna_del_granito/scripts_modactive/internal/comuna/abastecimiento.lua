@@ -143,7 +143,7 @@ function panel(state, chooseCitizen, leave, openPlan)
         end)
     end
     add('Órdenes manuales',function() openOrders(notice) end)
-    add('Reservas de cocinas y destilerías',function() reqscript('comuna-reservas').chooseWorkshop(refresh) end)
+    add('Reservas de cocinas y destiladores',function() reqscript('comuna-reservas').chooseWorkshop(refresh) end)
     add('Casa de los Sindicatos',function() reqscript('comuna').council.open(refresh) end)
     add('Academia de Ciencias',function() reqscript('comuna').academy.open(refresh) end)
     add('Comisariado de Bienestar Social',function() reqscript('comuna').welfare.open(refresh) end)

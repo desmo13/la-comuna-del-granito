@@ -105,7 +105,7 @@ kitchen.stage=0
 assert(not attrs.visible())
 kitchen.stage=1
 assert(attrs.visible())
-choose('Comida sencilla')
+choose('Comida fácil')
 for _,bad in ipairs({'', '-1', '3.2','1e2','nan','100000'}) do
     last.submit(bad)
     assert(last.submit and #orders.all==0)
@@ -117,15 +117,15 @@ assert(meal.frequency==df.workquota_frequency_type.Daily and meal.job_type==df.j
 local limit = meal.item_conditions[1]
 assert(limit.item_type==df.item_type.FOOD and limit.compare_type==df.logic_condition_type.LessThan)
 assert(limit.compare_val==30 and limit.flags1.unrotten and meal.item_conditions[3].compare_val==2)
-assert(choose('Comida sencilla'):find('mínimo 30') and last.initial=='30')
+assert(choose('Comida fácil'):find('mínimo 30') and last.initial=='30')
 click() -- Cancelar la edición volviendo a abrir el panel.
 assert(limit.compare_val==30)
-supply('Comida sencilla',45)
-supply('Comida sencilla',0)
+supply('Comida fácil',45)
+supply('Comida fácil',0)
 assert(#orders.all==1 and limit.compare_val==0)
-supply('Comida sencilla',10)
-supply('Comida elaborada',25)
-supply('Comida suntuosa',50)
+supply('Comida fácil',10)
+supply('Comida fina',25)
+supply('Comida lujosa',50)
 assert(#orders.all==3 and orders.all[2].mat_type==3 and orders.all[3].mat_type==4)
 
 selected=still
@@ -179,9 +179,9 @@ other.stage=0
 production.chooseWorkshop()
 assert(#last.choices==2 and last.choices[1].text:find('Cocina #11'))
 last.choices[1].on_select()
-assert(last.choices[1].text:find('Comida sencilla'))
+assert(last.choices[1].text:find('Comida fácil'))
 last.back()
-assert(#last.choices==2 and last.choices[2].text:find('Destilería #12'))
+assert(#last.choices==2 and last.choices[2].text:find('Destilador #12'))
 still.stage=0
 last.choices[2].on_select()
 assert(last.message:find('disponible'))

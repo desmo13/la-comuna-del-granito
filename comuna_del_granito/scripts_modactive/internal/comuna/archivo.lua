@@ -92,7 +92,7 @@ function shortage(b,day,s)
 end
 -- Solo publicamos faltas que han impedido cursar una orden del plan.
 local reasons={
-    ['Falta mena disponible']='mena',['Falta combustible']='combustible',
+    ['Falta mena disponible']='mineral',['Falta combustible']='combustible',
     ['Falta madera']='madera',['Falta cuero']='cuero',
     ['Falta un recipiente vacío']='recipientes vacíos',
     ['Faltan plantas aptas para destilar']='plantas para destilar',

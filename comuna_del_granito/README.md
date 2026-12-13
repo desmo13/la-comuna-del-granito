@@ -1,10 +1,10 @@
 # La Comuna del Granito
 
-Versión 0.15.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.15.5 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Instalar y empezar
 
-1. Extrae el ZIP de la versión en la carpeta `mods` de Dwarf Fortress. Si usas **Code → Download ZIP** de GitHub, abre la carpeta del repositorio extraído y copia la subcarpeta `comuna_del_granito` dentro de `mods`. El archivo debe quedar en `Dwarf Fortress\mods\comuna_del_granito\info.txt`.
+1. Usa el instalador de la versión 0.15.5 o extrae el ZIP en una carpeta temporal y copia solo `comuna_del_granito` dentro de `mods`. Para instalar Urist, sigue la [guía del paquete conjunto](https://github.com/desmo13/la-comuna-del-granito/blob/v0.15.5/INSTALACION.md). Si usas **Code → Download ZIP** de GitHub, abre la carpeta del repositorio extraído y copia la subcarpeta `comuna_del_granito` dentro de `mods`. El archivo debe quedar en `Dwarf Fortress\mods\comuna_del_granito\info.txt`.
 2. Al crear un **mundo nuevo**, abre **Mods**, activa **La Comuna del Granito** y colócalo después de los módulos del juego base. Embarca con una civilización enana.
 3. En el mapa de la fortaleza, pulsa **Comuna** para abrir el libro de actas. Los botones admiten clic y teclado. Para mover u ocultar la barra, abre `gui/overlay` en DFHack y busca `comuna-secretaria.barra`. Si la barra coincide con los avisos de `gui/notify`, se apartará mientras estén visibles y después volverá a la posición elegida. Los mensajes emergentes del juego tienen prioridad sobre la barra y sus atajos.
 
@@ -22,14 +22,14 @@ Versión 0.15.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-
 | Secretaría | Ctrl+E | Órdenes de trabajo y nobles |
 | Población | Ctrl+P | Lista de ciudadanos |
 | Memoria | Ctrl+O | Zona de reunión libre. Una sala dedicada abre la ficha del homenajeado |
-| Reservas | Ctrl+R | Cocina o destilería terminada, órdenes y nobles |
+| Reservas | Ctrl+R | Cocina o destilador terminado, órdenes y nobles |
 | Sindicatos | Ctrl+Y | Ciudadanos y zonas de reunión libres |
 | Fundición automática | Ctrl+U | Horno de fundición normal o de magma |
 | Leyes | Ctrl+I | Órdenes de trabajo y nobles |
 | Bienestar | Ctrl+B | Lista de ciudadanos |
 | Producción automática | Ctrl+X | Taller de agricultor, telar o sastrería |
 
-Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destilerías**. Los talleres se distinguen por nombre, identificador y coordenadas. Al guardar un mínimo vuelves a la lista de recetas. Pulsa Esc para retroceder. Si tienes la barra oculta, abre el lanzador de DFHack con **Ctrl + Mayús + P** y ejecuta `comuna` o `comuna reservas`.
+Desde el mapa puedes elegir **Secretaría → Reservas de cocinas y destiladores**. Los talleres se distinguen por nombre, identificador y coordenadas. Al guardar un mínimo vuelves a la lista de recetas. Pulsa Esc para retroceder. Si tienes la barra oculta, abre el lanzador de DFHack con **Ctrl + Mayús + P** y ejecuta `comuna` o `comuna reservas`.
 
 ## Comisariado de Asuntos Exteriores
 
@@ -124,12 +124,12 @@ El incumplimiento provoca tres días de huelga, o cinco si había un pacto. Se s
 ## Fundición automática
 
 1. Termina un horno de fundición normal o de magma y pulsa **Fundición automática**. También puedes ejecutar `comuna fundicion` con el horno seleccionado. Nombra un secretario para que valide los encargos.
-2. En **Minerales y reservas**, incluye o excluye menas y fija mínimos de 0 a 99999. En modo selección solo se usan las marcadas. El modo general incluye las nuevas menas que queden disponibles. En **Priorizar metales** elige los productos preferentes.
-3. Pulsa **Activar este horno**. El panel muestra existencias libres, menas pendientes, combustible, trabajos, órdenes y tandas terminadas. Vuelve a abrirlo o pulsa **Actualizar el informe** para consultar los cambios.
+2. En **Minerales y reservas**, incluye o excluye minerales y fija mínimos de 0 a 99999. En modo selección solo se usan los marcados. El modo general incluye los nuevos minerales que queden disponibles. En **Priorizar metales** elige los productos preferentes.
+3. Pulsa **Activar este horno**. El panel muestra existencias libres, minerales pendientes, combustible, trabajos, órdenes y tandas terminadas. Vuelve a abrirlo o pulsa **Actualizar el informe** para consultar los cambios.
 
-Cada 600 ticks de simulación, los fundidores activos comparten un recuento de rocas y barras. Se descuentan las órdenes existentes, se excluyen artículos prohibidos, ocupados o inaccesibles y se respetan los almacenes enlazados. La reserva común es el mayor mínimo de los hornos activos para esa mena. Con 12 hematitas y dos mínimos de 4 y 7 quedan hasta cinco disponibles para el reparto. Un horno normal requiere combustible para la fundición ordinaria. Un horno de magma necesita calor bajo una abertura.
+Cada 600 ticks de simulación, los fundidores activos comparten un recuento de rocas y barras. Se descuentan las órdenes existentes, se excluyen artículos prohibidos, ocupados o inaccesibles y se respetan los almacenes enlazados. La reserva común es el mayor mínimo de los hornos activos para ese mineral. Con 12 hematitas y dos mínimos de 4 y 7 quedan hasta cinco disponibles para el reparto. Un horno normal requiere combustible para la fundición ordinaria. Un horno de magma necesita calor bajo una abertura.
 
-El primer turno rota entre hornos. Cada horno libre recibe como máximo una tanda por revisión. Los cambios de configuración y la desactivación afectan a nuevos encargos. Puedes gestionar una orden ya emitida en el gestor habitual. La comisión cede el reparto de menas mientras haya fundidores automatizados. Cada tanda terminada cuenta una vez en Metalurgia, independientemente de las barras obtenidas.
+El primer turno rota entre hornos. Cada horno libre recibe como máximo una tanda por revisión. Los cambios de configuración y la desactivación afectan a nuevos encargos. Puedes gestionar una orden ya emitida en el gestor habitual. La comisión cede el reparto de minerales mientras haya fundidores automatizados. Cada tanda terminada cuenta una vez en Metalurgia, independientemente de las barras obtenidas.
 
 El catálogo lee los productos metálicos de `metal_ore`, incluidos los minerales de otros mods. También admite reacciones explícitas del horno que conviertan un único tipo de roca concreta en barras metálicas. Las aleaciones de varios reactivos, los catalizadores y las recetas ambiguas se dejan al jugador. Para los materiales externos se usa el nombre definido por su autor.
 
@@ -145,7 +145,7 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta.
 
-Para usar todas las funciones de la versión 0.15.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
+Para usar todas las funciones de la versión 0.15.5 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
 
 ## Secretaría del partido
 
@@ -170,17 +170,17 @@ Tras proclamar la independencia, abre **Secretaría del partido → Comisión Es
 
 | Sector | Qué suma una unidad de producción | Encargo opcional |
 |---|---|---|
-| Agricultura y alimentación | Una cosecha, captura de pesca o tanda alimentaria terminada, incluida la cocina | Comida sencilla |
+| Agricultura y alimentación | Una cosecha, captura de pesca o tanda alimentaria terminada, incluida la cocina | Comida fácil |
 | Producción de bebidas | Una tanda que produce bebida | Bebida de plantas |
 | Minería | Una excavación o extracción de arena o arcilla | Recogida de arcilla en una zona designada |
-| Metalurgia | Una fundición o trabajo de metal, como fabricar un yunque | Fundición de una mena disponible |
+| Metalurgia | Una fundición o trabajo de metal, como fabricar un yunque | Fundición de un mineral disponible |
 | Industria y artesanía | Una tanda de manufactura, decoración o artesanía | Barril de madera |
 | Construcción y vivienda | Una construcción o instalación terminada, o una cama fabricada | Cama de madera |
 | Sanidad | Un acto clínico o una tanda de férulas, muletas o bancos de tracción | Férula de madera |
 | Producción militar | Una tanda de armas, armadura, munición u otro equipo militar | Carcaj de cuero |
 | Ciencia y educación | Un descubrimiento terminado durante el plan | Selección de proyectos en la Academia |
 
-El panel cuenta los trabajos que DFHack comunica como terminados desde la aprobación, incluidos los que encargues a mano. Una tanda de cerveza suma un trabajo aunque produzca varias raciones. Las compras y el consumo aparecen en las existencias. La cocina y la destilería usan los mismos requisitos de ingredientes y recipientes que las reservas de los talleres.
+El panel cuenta los trabajos que DFHack comunica como terminados desde la aprobación, incluidos los que encargues a mano. Una tanda de cerveza suma un trabajo aunque produzca varias raciones. Las compras y el consumo aparecen en las existencias. La cocina y el destilador usan los mismos requisitos de ingredientes y recipientes que las reservas de los talleres.
 
 **Balance anual.** El acta conserva la producción del ejercicio, el acumulado frente al hito y las existencias de la última observación. Cada sector puede aportar hasta el 100 % de su peso al balance. Un día cuenta como escasez si hay menos de una ración de alimento o bebida por ciudadano, o si alguien sufre hambre o sed graves. Si ocurre durante al menos una cuarta parte de los días observados, el resultado es **Crisis de abastecimiento**, incluso con toda la producción industrial cumplida. La ficha de cada adulto recoge cómo influyó el balance en su satisfacción según su corriente, su profesión y sus necesidades.
 
@@ -209,13 +209,13 @@ La Casa funciona como espacio de reunión de la fortaleza. Puedes dedicar varias
 
 ## Mantener reservas de comida y bebida
 
-Selecciona una cocina o destilería terminada y pulsa **Reservas** o **Ctrl + R**. Si prefieres usar el lanzador de DFHack, selecciona el taller y ejecuta `comuna-reservas`. Puedes empezar desde el primer día de la colonia. Cada receta conserva su propio ajuste por taller y fortaleza.
+Selecciona una cocina o un destilador terminado y pulsa **Reservas** o **Ctrl + R**. Si prefieres usar el lanzador de DFHack, selecciona el taller y ejecuta `comuna-reservas`. Puedes empezar desde el primer día de la colonia. Cada receta conserva su propio ajuste por taller y fortaleza.
 
-- **Cocina.** Elige comida sencilla (dos ingredientes), elaborada (tres) o suntuosa (cuatro). El mínimo cuenta todos los platos preparados disponibles en la fortaleza. Por ejemplo, con **comida sencilla** y **30**, al bajar a 29 el gestor puede encargar una tanda de comida sencilla. Si activas varias recetas de cocina, cada una compara su mínimo con el mismo total.
-- **Destilería.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
+- **Cocina.** Elige comida fácil (dos ingredientes), fina (tres) o lujosa (cuatro). El mínimo cuenta todos los platos preparados disponibles en la fortaleza. Por ejemplo, con **comida fácil** y **30**, al bajar a 29 el gestor puede encargar una tanda de comida fácil. Si activas varias recetas de cocina, cada una compara su mínimo con el mismo total.
+- **Destilador.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.15.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.15.5 activa.
 
 ## Equipar a la milicia
 

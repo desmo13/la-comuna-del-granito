@@ -2,7 +2,7 @@
 local diplomacy=reqscript('internal/comuna/exterior')
 goods={
     {'food','Alimentos','campo'},{'drink','Bebidas','bebidas'},{'wood','Madera','vivienda'},
-    {'stone','Piedra','industria'},{'metal','Barras de metal','metal'},{'ore','Mena','metal'},
+    {'stone','Piedra','industria'},{'metal','Barras de metal','metal'},{'ore','Mineral','metal'},
     {'fuel','Combustible','metal'},{'cloth','Tela','sanidad'},{'thread','Hilo','sanidad'},
     {'leather','Cuero','industria'},{'containers','Recipientes','bebidas'},
     {'craft','Artesanía ornamental','industria'},

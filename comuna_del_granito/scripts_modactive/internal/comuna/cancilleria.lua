@@ -129,7 +129,7 @@ function open(ctx,tab,back,emit)
             end
             if d.hall then choices[#choices+1]=item('Liberar sede',function() set(nil) end) end
             page('Sede diplomática',{'Dibuja una zona de reunión libre.'},choices,home,'exterior')
-        end,'Reservar una sala de reunión libre para la institución.')
+        end,'Reservar una zona de reunión libre para la institución.')
     elseif tab==2 then
         local total,needs=0,0
         for _,g in ipairs(trade.goods) do

@@ -164,7 +164,7 @@ function TextilOverlay:init() buttons(self,{'textil'}) end
 
 FundicionOverlay=defclass(FundicionOverlay,overlay.OverlayWidget)
 FundicionOverlay.ATTRS{
-    desc=enc('Distribuye menas entre los hornos de fundición.'),
+    desc=enc('Distribuye minerales entre los hornos de fundición.'),
     viewscreens={'dwarfmode/ViewSheets/BUILDING'},default_enabled=true,
     default_pos={x=2,y=-5},frame={w=39,h=4},
     visible=function()

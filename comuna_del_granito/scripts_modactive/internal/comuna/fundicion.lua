@@ -124,7 +124,7 @@ function attach(state,dayNumber)
                     end)
                 end
             end
-            menu('Minerales y reservas',{'Elige la mena para incluirla, excluirla o reservarla.'},items,home)
+            menu('Minerales y reservas',{'Elige el mineral para incluirlo, excluirlo o reservarlo.'},items,home)
         end
         local function metals()
             local all,rows={},{}
@@ -137,10 +137,10 @@ function attach(state,dayNumber)
                 end)
             end
             table.sort(rows,function(a,b) return a.text<b.text end)
-            menu('Metales prioritarios',{'Se atienden primero sus menas disponibles.'},rows,home)
+            menu('Metales prioritarios',{'Se atienden primero sus minerales disponibles.'},rows,home)
         end
         local lines={('Horno %d · %s'):format(id,f.magma and 'Magma' or 'Combustible'),
-            ('Menas libres: %d · Pendientes: %d · Trabajos: %d · órdenes: %d'):format(total,pending,f.active,f.orders),
+            ('Minerales libres: %d · Pendientes: %d · Trabajos: %d · órdenes: %d'):format(total,pending,f.active,f.orders),
             f.magma and (f.hot and 'Magma disponible' or 'Sin calor de magma') or 'Combustible accesible: '..f.availableFuel,
             ('Tandas automáticas terminadas: %d'):format(cfg.completed)..(cfg.last and ' · '..cfg.last or ''),
             (f.status:gsub('^Encargado','Próxima tanda'))}
@@ -150,7 +150,7 @@ function attach(state,dayNumber)
                 if cfg.enabled then controller.tick() end
                 home()
             end),
-            row(cfg.all and 'Modo: todas las menas · pasar a selección' or 'Modo: selección · fundir todas',function()
+            row(cfg.all and 'Modo: todos los minerales · pasar a selección' or 'Modo: selección · fundir todos',function()
                 cfg.all=not cfg.all;save();home()
             end),
             row('Minerales y reservas',chooseOres),row('Priorizar metales',metals),

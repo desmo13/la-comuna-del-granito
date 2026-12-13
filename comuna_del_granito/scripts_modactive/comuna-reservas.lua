@@ -1,4 +1,4 @@
--- Configura las reservas de la cocina o destilería seleccionada.
+-- Configura las reservas de la cocina o el destilador seleccionado.
 --@ module=true
 
 local dialogs = dfhack.screen and dfhack.screen.paintTile and reqscript('internal/comuna/pizarra').forSection('reservas',true) or require('gui.dialogs')
@@ -9,9 +9,9 @@ local key = 'comuna_del_granito/reservas'
 
 local recipes = {
     Kitchen = {
-        {name='Comida sencilla', ingredients=2},
-        {name='Comida elaborada', ingredients=3},
-        {name='Comida suntuosa', ingredients=4},
+        {name='Comida fácil', ingredients=2},
+        {name='Comida fina', ingredients=3},
+        {name='Comida lujosa', ingredients=4},
     },
     Still = {
         {name='Vino enano', reaction='COMUNA_VINO_ENANO', plant='MUSHROOM_HELMET_PLUMP'},
@@ -159,7 +159,7 @@ local function openPanel(building,back)
     local b = site and (building or dfhack.gui.getSelectedBuilding(true))
     local kind = workshopKind(b)
     if not kind then
-        message('Selecciona una cocina o una destilería terminada.')
+        message('Selecciona una cocina o un destilador terminado.')
         return
     end
     local id = b.id
@@ -185,7 +185,7 @@ local function openPanel(building,back)
             end})
         end
     end
-    dialogs.showListPrompt(enc(kind == 'Kitchen' and 'Reservas de cocina' or 'Reservas de destilería'),
+    dialogs.showListPrompt(enc(kind == 'Kitchen' and 'Reservas de cocina' or 'Reservas de destilador'),
         enc(('Taller %d. Elige la receta que quieres reponer.'):format(id)), COLOR_WHITE, choices,nil,back)
 end
 
@@ -198,7 +198,7 @@ function chooseWorkshop(back)
         local kind=workshopKind(building)
         if kind then
             local id=building.id
-            local label=kind=='Kitchen' and 'Cocina' or 'Destilería'
+            local label=kind=='Kitchen' and 'Cocina' or 'Destilador'
             if building.name and building.name~='' then label=label..' · '..dfhack.df2utf(building.name) end
             local text=('%s #%d   (x %d, y %d, z %d)'):format(label,id,building.centerx,building.centery,building.z)
             table.insert(choices,{text=enc(text),on_select=function()
@@ -209,7 +209,7 @@ function chooseWorkshop(back)
             end})
         end
     end
-    if #choices==0 then return message('Termina una cocina o destilería para configurar sus reservas.',back) end
+    if #choices==0 then return message('Termina una cocina o un destilador para configurar sus reservas.',back) end
     table.sort(choices,function(a,b) return a.text<b.text end)
     dialogs.showListPrompt('Reservas de talleres',enc('Elige dónde reponer comida o bebida.'),
         COLOR_WHITE,choices,nil,back,nil,#choices>8)
@@ -217,7 +217,7 @@ end
 
 ReservasOverlay = defclass(ReservasOverlay, overlay.OverlayWidget)
 ReservasOverlay.ATTRS {
-    desc=enc('Configura las reservas de la cocina o la destilería seleccionada.'),
+    desc=enc('Configura las reservas de la cocina o el destilador seleccionado.'),
     default_enabled=true, default_pos={x=2, y=-5}, frame={w=31, h=4},
     viewscreens={'dwarfmode/ViewSheets/BUILDING/Workshop/Kitchen','dwarfmode/ViewSheets/BUILDING/Workshop/Still'},
     visible=function() return workshopKind(dfhack.gui.getSelectedBuilding(true)) ~= nil end,

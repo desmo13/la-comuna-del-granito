@@ -1,5 +1,24 @@
 --@ module=true
 -- Geometría en celdas y filtrado de filas. Las cadenas ya usan la página de DF.
+-- Coordenadas inclusivas respecto a la misma interfaz. Mantener el anclaje
+-- del jugador siempre que quepa, dejando una celda libre junto al aviso.
+function avoidNotice(bar,notice,w,h)
+    if not notice or bar.x2<notice.x1 or bar.x1>notice.x2
+        or bar.y2<notice.y1 or bar.y1>notice.y2 then return 0,0 end
+    for gap=1,0,-1 do
+        local up=notice.y1-bar.y2-1-gap
+        local down=notice.y2-bar.y1+1+gap
+        if bar.y1+up>=0 then return 0,up end
+        if bar.y2+down<h then return 0,down end
+        local right=notice.x2-bar.x1+1+gap
+        local left=notice.x1-bar.x2-1-gap
+        if bar.x2+right<w then return right,0 end
+        if bar.x1+left>=0 then return left,0 end
+    end
+    -- Sin hueco para la barra completa, los avisos conservan la prioridad.
+    return nil
+end
+
 function layout(w,h,dock)
     local wide=w>=90 and not dock
     local aside=wide and math.min(44,w//3) or 0

@@ -3,6 +3,7 @@
 local overlay=require('plugins.overlay')
 local widgets=require('gui.widgets')
 local art=reqscript('internal/comuna/graficos')
+local layout=reqscript('internal/comuna/tablero')
 local guidm=require('gui.dwarfmode')
 local enc=dfhack.utf2df
 
@@ -90,6 +91,47 @@ BarraOverlay.ATTRS{
 }
 function BarraOverlay:init()
     buttons(self,{'actas','secretario','politica','memoria','academia'})
+end
+
+local function noticeRect()
+    local state=overlay.get_state and overlay.get_state()
+    local key='gui/notify.panel'
+    local entry=state and state.db and state.db[key]
+    local config=state and state.config and state.config[key]
+    local panel=entry and entry.widget
+    if panel and config and config.enabled and panel.visible then return panel.frame_rect end
+end
+
+-- DFHack guarda la posición en frame. Desplazamos solo las coordenadas
+-- calculadas y dejamos que updateLayout recalcule también las zonas de clic.
+function BarraOverlay:computeFrame(parent)
+    local rect,body=BarraOverlay.super.computeFrame(self,parent)
+    self.anchor={x1=rect.x1,x2=rect.x2,y1=rect.y1,y2=rect.y2}
+    local dx,dy=layout.avoidNotice(rect,noticeRect(),parent.width,parent.height)
+    self.shiftX,self.shiftY=dx,dy
+    if dx and (dx~=0 or dy~=0) then
+        for _,r in ipairs({rect,body}) do
+            r.x1,r.x2=r.x1+dx,r.x2+dx
+            r.y1,r.y2=r.y1+dy,r.y2+dy
+        end
+    end
+    return rect,body
+end
+
+local function clearForBar(self)
+    local parent=self.frame_parent_rect
+    if not parent or not self.anchor or #df.global.world.status.popups>0 then return false end
+    local dx,dy=layout.avoidNotice(self.anchor,noticeRect(),parent.width,parent.height)
+    if dx~=self.shiftX or dy~=self.shiftY then self:updateLayout() end
+    return self.shiftX~=nil
+end
+
+function BarraOverlay:render(dc)
+    if clearForBar(self) then BarraOverlay.super.render(self,dc) end
+end
+function BarraOverlay:onInput(keys)
+    if not clearForBar(self) then return false end
+    return BarraOverlay.super.onInput(self,keys)
 end
 
 SecretariaOverlay=defclass(SecretariaOverlay,overlay.OverlayWidget)

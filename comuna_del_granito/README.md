@@ -6,7 +6,7 @@ Versión 0.15.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-
 
 1. Extrae el ZIP de la versión en la carpeta `mods` de Dwarf Fortress. Si usas **Code → Download ZIP** de GitHub, abre la carpeta del repositorio extraído y copia la subcarpeta `comuna_del_granito` dentro de `mods`. El archivo debe quedar en `Dwarf Fortress\mods\comuna_del_granito\info.txt`.
 2. Al crear un **mundo nuevo**, abre **Mods**, activa **La Comuna del Granito** y colócalo después de los módulos del juego base. Embarca con una civilización enana.
-3. En el mapa de la fortaleza, pulsa **Comuna** para abrir el libro de actas. Los botones admiten clic y teclado. Para mover u ocultar la barra, abre `gui/overlay` en DFHack y busca `comuna-secretaria.barra`.
+3. En el mapa de la fortaleza, pulsa **Comuna** para abrir el libro de actas. Los botones admiten clic y teclado. Para mover u ocultar la barra, abre `gui/overlay` en DFHack y busca `comuna-secretaria.barra`. Si la barra coincide con los avisos de `gui/notify`, se apartará mientras estén visibles y después volverá a la posición elegida. Los mensajes emergentes del juego tienen prioridad sobre la barra y sus atajos.
 
 | Acceso | Tecla | También aparece en |
 | --- | --- | --- |

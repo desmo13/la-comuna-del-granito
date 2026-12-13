@@ -8,6 +8,8 @@ En el mapa, la barra de la Comuna abre **Comuna** (Ctrl+L), **Secretaría** (Ctr
 
 ## Novedades de la versión 0.15.0
 
+**Corrección incluida en la 0.15.0.** La barra se aparta de los avisos de DFHack y recupera su posición cuando desaparecen. Si tienes la primera descarga de esta versión, vuelve a descargar el ZIP y sustituye los archivos del mod con el juego cerrado.
+
 **Ctrl+L → Exterior** abre el Comisariado de Asuntos Exteriores. Negocia con civilizaciones y asentamientos del mundo, responde a la corona y tramita el asilo y la ciudadanía municipal. La diplomacia local respeta el estado de guerra del juego. En el depósito puedes reservar existencias, revisar qué conviene importar y encargar el transporte de excedentes para la caravana. Tú cierras el trato.
 
 ![Captura real del inventario de comercio en Dwarf Fortress](pruebas/capturas/juego-comercio.jpg)

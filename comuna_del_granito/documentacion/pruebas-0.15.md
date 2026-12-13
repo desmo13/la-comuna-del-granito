@@ -26,3 +26,11 @@ Las cuatro imágenes se guardaron desde la ventana gráfica de Dwarf Fortress a 
 Desde la raíz, ejecuta `lua pruebas/exterior.lua` con Lua 5.3. Simula las condiciones de reconocimiento, el cambio de guerra y paz, la caducidad de los expedientes, las restricciones comerciales, el asilo y la ciudadanía. También prueba la prioridad de las peticiones, los límites ante varias caravanas, envases parciales o mixtos, la integración con el plan, los cambios de propiedad y la búsqueda y ordenación en varios tamaños. Una regresión reproduce la pérdida de foco al confirmar el trueque. Se ejecutaron además las pruebas de campaña, las once suites Lua anteriores y las comprobaciones gráficas y de referencias del paquete.
 
 Queda por probar en una campaña larga la inmigración sin intervención, la entrega de ayuda y de envases completos, las crisis por guerras espontáneas, los convenios durante una investigación completa, la sede sobre el mapa y la persistencia después de cerrar y volver a cargar una partida. Otras resoluciones se evaluaron por geometría de celdas. La observación de intercambios depende de la pantalla nativa y de la identidad de cada pila, con los límites descritos en la [guía](exteriores.md).
+
+## Corrección de la barra y los avisos de DFHack
+
+Se probó en otra copia aislada a 192 × 67 celdas mediante las coordenadas del panel y la lectura de la pantalla en DFHack. La barra comenzaba en la fila 57 (contando desde cero). Al reducir temporalmente el umbral del recordatorio de guardado, el aviso real ocupó las filas 57 a 59. La barra pasó a las filas 52 a 55. Al hacer clic en la nueva posición se abrió el libro de actas. Una segunda línea simulada de comerciantes en el mismo panel desplazó la barra una fila más. Al desaparecer los avisos volvió a la fila 57. También se verificó la restauración de una posición personalizada.
+
+Se adelantó la llegada de una caravana con DFHack. Mientras el juego mostraba el anuncio emergente de llegada, la barra dejó de dibujarse y rechazó el atajo de la Comuna. Al confirmar la llegada volvió a aparecer sin tapar el recordatorio. No se modificó la configuración de la instalación principal.
+
+`lua pruebas/interfaz.lua` reproduce cambios de altura, avisos ocultos o desactivados, posiciones personalizadas, falta de espacio y bloqueo de los controles durante una ventana emergente.

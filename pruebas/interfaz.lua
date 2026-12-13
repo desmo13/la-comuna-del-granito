@@ -37,6 +37,8 @@ local env=setmetatable({
     },
 },{__index=_G})
 local function load(name) assert(loadfile(base..name..'.lua','t',env))() end
+load('internal/comuna/tablero')
+modules['internal/comuna/tablero']=env
 load('internal/comuna/graficos')
 modules['internal/comuna/graficos']=env
 assert(env.icon('memoria')==1 and env.icon('tribunal')==5)
@@ -76,3 +78,58 @@ assert(overlays.sala.attrs.visible() and overlays.imprenta.attrs.visible())
 zone.location_id=5
 assert(not overlays.sala.attrs.visible())
 print('OK: accesos, zonas, distintivos, salas irregulares y modo clásico.')
+
+-- El anclaje del jugador no cambia cuando la lista de DFHack crece o se oculta.
+local bar=overlays.barra
+local key='gui/notify.panel'
+local panel={visible=true}
+local config={enabled=true}
+local mock={db={[key]={widget=panel}},config={[key]=config}}
+modules['plugins.overlay'].get_state=function() return mock end
+local function rect(x,y,w,h) return {x1=x,y1=y,x2=x+w-1,y2=y+h-1} end
+local home=rect(1,57,98,4)
+local parent={width=192,height=67}
+local function copy(t) return rect(t.x1,t.y1,t.x2-t.x1+1,t.y2-t.y1+1) end
+local layouts=0
+bar.super={
+    computeFrame=function() return copy(home),copy(home) end,
+    render=function(self) self.drawn=true end,
+    onInput=function(self) return true end,
+}
+local widget={frame_parent_rect=parent}
+function widget:updateLayout()
+    layouts=layouts+1
+    self.frame_rect,self.body=bar.computeFrame(self,parent)
+    assert(self.body.y1==self.frame_rect.y1 and self.body.x1==self.frame_rect.x1)
+end
+env.df.global={world={status={popups={}}}}
+panel.frame_rect=rect(0,57,30,3)
+widget:updateLayout()
+assert(widget.frame_rect.y2==55 and home.y1==57)
+bar.render(widget)
+assert(layouts==1 and widget.drawn)
+panel.frame_rect=rect(0,53,33,7)
+assert(bar.onInput(widget,{}) and widget.frame_rect.y2==51)
+panel.visible=false
+bar.render(widget)
+assert(widget.frame_rect.y1==57)
+panel.visible=true
+config.enabled=false
+bar.render(widget)
+assert(widget.frame_rect.y1==57)
+config.enabled=true
+home=rect(80,4,98,4)
+widget:updateLayout()
+panel.frame_rect=rect(80,2,35,6)
+bar.render(widget)
+assert(widget.frame_rect.y1==9)
+panel.frame_rect=rect(0,2,35,6)
+bar.render(widget)
+assert(widget.frame_rect.y1==4 and widget.frame_rect.x1==80)
+env.df.global.world.status.popups[1]={}
+widget.drawn=false
+bar.render(widget)
+assert(not widget.drawn and not bar.onInput(widget,{}))
+assert(env.avoidNotice(rect(0,0,50,4),rect(0,0,20,6),80,6)==21)
+assert(env.avoidNotice(rect(0,0,80,4),rect(0,0,20,6),80,6)==nil)
+print('OK: avisos, altura dinámica, posición personalizada, restauración y bloqueo de clics.')

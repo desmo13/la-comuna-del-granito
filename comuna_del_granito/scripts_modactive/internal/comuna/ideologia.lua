@@ -94,6 +94,9 @@ end
 function observe(p,s,day,ctx,id)
     if p and p.day>=day then return p end
     local scores,satisfaction,awareness=direction(s,ctx)
+    if p and ctx.justice then
+        satisfaction=pct(satisfaction+reqscript('internal/comuna/crisis').opinion(ctx,id,p.ideology,day))
+    end
     if p and ctx.foreign and id then
         satisfaction=pct(satisfaction+reqscript('internal/comuna/exterior').opinion(ctx.foreign,id,p.ideology,day))
     end

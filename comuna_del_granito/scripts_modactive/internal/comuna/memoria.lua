@@ -117,7 +117,7 @@ local function chooseRoom(data, leader, nameOfLeader, save, back, office)
     local target = title .. ' de ' .. nameOfLeader
     local choices = {}
     for _,zone in ipairs(df.global.world.buildings.other.ACTIVITY_ZONE) do
-        if meeting(zone) and (not office or office.id~=zone.id) and data.foreignRoom~=zone.id and data.archiveRoom~=zone.id and not (data.academy==zone.id) then
+        if meeting(zone) and (not office or office.id~=zone.id) and data.court~=zone.id and data.control~=zone.id and data.foreignRoom~=zone.id and data.archiveRoom~=zone.id and not (data.academy==zone.id) then
             local id, name = zone.id, roomName(zone)
             local label = ('%s  (x %d, y %d, z %d)'):format(name,zone.centerx,zone.centery,zone.z)
             table.insert(choices,row(label,function()
@@ -186,6 +186,9 @@ function open(state,save,leave,selected,ctx,hf)
     local office=state.unions and state.unions.hall
     local data = archive(state,save)
     data.foreignRoom=state.foreign and state.foreign.hall and state.foreign.hall.id
+    local rooms=state.justice and state.justice.halls or {}
+    data.court=rooms.tribunal and rooms.tribunal.id
+    data.control=rooms.control and rooms.control.id
     data.archiveRoom=state.archiveHall and state.archiveHall.id
     data.academy=state.science and state.science.hall and state.science.hall.id
     local _,_,a = cargo.manager()

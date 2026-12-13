@@ -25,10 +25,10 @@ function attach(state,dayNumber,save)
         textile=reqscript('internal/comuna/textiles').settings()}
     state.welfare=d
     local c={}
-    function c.tick()
+    function c.tick(priority)
         local day=dayNumber()
         if d.day==day then return end
-        local rows=native.daily(state,d,day)
+        local rows=native.daily(state,d,day,priority)
         save()
         return rows
     end

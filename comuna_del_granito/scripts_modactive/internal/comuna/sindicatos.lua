@@ -19,7 +19,7 @@ local function sector(job,reactions)
 end
 local function freeHall(state,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
-        and z.location_id<0 and not (state.science and state.science.hall and state.science.hall.id==z.id)
+        and z.location_id<0 and not (state.justice and reqscript('internal/comuna/tribunal').reserved(state,z.id)) and not (state.science and state.science.hall and state.science.hall.id==z.id)
         and not (state.foreign and state.foreign.hall and state.foreign.hall.id==z.id)
         and not (state.archiveHall and state.archiveHall.id==z.id)
         and not (state.memoria and state.memoria.halls[tostring(z.id)])

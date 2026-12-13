@@ -2,8 +2,8 @@
 --@ module=true
 local columns={memoria=0,comision=1,sindicatos=2,archivo=3,tribunal=4,leyes=5,bienestar=6,textil=7,
     academia=8,rama_metal=9,rama_campo=10,rama_sanidad=11,rama_vivienda=12,rama_ciencia=13,rama_gestion=14,prensa=15,congreso=16,
-    exterior=17,comercio=18,acogida=19,actas=20,reservas=21}
-local widthPixels=704
+    exterior=17,comercio=18,acogida=19,actas=20,reservas=21,control=22}
+local widthPixels=736
 
 -- Las páginas exclusivas de la interfaz no reciben identificadores de DF.
 -- Conservamos los manejadores y consultamos la textura al dibujar.

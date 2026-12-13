@@ -137,6 +137,9 @@ function panel(state, chooseCitizen, leave, openPlan)
         add(unit and 'Cambiar titular provisional' or 'Nombrar titular provisional',function()
             chooseCitizen('Secretaría provisional','El congreso podrá ratificar o relevar a la persona designada.',
                 function(id)
+                    if state.justice and not reqscript('internal/comuna/tribunal').eligible(state,id,df.global.cur_year*336+df.global.cur_year_tick//1200) then
+                        return notice('Suspensión de cargo vigente.')
+                    end
                     if not cargo.appoint(df.unit.find(id)) then return notice('El puesto o la candidatura ya no están disponibles.') end
                     refresh()
                 end,refresh)

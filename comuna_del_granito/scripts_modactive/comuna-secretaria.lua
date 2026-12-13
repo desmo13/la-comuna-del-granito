@@ -8,6 +8,9 @@ local guidm=require('gui.dwarfmode')
 local enc=dfhack.utf2df
 
 local actions={
+    tribunal={'T','Tribunal'},
+    control={'A','Control'},
+    administracion={'Q','Administración'},
     actas={'L','Comuna'},
     exterior={'D','Exteriores'},
     comercio={'M','Comercio'},
@@ -134,22 +137,31 @@ function BarraOverlay:onInput(keys)
     return BarraOverlay.super.onInput(self,keys)
 end
 
+JusticiaOverlay=defclass(JusticiaOverlay,overlay.OverlayWidget)
+JusticiaOverlay.ATTRS{
+    desc=enc('Tribunal Popular y Comisión de Control Obrero.'),
+    viewscreens={'dwarfmode/Info/JUSTICE'},default_enabled=true,
+    visible=function() return not dfhack.gui.matchFocusString('dwarfmode/Info/JUSTICE/Convicting') end,
+    default_pos={x=2,y=-5},frame={w=46,h=4},
+}
+function JusticiaOverlay:init() buttons(self,{'tribunal','control'}) end
+
 SecretariaOverlay=defclass(SecretariaOverlay,overlay.OverlayWidget)
 SecretariaOverlay.ATTRS{
     desc=enc('Secretaría del partido, reservas y leyes.'),
     viewscreens={'dwarfmode/Info/WORK_ORDERS/Default','dwarfmode/Info/ADMINISTRATORS'},
-    default_enabled=true,default_pos={x=2,y=-5},frame={w=82,h=4},
+    default_enabled=true,default_pos={x=2,y=-5},frame={w=132,h=4},
 }
-function SecretariaOverlay:init() buttons(self,{'secretario','reservas','leyes','comercio'}) end
+function SecretariaOverlay:init() buttons(self,{'secretario','reservas','leyes','comercio','control','administracion'}) end
 
 PoblacionOverlay=defclass(PoblacionOverlay,overlay.OverlayWidget)
 PoblacionOverlay.ATTRS{
     desc=enc('Estado político, sindicatos y bienestar de los ciudadanos.'),
     viewscreens={'dwarfmode/Info/CREATURES'},default_enabled=true,
     visible=function() return df.global.game.main_interface.info.creatures.current_mode==0 end,
-    default_pos={x=49,y=-5},frame={w=102,h=4},
+    default_pos={x=49,y=-5},frame={w=130,h=4},
 }
-function PoblacionOverlay:init() buttons(self,{'politica','sindicatos','bienestar','facciones','acogida'}) end
+function PoblacionOverlay:init() buttons(self,{'politica','sindicatos','bienestar','facciones','acogida','tribunal'}) end
 
 TextilOverlay=defclass(TextilOverlay,overlay.OverlayWidget)
 TextilOverlay.ATTRS{
@@ -217,7 +229,9 @@ function MemoriaOverlay:onRenderFrame()
     local school=state and state.science and state.science.hall
     local archive=state and state.archiveHall
     local consulate=state and state.foreign and state.foreign.hall
-    local emblem=consulate and consulate.id==zone.id and 'exterior' or archive and archive.id==zone.id and 'archivo' or school and school.id==zone.id and 'academia' or union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
+    local courts=state and state.justice and state.justice.halls or {}
+    local emblem=courts.tribunal and courts.tribunal.id==zone.id and 'tribunal'
+        or courts.control and courts.control.id==zone.id and 'control' or consulate and consulate.id==zone.id and 'exterior' or archive and archive.id==zone.id and 'archivo' or school and school.id==zone.id and 'academia' or union and union.id==zone.id and 'sindicatos' or halls and halls[tostring(zone.id)] and 'memoria'
     if not emblem then return end
     local tile=art.icon(emblem)
     if not tile then return end
@@ -240,6 +254,6 @@ function ComercioOverlay:onRenderFrame()
     if mod.foreign then mod.foreign.observe() end
 end
 
-OVERLAY_WIDGETS={comercio=ComercioOverlay,barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
+OVERLAY_WIDGETS={justicia=JusticiaOverlay,comercio=ComercioOverlay,barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
     sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay,fundicion=FundicionOverlay,textil=TextilOverlay}
 if not dfhack_flags.module then dfhack.run_script('comuna','secretario') end

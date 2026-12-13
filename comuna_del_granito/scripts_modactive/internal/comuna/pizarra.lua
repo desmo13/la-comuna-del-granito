@@ -37,7 +37,7 @@ function Board:preUpdateLayout(rect)
     if not self.win then return end
     local w=math.min(rect.width,self.spec.dock and 68 or 122)
     local n=#self.spec.rows
-    local h=math.min(rect.height,math.max(w<92 and 28 or 25,
+    local h=math.min(rect.height,math.max(self.spec.graph and 32 or w<92 and 28 or 25,
         math.min(47,15+n),math.min(46,15+#layout.lines(self.spec.body,36))))
     self.win.frame={w=w,h=h,r=self.spec.dock and 0 or nil}
 end
@@ -123,6 +123,18 @@ function Board:draw(dc)
             draw(aside,iy+i-1,s,i==1 and COLOR_LIGHTCYAN or ivory)
         end
     end
+    if spec.graph and g.aside>0 and #info+7<=g.summary then
+        local y=iy+#info+1
+        draw(aside,y,enc('Evolución semanal'),gold)
+        local width=math.max(1,math.min(3,limit//12))
+        for i,v in ipairs(spec.graph) do
+            for j=1,5 do
+                local full=v>(5-j)*20
+                draw(aside+(i-1)*width,y+j,string.rep(string.char(full and 219 or 176),width-1>0 and width-1 or 1),
+                    full and COLOR_LIGHTCYAN or COLOR_DARKGREY)
+            end
+        end
+    end
     if self.maxOffset>0 then
         local y=g.aside>0 and 5 or 2
         button(w-15,y,6,' - Inf',function() self:scroll(-g.summary) end)
@@ -158,7 +170,8 @@ function Board:draw(dc)
         local text=pad((self.selected==i and '> ' or '  ')..(row.unit and '  ' or '')..row.text,n-extra)
         draw(1,y,text,fg,bg)
         if row.percent then
-            local color=hot and COLOR_BLACK or row.percent<35 and COLOR_LIGHTRED or row.percent>=70 and moss or gold
+            local quality=row.inverse and 100-row.percent or row.percent
+            local color=hot and COLOR_BLACK or quality<35 and COLOR_LIGHTRED or quality>=70 and moss or gold
             draw(g.width-17,y,(' %3d%% '):format(row.percent)..layout.bar(row.percent,10),color,bg)
         elseif value then draw(g.width-extra-1,y,pad(' '..value,extra),hot and COLOR_BLACK or COLOR_LIGHTCYAN,bg) end
         if row.unit then portrait(dc,row.unit,2,y) end

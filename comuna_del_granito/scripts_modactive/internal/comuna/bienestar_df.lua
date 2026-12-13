@@ -135,7 +135,7 @@ function restore(data,id)
     data.leave[id]=nil
 end
 
-function daily(state,data,day)
+function daily(state,data,day,priority)
     for id,r in pairs(data.leave) do if day>=r.finish then restore(data,id) end end
     local rows,_,free=census(data,day,true)
     local function active(k) return laws.active(state,k) end
@@ -145,6 +145,7 @@ function daily(state,data,day)
         local r=state.foreign and state.foreign.people[tostring(p.id)]
         p.protected=r and r.protected and not r.citizen
     end
+    options.priority=priority
     data.assigned=homes.assign(rows,free,options,function(p,r) return house(data,p,r) end)
     for _,p in ipairs(rows) do
         local reason,duration=homes.reason(p,options,day)

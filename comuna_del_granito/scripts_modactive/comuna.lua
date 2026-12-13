@@ -82,13 +82,25 @@ local function updateCalendar()
     local day=dayNumber()
     ui.identify(roll)
     council.tick(roll)
-    local rows=welfare.tick()
+    local justice,board,priority
+    if state.regime=='commune' and state.charter then
+        justice=reqscript('internal/comuna/justicia_df')
+        board=justice.context(context(),roll)
+        priority=function(queue,free) return reqscript('internal/comuna/control').priority(board,queue,free) end
+    end
+    local rows=welfare.tick(priority)
     local stock=foreign.tick(roll,rows)
     if not state.observation or state.observation.day<day then
         stock=stock or economy.stocks()
         chronicler.observe(state,book,day,stock)
     end
     academy.daily(roll,stock)
+    if board and board.d.last~=day then
+        groups.organize(state,roll,day)
+        if not rows then rows=reqscript('internal/comuna/bienestar_df').census(state.welfare,day) end
+        justice.daily(board,rows)
+        save()
+    end
     if planner then planner.tick(stock) end
     if stock or not state.factions then
         groups.organize(state,roll,day)
@@ -118,10 +130,11 @@ local function updateCalendar()
             history.add(book,day,'gobierno','Termina el mandato de '..outgoing.name,message,{history.person(outgoing)})
             save()
             announce(message)
-        elseif titular then
+        elseif titular and not (state.justice and state.justice.barred[tostring(titular.id)]) then
             cargo.appoint(titular)
         end
     end
+    if board then justice.substitute(board,save) end
     return roll
 end
 
@@ -258,6 +271,13 @@ end
 
 context=function()
     local ctx={state=state,book=book,day=dayNumber,save=save,voters=voters,choose=chooseCitizen,announce=announce,scan=function() foreign.scan() end}
+    function ctx.audit() return planner.audit() end
+    function ctx.justice(tab,back,id)
+        if not state.charter or state.regime~='commune' then
+            return dialogs.showMessage('Tribunal Popular',enc('Proclama la independencia y aprueba una constitución para abrir las instituciones de justicia.'),COLOR_WHITE,back)
+        end
+        reqscript('internal/comuna/audiencia').open(ctx,tab,back,id)
+    end
     function ctx.profile(v,back) politicalBook.sheet(v,ui.name(v.unit),back,ctx) end
     function ctx.history(back) library.open(ctx,back) end
     function ctx.memory(back,hf) memoria.open(state,save,back,nil,ctx,hf) end
@@ -334,6 +354,14 @@ local function assembly()
     if independent then
         add(state.charter and 'Legislación de la comuna' or 'Convocar el congreso constituyente',
             function() legislation.open(state,dayNumber,voters,welfare.needs,save,assembly) end)
+        if state.charter then
+            add('Tribunal Popular',function() context().justice(1,assembly) end)
+            add('Comisión de Control Obrero',function() context().justice(3,assembly) end)
+            add('Administración pública',function() context().justice(4,assembly) end)
+            if state.justice and state.justice.pending.kind then
+                add('Crisis · '..reqscript('internal/comuna/crisis').titles[state.justice.pending.kind],function() context().justice(5,assembly) end)
+            end
+        end
         add('Comisión Estatal de Planificación',function() planner.open(assembly) end)
     end
     add('Comisariado de Asuntos Exteriores',function() foreign.open(1,assembly) end)
@@ -385,7 +413,11 @@ attach()
 if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
 local offices={exterior=1,comercio=2,acogida=3}
-if offices[(...)] then
+local benches={tribunal=1,justicia=2,control=3,administracion=4,crisis=5}
+if benches[(...)] then
+    updateCalendar()
+    context().justice(benches[(...)],assembly)
+elseif offices[(...)] then
     updateCalendar()
     foreign.open(offices[(...)],assembly)
 elseif (...)=='prensa' or (...)=='archivo' or (...)=='congreso' or (...)=='facciones' then

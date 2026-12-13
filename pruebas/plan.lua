@@ -98,6 +98,9 @@ local stock={wood=10,foodLow=false,drinkLow=false,containers=1,fuel=1,leather=1,
 local manual={job_type=df.job_type.MakeBarrel,mat_type=-1,amount_total=9,item_conditions={}}
 df.global.world.manager_orders.all={manual}
 df.global.world.jobs.list={{job_type=df.job_type.ConstructSplint}}
+local delay=orders.dispatch(production,log2,9,stock,reactions,false,{}, {},true)
+assert(#created==0 and delay.vivienda:find('sobrecarga') and delay.sanidad:find('Ya hay'))
+assert(manual.amount_total==9)
 local status=orders.dispatch(production,log2,10,stock,reactions)
 assert(#created==1 and created[1].job=='ConstructBed' and created[1].amount_total==1 and created[1].frequency=='OneTime')
 assert(manual.amount_total==9 and manual.item_conditions[1]==nil and status.industria:find('Ya hay',1,true))

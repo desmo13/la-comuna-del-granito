@@ -61,9 +61,29 @@ function attach(state,dayNumber,save,assess,announce,managed,shortages)
         local stock=observed or native.stocks()
         model.sample(p,log,day,stock)
         local previous=log.status or {}
-        log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed(),state.charter and state.charter.laws,state.science and state.science.done)
+        log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed(),state.charter and state.charter.laws,state.science and state.science.done,
+            state.justice and state.justice.delay and day%2==1)
         if shortages then shortages(day,p,previous,log.status) end
         flush()
+    end
+    function controller.audit()
+        local b=state.planning
+        local p=b and b.active
+        if p and log and log.start==p.start then
+            local y=model.year(p,dayNumber())
+            if y>=1 and y<=5 then
+                local r=model.evaluate(p,log,y)
+                for i=1,y-1 do
+                    local a=p.years[i]
+                    if a then r.days=r.days+a.days;r.hardDays=r.hardDays+a.hardDays end
+                end
+                r.balance=math.max(0,r.output-model.percent(r.hardDays,r.days))
+                return p,r
+            end
+        end
+        local h=b and b.history
+        local last=h and h[#h]
+        if last then return last,last.result end
     end
     function controller.discovery(id,day)
         local p=state.planning and state.planning.active

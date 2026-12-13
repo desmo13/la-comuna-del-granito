@@ -2,13 +2,21 @@
 
 Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigir una colonia del reino a organizar una imprenta, elegir la secretaría del partido y someter la independencia a votación. La milicia puede equiparse con fusiles de cerrojo fabricados en su propio arsenal.
 
-## 0.15.5 · Instalación conjunta con Urist Habla Español
+## 0.16.0 · Tribunal Popular y Comisión de Control Obrero
 
-[Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.15.5/Instalar-La-Comuna-0.15.5.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.15.5/La-Comuna-del-Granito-0.15.5.zip) · [Guía de instalación y restauración](INSTALACION.md)
+[Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.16.0/Instalar-La-Comuna-0.16.0.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.16.0/La-Comuna-del-Granito-0.16.0.zip) · [Guía de instalación y restauración](INSTALACION.md)
 
 El instalador permite elegir la campaña, **Urist Habla Español 1.1.1**, el corrector, los nombres y los complementos. Incluye la fuente CP850 y protege el cargador compartido. La Comuna requiere DFHack 53.17. Urist funciona también por separado. La distribución es gratuita y sin explotación comercial.
 
-Esta actualización intermedia conserva las reglas de la 0.15.0. Se ha comprobado la compilación y el contenido del paquete. Quedan pendientes las pruebas de instalación, desinstalación y juego. Las capturas siguientes pertenecen a versiones anteriores.
+Tras aprobar la constitución, abre **Comuna → Gobierno → Tribunal Popular**. Puedes elegir o nombrar jueces, investigar privilegios, presentar pruebas, recurrir condenas y gestionar la administración. En Control, audita el plan y publica informes. Las crisis dependen de la confianza, las vacantes, la concentración de poder y las organizaciones de la fortaleza.
+
+[Guía de justicia y control público](comuna_del_granito/documentacion/justicia.md) · [Qué se ha verificado](comuna_del_granito/documentacion/pruebas-0.16.md)
+
+![Administración pública dentro de Dwarf Fortress](pruebas/capturas/cargos-0.16.0.png)
+
+[Tribunal](pruebas/capturas/tribunal-0.16.0.png) · [Comisión de Control Obrero](pruebas/capturas/control-0.16.0.png) · [Expediente en instrucción](pruebas/capturas/proceso-0.16.0.png)
+
+Capturas reales de una copia de prueba con la constitución de consejos preparada para la sesión. La base se ejecutó sin Urist. Para una campaña de esta versión, crea un mundo nuevo.
 
 [Créditos y licencias](CREDITS.md) · [Cambios](CHANGELOG.md) · [Preparar el instalador](instalador/README.md)
 
@@ -61,10 +69,10 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Empezar una campaña con la 0.15.5
+## Empezar una campaña con la 0.16.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Abre el [instalador o el ZIP manual de la 0.15.5](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.15.5). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
+2. Abre el [instalador o el ZIP manual de la 0.16.0](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.16.0). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Congreso** en la imprenta, convoca el pleno anual y elige una candidatura.

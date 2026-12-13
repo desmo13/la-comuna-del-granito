@@ -87,7 +87,13 @@ function open(ctx,back,onlyGroups)
     if onlyGroups then return factions(back) end
     local sys=s.charter and law.systems[s.charter.system]
     local body={sys and sys.name or 'Votación directa por mayoría simple.',sys and sys.rule or 'Sin constitución vigente.'}
+    if office and office.promise then
+        body[#body+1]='Compromiso · '..law.law(office.promise.key).name..' · '..(office.checked or archive.date(office.promise.due))
+    end
     local rows={}
+    if s.justice and s.justice.pending.kind then
+        rows[#rows+1]=row('Convocar congreso extraordinario · crisis',function() ctx.justice(5,home) end)
+    end
     if s.local_editions==0 then
         body[#body+1]='Imprime el primer número de La Voz del Granito para abrir el congreso.'
     elseif not c then

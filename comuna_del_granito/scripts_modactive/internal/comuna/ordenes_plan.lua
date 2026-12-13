@@ -70,7 +70,7 @@ function spec(key,stock,shops,reactions)
     return order
 end
 -- A igualdad de prioridad, atiende primero el sector más rezagado.
-function dispatch(plan,log,day,stock,reactions,managed,laws,tech)
+function dispatch(plan,log,day,stock,reactions,managed,laws,tech,delayed)
     tech=tech or {}
     laws=laws or {}
     local emergency=laws.reparto and (stock.foodLow or stock.drinkLow)
@@ -86,6 +86,8 @@ function dispatch(plan,log,day,stock,reactions,managed,laws,tech)
             if s.key=='milicia' and laws.servicio then status[s.key]='Servicio voluntario · encargos manuales'
             elseif emergency and s.key~='campo' and s.key~='bebidas' and s.key~='sanidad' then
                 status[s.key]='Turno aplazado por escasez de alimentos o bebidas'
+            elseif delayed and s.key~='campo' and s.key~='bebidas' and s.key~='sanidad' and n<target then
+                status[s.key]='Turno aplazado por sobrecarga administrativa'
             elseif n<target or relief then
                 table.insert(waiting,{key=s.key,priority=relief and 4 or g.priority,rate=model.percent(n,target),relief=relief})
             else status[s.key]='Hito anual cubierto' end

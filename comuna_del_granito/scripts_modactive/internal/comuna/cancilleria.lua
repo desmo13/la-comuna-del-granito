@@ -106,7 +106,7 @@ function open(ctx,tab,back,emit)
             local choices={}
             local function suitable(z)
                 return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
-                    and z.location_id<0 and z.spec_sub_flag.active and not (s.memoria and s.memoria.halls[tostring(z.id)])
+                    and z.location_id<0 and not (s.justice and reqscript('internal/comuna/tribunal').reserved(s,z.id)) and z.spec_sub_flag.active and not (s.memoria and s.memoria.halls[tostring(z.id)])
                     and not (s.archiveHall and s.archiveHall.id==z.id)
                     and not (s.science.hall and s.science.hall.id==z.id)
                     and not (s.unions.hall and s.unions.hall.id==z.id)

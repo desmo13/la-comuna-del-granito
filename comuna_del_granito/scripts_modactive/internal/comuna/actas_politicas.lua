@@ -52,6 +52,11 @@ function sheet(v,name,back,ctx)
         local choices={{text=enc('Consultar historial personal'),on_select=function()
             reqscript('internal/comuna/hemeroteca').timeline(ctx,back,{name=name,id=v.id,hf=v.unit.hist_figure_id})
         end},{text='Volver',on_select=back}}
+        if ctx.justice and ctx.state.charter then
+            table.insert(choices,1,{text=enc('Consultar expedientes judiciales'),on_select=function()
+                ctx.justice(1,function() sheet(v,name,back,ctx) end,v.id)
+            end})
+        end
         return dialogs.showListPrompt(enc(name),table.concat(lines,'\n'),COLOR_WHITE,choices,nil,back)
     end
     dialogs.showMessage(enc(name),table.concat(lines,'\n'),COLOR_WHITE,back)

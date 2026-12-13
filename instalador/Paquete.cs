@@ -12,7 +12,7 @@ using Microsoft.Win32;
 
 namespace Granito {
 internal static class Paquete {
-    public const string Version="0.15.5", Urist="1.1.1", Nombres="1.0.2";
+    public const string Version="0.16.0", Urist="1.1.1", Nombres="1.0.2";
     public const string Config="dfint-data/config.toml", Modulo="dfhooks_dfint.dll", Cargador="dfhooks.dll";
     public const string Mod="mods/comuna_del_granito/", Extra="mods/urist_castellano_nombres/";
     public const string Juego="Dwarf Fortress.exe";

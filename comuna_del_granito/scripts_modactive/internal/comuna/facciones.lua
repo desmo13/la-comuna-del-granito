@@ -103,6 +103,9 @@ local function partner(s,day,k)
 end
 
 function elect(s,day,roll,candidate,incumbent,appoint,support)
+    if s.justice and not reqscript('internal/comuna/tribunal').eligible(s,candidate.id,day) then
+        return 'Candidatura suspendida por condena o revocación reciente.'
+    end
     if s.foreign and not reqscript('internal/comuna/exterior').eligible(s,candidate.id) then
         return 'Se necesita la ciudadanía municipal. Consulta la sección de acogida.'
     end
@@ -117,7 +120,21 @@ function elect(s,day,roll,candidate,incumbent,appoint,support)
     local previous=s.last_nomination
     local msg=campaign.electSecretary(s,day//84,candidate,roll,appoint,function(v) return r.votes[v.id] end,r)
     if s.last_nomination~=previous then
-        if s.secretariat then s.secretariat.hf=candidate.hf end
+        if s.secretariat then
+            s.secretariat.hf=candidate.hf
+            local g=k and s.factions.groups[k]
+            if s.charter and g and g.demand then
+                s.secretariat.promise={key=g.demand,start=day,due=day+56}
+            end
+            if s.justice then
+                s.justice.replace=nil
+                for role,o in pairs(s.justice.offices) do
+                    if candidate.id==o.id and (role=='juez' or role=='control' or s.justice.reforms.turnos) then
+                        s.justice.offices[role]=nil
+                    end
+                end
+            end
+        end
         return msg,r
     end
     return msg

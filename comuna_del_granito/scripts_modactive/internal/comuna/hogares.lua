@@ -48,6 +48,7 @@ function assign(rows,rooms,options,move)
         if a.score~=b.score then return a.score>b.score end
         return a.id<b.id
     end)
+    local receipt=options.priority and options.priority(queue,rooms)
     local count=0
     for _,p in ipairs(queue) do
         if #rooms==0 then break end
@@ -61,6 +62,7 @@ function assign(rows,rooms,options,move)
                 end
             end
             if choice and move(p,choice) then
+                if receipt and p==queue[1] then receipt(choice) end
                 done[p.id]=true
                 if p.spouse then done[p.spouse]=true end
                 for j,r in ipairs(rooms) do if r==choice then table.remove(rooms,j);break end end

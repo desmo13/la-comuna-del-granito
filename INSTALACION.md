@@ -1,14 +1,14 @@
-# Instalación conjunta · La Comuna del Granito 0.15.5
+# Instalación conjunta · La Comuna del Granito 0.16.0
 
 ## Antes de empezar
 
-Usa Windows de 64 bits, .NET Framework 4.7.1 o posterior y **Dwarf Fortress 53.17 de Steam**. Se admite la compilación Windows x64 cuya huella figura en [la documentación técnica](https://github.com/desmo13/la-comuna-del-granito/tree/v0.15.5/instalador). Si cambia el ejecutable, espera un paquete compatible. Cierra el juego antes de instalar, actualizar, retirar o restaurar.
+Usa Windows de 64 bits, .NET Framework 4.7.1 o posterior y **Dwarf Fortress 53.17 de Steam**. Se admite la compilación Windows x64 cuya huella figura en [la documentación técnica](https://github.com/desmo13/la-comuna-del-granito/tree/v0.16.0/instalador). Si cambia el ejecutable, espera un paquete compatible. Cierra el juego antes de instalar, actualizar, retirar o restaurar.
 
 Para la campaña, instala [DFHack en Steam](https://store.steampowered.com/app/2346660/) de la rama 53.17 y ejecútalo con el juego una vez. La referencia de desarrollo es 53.17-r1. La traducción puede instalarse sin DFHack. El cargador compartido dfhooks y DFHack son componentes distintos.
 
 ## Instalador recomendado
 
-1. Descarga **Instalar-La-Comuna-0.15.5.exe** desde la [publicación oficial](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.15.5). Es un ejecutable sin firma digital. Comprueba su SHA-256 con el archivo de la publicación. El ZIP no es necesario para usar el instalador.
+1. Descarga **Instalar-La-Comuna-0.16.0.exe** desde la [publicación oficial](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.16.0). Es un ejecutable sin firma digital. Comprueba su SHA-256 con el archivo de la publicación. El ZIP no es necesario para usar el instalador.
 2. Revisa la ruta detectada. Si tienes varias bibliotecas, utiliza **Examinar** para elegir la carpeta que contiene `Dwarf Fortress.exe`. Si pegas la ruta, pulsa **Detectar**.
 3. En **Instalar o actualizar** marca solo los componentes principales que quieras gestionar. El instalador conserva los demás. Cuando seleccionas Urist, sus casillas representan la configuración que quedará activa. Desmarcar el corrector desactiva también la revisión de párrafos.
 4. Si falta dfhooks, marca el cargador. Si ya existe, se conserva. El enlace de DFHack abre su página de Steam. Si solicitas la Comuna y falta DFHack, también puedes abrir la instalación en Steam tras confirmarlo. Steam gestiona su instalación y sus actualizaciones.
@@ -21,7 +21,7 @@ La traducción general se aplica al juego desde el arranque. Los mundos guardado
 
 | Componente | Función |
 | --- | --- |
-| La Comuna del Granito | Campaña de DFHack en castellano. Se mantiene la interfaz de la 0.15.0. |
+| La Comuna del Granito | Campaña de DFHack en castellano. Incluye justicia, control obrero y administración. Crea un mundo nuevo con la versión 0.16.0. |
 | Urist Habla Español | Diccionario de dfint y NUXX-G, módulo 1.1.1, configuración, tabla y fuente CP850. |
 | Corrector y párrafos | Reglas en tiempo real para texto generado, leyendas, conversaciones, combates y descripciones. El resultado depende del tipo de texto que entregue el juego. |
 | Nombres compuestos | Ajusta las palabras del generador de nombres. |
@@ -53,6 +53,6 @@ Para actualizar a mano repite solo los pasos del componente elegido. Para retira
 
 ## Pendiente de verificar
 
-Esta edición se limita a revisión estática, preparación de los recursos y compilación. No se ha ejecutado el instalador ni el juego y no se han lanzado las baterías de pruebas. Quedan pendientes la detección en otros equipos y bibliotecas de Steam, los permisos de escritura, el escalado de la ventana, las combinaciones de componentes, las copias y recuperaciones reales, la consulta desde la aplicación, la apertura del juego y la convivencia efectiva de las DLL, tipografías, tildes y atajos con DFHack. Tampoco se ha comprobado el resultado lingüístico en una partida. Las capturas y pruebas de la versión anterior no validan esta entrega.
+Se han realizado [pruebas focalizadas de la campaña](comuna_del_granito/documentacion/pruebas-0.16.md) en una copia de juego sin Urist, además de simulaciones Lua. El instalador se ha compilado sin firma digital. Quedan pendientes la detección en otros equipos y bibliotecas de Steam, los permisos de escritura, el escalado de la ventana, las combinaciones de componentes, las copias y recuperaciones reales, la consulta desde la aplicación, la apertura del juego y la convivencia efectiva de las DLL, tipografías, tildes y atajos con DFHack. Tampoco se ha comprobado el resultado lingüístico en una partida con Urist. Las capturas y pruebas de la versión anterior no validan esta entrega.
 
 [Créditos y licencias](CREDITS.md) · [Cambios](CHANGELOG.md)

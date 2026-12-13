@@ -1,6 +1,6 @@
 # Créditos y condiciones de distribución
 
-La Comuna del Granito 0.15.5 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
+La Comuna del Granito 0.16.0 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
 
 ## Urist Habla Español
 

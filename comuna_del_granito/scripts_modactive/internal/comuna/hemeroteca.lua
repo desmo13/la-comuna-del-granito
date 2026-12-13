@@ -11,6 +11,7 @@ local categories={
     {'Constitución y leyes',{ley=true,gobierno=true}},
     {'Trabajo y sindicatos',{huelga=true,demanda=true,accidente=true}},
     {'Ciencia y planificación',{plan=true,ciencia=true}},
+    {'Justicia y control público',{justicia=true,control=true,crisis_politica=true}},
     {'Crisis de abastecimiento',{crisis=true,recuperacion=true,material=true}},
     {'Población y defensa',{vida=true,llegada=true,victoria=true}},
 }
@@ -62,7 +63,7 @@ function timeline(ctx,leave,person,category)
 end
 local function suitable(s,z)
     return z and df.building_civzonest:is_instance(z) and z.type==df.civzone_type.MeetingHall
-        and z.location_id<0 and not (s.memoria and s.memoria.halls[tostring(z.id)])
+        and z.location_id<0 and not (s.justice and reqscript('internal/comuna/tribunal').reserved(s,z.id)) and not (s.memoria and s.memoria.halls[tostring(z.id)])
         and not (s.foreign and s.foreign.hall and s.foreign.hall.id==z.id)
         and not (s.unions.hall and s.unions.hall.id==z.id)
         and not (s.science.hall and s.science.hall.id==z.id)

@@ -4,7 +4,7 @@ local widgets=require('gui.widgets')
 local science=reqscript('internal/comuna/ciencia')
 local art=reqscript('internal/comuna/graficos')
 local enc=dfhack.utf2df
-local labels={metal='Industria',campo='Abastos',gestion='Gestión',defensa='Defensa'}
+local labels={metal='Industria',campo='Abastos',gestion='Gestión',defensa='Defensa',yunque='Arsenal'}
 local colors={Hecho=COLOR_LIGHTGREEN,Cerrado=COLOR_GREY,Libre=COLOR_WHITE,Pausa=COLOR_LIGHTRED,Muestra=COLOR_YELLOW}
 
 Tree=defclass(Tree,gui.ZScreenModal)

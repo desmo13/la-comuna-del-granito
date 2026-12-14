@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 0.19.1 · Arsenal y guardianes · Versión de prueba
+
+- Cuatro objetos individuales, cuatro clases de gemas, diez corazones, tres sellos persistentes como objetos del mapa y 18 recetas del arsenal.
+- Seis máquinas representadas por constructos móviles y ocho especies de guerra. Once interacciones de fantasía y dos atlas originales.
+- Tres proyectos de la Academia, permisos de nueve entidades y umbrales de asedio diferenciados para los cinco pueblos de frontera.
+- Instalador conjunto y ZIP manual. Crea un mundo nuevo. Urist y sus licencias se conservan.
+- [Tabla de verificación y límites](comuna_del_granito/documentacion/yunque.md). Falta confirmar una cadena completa de producción en fortaleza y el uso autónomo en invasiones.
+
 ## 0.19.0 · Pueblos de frontera y socorro
 
 - Cinco civilizaciones con códigos independientes, nueve criaturas y gráficos originales. El Atlas de la frontera usa las especies cargadas y los contactos de Exteriores.

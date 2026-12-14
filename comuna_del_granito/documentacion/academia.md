@@ -1,6 +1,6 @@
 # Academia de Ciencias · Investigación v1
 
-La versión 0.19.0 incluye **cuatro ramas y doce tecnologías**. Crea un mundo nuevo con esta versión. Los registros de la Academia de la 0.12.0 tienen otra estructura y no se migran.
+La versión experimental 0.19.1 incluye **cinco ramas y quince tecnologías**. Consulta los requisitos de [Arsenal de la milicia](yunque.md). Crea un mundo nuevo con esta versión. Los registros de la Academia de la 0.12.0 tienen otra estructura y no se migran.
 
 ## Primer proyecto
 
@@ -32,6 +32,9 @@ Cada fila avanza de izquierda a derecha. Las tecnologías avanzadas pueden reque
 | Defensa y logística militar | Intendencia de campaña | 3 | 2 cajones | Capotes y mochilas. Requiere Censo |
 | | Puestos de socorro | 5 | 2 cubos | Férulas y reposición en el puesto |
 | | Turnos de retaguardia | 8 | 2 cofres | Suplencias y reposición de mochilas. Requiere Piezas |
+| Arsenal de la milicia | Sello del alba | 4 | 1 mecanismo | Primer grupo de recetas. Requiere Intendencia |
+| | Sello del eco | 6 | 2 mecanismos | Segundo grupo. Requiere Alba y Piezas |
+| | Sello del ánima | 10 | 3 mecanismos | Corazones de los guardianes. Requiere Eco y Relevos |
 
 **Cómo leer el progreso.** Un porcentaje mide el estudio. «Muestra» indica que el estudio ha terminado y falta producción. «Pausa» conserva las aportaciones y las muestras terminadas. Una orden ya emitida sigue en el gestor. Para reanudar, elige una prioridad. Los proyectos pausados siguen accesibles en el árbol y en su rama.
 

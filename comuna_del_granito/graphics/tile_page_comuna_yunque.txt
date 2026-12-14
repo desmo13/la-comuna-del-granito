@@ -1,0 +1,13 @@
+tile_page_comuna_yunque
+
+[OBJECT:TILE_PAGE]
+
+[TILE_PAGE:CG191_TALLA]
+[FILE:images/talla.png]
+[TILE_DIM:32:32]
+[PAGE_DIM_PIXELS:800:32]
+
+[TILE_PAGE:CG191_GUARDIANES]
+[FILE:images/guardianes.png]
+[TILE_DIM:32:32]
+[PAGE_DIM_PIXELS:448:32]

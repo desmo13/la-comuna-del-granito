@@ -2,6 +2,16 @@
 
 Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigir una colonia del reino a organizar una imprenta, elegir la secretaría del partido y someter la independencia a votación. La milicia puede equiparse con fusiles de cerrojo fabricados en su propio arsenal.
 
+## 0.19.1 · Arsenal y guardianes en pruebas
+
+La Academia incorpora la rama **Arsenal de la milicia**. El taller cuenta con 18 encargos propios. Los constructos tienen cuerpo, sprite y acciones del motor. El mapa de pruebas permite verlos en movimiento. Quedan pendientes el ciclo completo en fortaleza y las invasiones naturales. Necesitas un mundo nuevo.
+
+[Catálogo y verificación por elemento](comuna_del_granito/documentacion/yunque.md) · [Unidades en la arena](pruebas/capturas/guardianes-0.19.1.png) · [Objetos en el mapa](pruebas/capturas/objetos-0.19.1.png) · [Combate](pruebas/capturas/combate-0.19.1.png)
+
+La [segunda arena](pruebas/capturas/pueblos-0.19.1.png) muestra la carga mediante el selector de mods. Consulta también el [combate de los pueblos de frontera](pruebas/capturas/arena-0.19.1.png) y el [registro de comprobaciones](pruebas/arena-0.19.1.md).
+
+Las descargas públicas siguientes corresponden a la edición estable anterior.
+
 ## 0.19.0 · Pueblos de frontera y socorro
 
 [Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.0/Instalar-La-Comuna-0.19.0.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.0/La-Comuna-del-Granito-0.19.0.zip) · [Guía de instalación y restauración](INSTALACION.md)

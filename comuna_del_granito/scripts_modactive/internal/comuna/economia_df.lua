@@ -26,6 +26,7 @@ function reactionMap()
             if df.reaction_product_itemst:is_instance(p) then
                 local name=df.item_type[p.item_type]
                 local sector=productSector[name]
+                if name=='TOOL' and r.code:match('^CG191_ANIMA_') then sector='milicia' end
                 if name=='BAR' then
                     local mat=dfhack.matinfo.decode(p.mat_type,p.mat_index)
                     if mat and mat.material.flags.IS_METAL then sector='metal' end

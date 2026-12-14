@@ -154,6 +154,21 @@ function open(state,save,back)
                     body[#body+1]='Autor principal · '..r.authors[1].name
                 end
             end
+            if p.branch=='yunque' then
+                local forge=reqscript('internal/comuna/yunque')
+                body[#body+1]='El arsenal conserva el sello al completar cada encargo.'
+                rows[#rows+1]=row('Emitir o localizar el sello',function()
+                    tell(forge.issue(state,p.key),refresh)
+                end)
+                if p.key=='anima' then
+                    for _,heart in ipairs(forge.hearts()) do
+                        rows[#rows+1]=row('Despertar · '..heart.name..' · '..heart.count,function()
+                            tell(forge.wake(state,heart.id),refresh)
+                        end)
+                    end
+                    body[#body+1]='Solo aparecen corazones libres, en el suelo y a la vista.'
+                end
+            end
             local kit=science.kits[p.key]
             if kit then
                 local parts={}

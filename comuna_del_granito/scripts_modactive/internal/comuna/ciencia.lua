@@ -5,6 +5,7 @@ branches={
     {key='campo',name='Agricultura y abastecimiento',skill='PLANT',label='Agricultura'},
     {key='gestion',name='Administración y planificación',skill='ORGANIZATION',label='Organización'},
     {key='defensa',name='Defensa y logística militar',skill='LEADERSHIP',label='Liderazgo'},
+    {key='yunque',name='Arsenal de la milicia',skill='MECHANICS',label='Mecánica'},
 }
 -- Tarea, producto, taller, nombre en castellano y recurso.
 recipes={
@@ -42,6 +43,9 @@ add(3,'ritmo','Nivelación de cargas','Ritmo',9,'arcon',3,'Asigna antes los enca
 add(4,'intendencia','Intendencia de campaña','Intendencia',3,'cajon',2,'Habilita el capote y la mochila de marcha.',nil,'censo')
 add(4,'socorro','Puestos de socorro','Socorro',5,'cubo',2,'Repone férulas según pacientes y reservas del puesto.')
 add(4,'relevo','Turnos de retaguardia','Relevos',8,'arcon',2,'Coordina relevos y repone mochilas de reserva.',nil,'series')
+add(5,'alba','Sello del alba','Alba',4,'mecanismo',1,'Da acceso al revólver de ecos y a la carabina de aurora.',nil,'intendencia')
+add(5,'eco','Sello del eco','Eco',6,'mecanismo',2,'Desbloquea el fusil avanzado y la ametralladora de centellas.',nil,'series')
+add(5,'anima','Sello del ánima','Ánima',10,'mecanismo',3,'Permite esculpir corazones y despertar constructos.',nil,'relevo')
 -- Recetas de conjunto. El gestor produce las piezas mediante trabajos nativos.
 kits={
     series={name='Almacén de piezas',items={'cajon','arcon'}},
@@ -51,7 +55,7 @@ kits={
 preferences={consejos='gestion',central='metal',anarquia='campo',reforma='gestion',corona='metal',apolitico='campo'}
 interests={minas='metal',metal='metal',campo='campo',industria='metal',vivienda='gestion',
     transporte='gestion',sanidad='campo',milicia='defensa'}
-local sectors={defensa={'milicia'},metal={'metal','minas','industria'},campo={'campo','bebidas'},gestion={'vivienda','sanidad'}}
+local sectors={yunque={'milicia'},defensa={'milicia'},metal={'metal','minas','industria'},campo={'campo','bebidas'},gestion={'vivienda','sanidad'}}
 local governments={central='metal',anarquia='campo',reforma='gestion'}
 -- Las urnas y los pactos desempatan las prioridades fijadas por el jugador.
 function agenda(state,roll,shortage)

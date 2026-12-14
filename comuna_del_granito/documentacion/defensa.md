@@ -1,6 +1,6 @@
 # Comisariado de Defensa
 
-Consulta las [novedades de la 0.19.0](fronteras.md), incluidos los niveles de dificultad y el puesto de socorro.
+Consulta la [prueba del arsenal de la 0.19.1](yunque.md) y las [novedades de la 0.19.0](fronteras.md), incluidos los niveles de dificultad y el puesto de socorro.
 
 Abre **Comuna → Gobierno → Comisariado de Defensa** o escribe `comuna defensa`. Las flechas laterales y Tab cambian de sección. La tecla O cambia la ordenación y la barra inclinada abre el buscador. Para esta entrega usa un mundo nuevo con La Comuna activada.
 

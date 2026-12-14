@@ -1,6 +1,10 @@
 # Créditos y condiciones de distribución
 
-La Comuna del Granito 0.19.0 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
+La Comuna del Granito 0.19.1 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
+
+## El yunque de la Academia
+
+El catálogo, los dos atlas de 32 píxeles y la integración de la 0.19.1 son originales de La Comuna del Granito. Se usan las API de DFHack y referencias por identificador a anatomías y materiales del juego instalado. No se ha incorporado contenido de otros mods en esta revisión.
 
 ## Pueblos de frontera y puesto de socorro
 

@@ -76,7 +76,7 @@ def build(a, tmp):
         files[doc] = (ROOT/doc).read_bytes()
     files["SHA256SUMS.txt"] = "".join(hashlib.sha256(data).hexdigest()+"  "+name+"\n" for name,data in sorted(files.items())).encode()
     a.salida.mkdir(parents=True, exist_ok=True)
-    dest = a.salida/"La-Comuna-del-Granito-0.16.0.zip"
+    dest = a.salida/"La-Comuna-del-Granito-0.18.0.zip"
     with zipfile.ZipFile(dest,"w") as z:
         for name,data in sorted(files.items()):
             z.writestr(zipfile.ZipInfo(name),data,compress_type=zipfile.ZIP_DEFLATED)

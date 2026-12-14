@@ -1,6 +1,10 @@
 # La Comuna del Granito
 
-Versión 0.16.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.18.0 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+
+## Comisariado de Defensa
+
+En **Comuna → Gobierno** abre **Comisariado de Defensa**. Consulta los frentes, la preparación de tus escuadras, los encargos de Intendencia, los refugios y los historiales. También puedes ejecutar `comuna defensa`. [Guía, diferencias entre DF y la simulación y pruebas](documentacion/defensa.md).
 
 ## Tribunal Popular y Comisión de Control Obrero
 
@@ -8,7 +12,7 @@ Tras la independencia y la constitución, abre **Gobierno** en el libro de actas
 
 ## Instalar y empezar
 
-1. Usa el instalador de la versión 0.16.0 o extrae el ZIP en una carpeta temporal y copia solo `comuna_del_granito` dentro de `mods`. Para instalar Urist, sigue la [guía del paquete conjunto](https://github.com/desmo13/la-comuna-del-granito/blob/v0.16.0/INSTALACION.md). Si usas **Code → Download ZIP** de GitHub, abre la carpeta del repositorio extraído y copia la subcarpeta `comuna_del_granito` dentro de `mods`. El archivo debe quedar en `Dwarf Fortress\mods\comuna_del_granito\info.txt`.
+1. Usa el instalador de la versión 0.18.0 o extrae el ZIP en una carpeta temporal y copia solo `comuna_del_granito` dentro de `mods`. Para instalar Urist, sigue la [guía del paquete conjunto](https://github.com/desmo13/la-comuna-del-granito/blob/v0.18.0/INSTALACION.md). Si usas **Code → Download ZIP** de GitHub, abre la carpeta del repositorio extraído y copia la subcarpeta `comuna_del_granito` dentro de `mods`. El archivo debe quedar en `Dwarf Fortress\mods\comuna_del_granito\info.txt`.
 2. Al crear un **mundo nuevo**, abre **Mods**, activa **La Comuna del Granito** y colócalo después de los módulos del juego base. Embarca con una civilización enana.
 3. En el mapa de la fortaleza, pulsa **Comuna** para abrir el libro de actas. Los botones admiten clic y teclado. Para mover u ocultar la barra, abre `gui/overlay` en DFHack y busca `comuna-secretaria.barra`. Si la barra coincide con los avisos de `gui/notify`, se apartará mientras estén visibles y después volverá a la posición elegida. Los mensajes emergentes del juego tienen prioridad sobre la barra y sus atajos.
 
@@ -152,7 +156,7 @@ El censo lee los valores personales de Dwarf Fortress y completa los que falten 
 
 Los perfiles se guardan por fortaleza y acompañan al ciudadano si se ausenta y regresa. Los menores entran en el censo al alcanzar la edad adulta.
 
-Para usar todas las funciones de la versión 0.16.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
+Para usar todas las funciones de la versión 0.18.0 crea un mundo nuevo. La carpeta `mods` contiene la versión disponible para generar mundos. Una campaña anterior puede seguir usando su copia de `data/installed_mods`. La actualización deja intactas esas copias y las partidas guardadas.
 
 ## Secretaría del partido
 
@@ -222,7 +226,7 @@ Selecciona una cocina o un destilador terminado y pulsa **Reservas** o **Ctrl + 
 - **Destilador.** El vino enano de casco regordete, la cerveza enana de trigo cavernario y la hidromiel tienen contadores separados. Si pides mantener 50 de vino, la cerveza almacenada no cubre esa reserva. Las opciones genéricas **Bebida de plantas** y **Bebida de fruta** toman como referencia toda la bebida disponible.
 - **Cambiar o parar.** Vuelve a abrir la receta para cambiar su mínimo. Introduce **0** para desactivarla. Una tanda que ya haya comenzado puede terminar. Puedes seguir dando trabajos manuales y consultar las órdenes de reserva en el gestor habitual.
 
-El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.16.0 activa.
+El juego revisa las condiciones cada día y encarga una tanda por orden cuando hay ingredientes y se está por debajo del mínimo. Para elaborar bebidas hace falta además un barril o una vasija de almacenamiento vacíos. Ten un secretario que pueda validar las órdenes y un enano disponible para trabajar en el taller. Para probar todas las recetas, crea un mundo con la versión 0.18.0 activa.
 
 ## Equipar a la milicia
 

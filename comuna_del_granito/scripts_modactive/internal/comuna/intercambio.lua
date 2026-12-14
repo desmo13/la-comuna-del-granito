@@ -20,12 +20,13 @@ function balance(s,stock)
         if r.present and not r.citizen and (d.reception or r.protected) then settlers=settlers+1 end
     end
     local reserve=(s.science.done.raciones and 3 or 2)*stock.pop+settlers
+    local extra=s.defense and reqscript('internal/comuna/intendencia').reserves(s.defense) or {}
     local base={food=reserve,drink=reserve,cloth=stock.pop//3,thread=stock.pop//5,
         wood=5,metal=5,stone=5,leather=2,ore=5,fuel=3,containers=2,craft=0}
     for _,g in ipairs(goods) do
         local k=g[1]
         local level=priority(plan,g[3])
-        local safe=base[k]+(k=='craft' and 0 or level*2)
+        local safe=base[k]+(extra[k] or 0)+(k=='craft' and 0 or level*2)
         if k=='wood' then safe=safe+priority(plan,'industria') end
         if k=='food' or k=='drink' then
             if stock[k..'Low'] then safe=math.max(safe,stock[k]+stock.pop) end

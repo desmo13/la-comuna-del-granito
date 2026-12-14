@@ -135,4 +135,8 @@ battle.outcome=-1
 assert(not obs.victory(battle,11,22,{}))
 battle.outcome=0
 assert(not obs.victory(battle,11,22,{}))
+battle.defender_hf={104}
+battle.defender_squad_sites={11}
+battle.defender_civ={}
+assert(obs.victory(battle,11,22,{[104]={id=4}},true)[1].id==4)
 print('OK: nacimiento, llegada, muerte confirmada, ausente vivo y victoria vinculada a la fortaleza.')

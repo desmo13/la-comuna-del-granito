@@ -100,13 +100,13 @@ internal sealed class Ventana:Form {
     Ventana() {
         SuspendLayout();
         AutoScaleDimensions=new SizeF(96,96);
-        Text=Titulo+"  ·  Instalador 0.16.0";BackColor=Fondo;ForeColor=Marfil;Font=Tipo(9.5f);
+        Text=Titulo+"  ·  Instalador 0.18.0";BackColor=Fondo;ForeColor=Marfil;Font=Tipo(9.5f);
         StartPosition=FormStartPosition.CenterScreen;AutoScaleMode=AutoScaleMode.Dpi;AutoScroll=true;
         ClientSize=new Size(990,720);MinimumSize=new Size(700,500);
         MaximizeBox=false;FormBorderStyle=FormBorderStyle.FixedSingle;
         var marca=Icon.ExtractAssociatedIcon(Application.ExecutablePath);if(marca!=null)Icon=marca;
         var side=new Forja();Poner(this,side,0,0,256,720);
-        Texto(side,"EDICIÓN   /   0.16.0",23,20,218,25,9,Oro,true);
+        Texto(side,"EDICIÓN   /   0.18.0",23,20,218,25,9,Oro,true);
         Texto(side,"La Comuna\ndel Granito",19,49,234,98,24,Marfil,true);
         Texto(side,"Urist Habla Español",23,404,226,32,14,Marfil,true);
         Texto(side,"NUXX-G   ·   v1.1.1",24,439,210,23,9,Oro,true);
@@ -132,7 +132,7 @@ internal sealed class Ventana:Form {
         explicacion.ForeColor=Gris;Poner(this,explicacion,286,207,670,42);
         opciones.BackColor=PanelF;Poner(this,opciones,285,256,674,288);
         Texto(opciones,"COMPONENTES",16,10,430,21,9,Oro,true);
-        Opcion("comuna","La Comuna del Granito  ·  0.16.0","La campaña en castellano requiere DFHack 53.17. Se instala en la carpeta mods.",16,34);
+        Opcion("comuna","La Comuna del Granito  ·  0.18.0","La campaña en castellano requiere DFHack 53.17. Se instala en la carpeta mods.",16,34);
         Opcion("urist","Urist Habla Español  ·  1.1.1","Diccionario de dfint y NUXX-G, módulo de traducción, fuente y caracteres CP850.",345,34);
         Opcion("extra","Nombres de objetos y criaturas","Complemento independiente de nombres de criaturas, plantas y materiales para mundos nuevos. Evita duplicarlo con Workshop.",16,65);
         Opcion("cargador","Cargador compartido dfhooks","Urist requiere este cargador. Si ya existe, se conserva. No se retira si hay otros módulos.",345,65);
@@ -281,7 +281,7 @@ void Elegir() {
     }
     static string Ultima(string project) {
         using(var client=new WebClient()) {
-            client.Headers["User-Agent"]="ComunaGranito/0.16.0";
+            client.Headers["User-Agent"]="ComunaGranito/0.18.0";
             var data=client.DownloadString("https://api.github.com/repos/"+project+"/releases/latest");
             var obj=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(data);
             return ((string)obj["tag_name"]).TrimStart('v','V');
@@ -308,7 +308,7 @@ void Elegir() {
     }
     void Creditos() {
         try {
-            string dir=Path.Combine(Gestor.Base,"Licencias-0.16.0");
+            string dir=Path.Combine(Gestor.Base,"Licencias-0.18.0");
             using(var src=System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("Paquete.zip"))
             using(var zip=new System.IO.Compression.ZipArchive(src,System.IO.Compression.ZipArchiveMode.Read)) {
                 foreach(var e in zip.Entries) {

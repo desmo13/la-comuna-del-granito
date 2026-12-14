@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 0.18.0 · Ejército Popular y defensa civil
+
+- Comisariado de Defensa con cinco pestañas, cuatro insignias nuevas y accesos en Escuadras, Equipo, producción y mapa mundial.
+- Seguimiento de asedios anunciados por DF, fuerzas visibles y resultados identificables del historial. Las campañas políticas, los ultimátums, los aliados y los tratados corresponden a la simulación local. El combate nativo y los objetos del juego conservan sus estadísticas.
+- Milicia, profesionales, reservistas, enlaces, instrucción, altas y bajas con confirmación, hojas de servicio, medallas, funerales y homenajes.
+- Alerta civil compartida con DFHack, refugios, censo de vulnerables y desaparecidos, evaluación de pérdidas y encargos de reposición.
+- Movilización sujeta a la constitución. Reservas de exportación, prioridades del plan, carga sindical, reivindicaciones de facciones, Archivo y prensa.
+- Instalador conjunto y ZIP manual con Urist 1.1.1 y las licencias originales. Base de desarrollo 0.16.0. Se recomienda un mundo nuevo.
+- [Guía y pruebas realizadas](comuna_del_granito/documentacion/defensa.md#verificación). Las siete capturas de la 0.18.0 proceden de una partida de prueba real. Las campañas prolongadas y los asedios solapados se han comprobado por simulación.
+
 ## 0.16.0 · Justicia y control público
 
 - Tribunal Popular con jueces constitucionales, diligencias, documentos, declaraciones, defensa, recurso, suspensión y reinserción. Registro independiente de solo lectura para las causas nativas.

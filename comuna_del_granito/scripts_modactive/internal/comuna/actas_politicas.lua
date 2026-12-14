@@ -52,6 +52,11 @@ function sheet(v,name,back,ctx)
         local choices={{text=enc('Consultar historial personal'),on_select=function()
             reqscript('internal/comuna/hemeroteca').timeline(ctx,back,{name=name,id=v.id,hf=v.unit.hist_figure_id})
         end},{text='Volver',on_select=back}}
+        if ctx.defense and ctx.state.defense and ctx.state.defense.records[tostring(v.id)] then
+            table.insert(choices,1,{text=enc('Historial militar'),on_select=function()
+                ctx.defense(5,function() sheet(v,name,back,ctx) end,v.id)
+            end})
+        end
         if ctx.justice and ctx.state.charter then
             table.insert(choices,1,{text=enc('Consultar expedientes judiciales'),on_select=function()
                 ctx.justice(1,function() sheet(v,name,back,ctx) end,v.id)

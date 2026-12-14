@@ -2,11 +2,23 @@
 
 Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigir una colonia del reino a organizar una imprenta, elegir la secretaría del partido y someter la independencia a votación. La milicia puede equiparse con fusiles de cerrojo fabricados en su propio arsenal.
 
-## 0.16.0 · Tribunal Popular y Comisión de Control Obrero
+## 0.18.0 · Comisariado de Defensa
 
-[Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.16.0/Instalar-La-Comuna-0.16.0.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.16.0/La-Comuna-del-Granito-0.16.0.zip) · [Guía de instalación y restauración](INSTALACION.md)
+[Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.18.0/Instalar-La-Comuna-0.18.0.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.18.0/La-Comuna-del-Granito-0.18.0.zip) · [Guía de instalación y restauración](INSTALACION.md)
 
 El instalador permite elegir la campaña, **Urist Habla Español 1.1.1**, el corrector, los nombres y los complementos. Incluye la fuente CP850 y protege el cargador compartido. La Comuna requiere DFHack 53.17. Urist funciona también por separado. La distribución es gratuita y sin explotación comercial.
+
+Abre **Comuna → Gobierno → Comisariado de Defensa** o ejecuta `comuna defensa`. Consulta la preparación de tus escuadras, organiza refugios y revisa los suministros. Tras la independencia podrás afrontar ultimátums y negociar la paz. Las campañas diplomáticas se simulan en el mod. Los asedios, las heridas y el combate del mapa siguen a cargo de Dwarf Fortress.
+
+[Guía de Defensa y comprobaciones](comuna_del_granito/documentacion/defensa.md) · [Informe de la corona](pruebas/capturas/frentes-0.18.0.png) · [Intendencia](pruebas/capturas/intendencia-0.18.0.png) · [Capote](pruebas/capturas/capote-0.18.0.png) · [Refugios](pruebas/capturas/refugios-0.18.0.png) · [Hoja de servicios](pruebas/capturas/veteranos-0.18.0.png)
+
+![Comisariado de Defensa en Dwarf Fortress](pruebas/capturas/defensa-0.18.0.png)
+
+![Plantilla en una escuadra de prueba](pruebas/capturas/escuadras-0.18.0.png)
+
+Capturas reales de una copia aislada sin Urist. La escuadra se creó con DFHack para la prueba. Para jugar la campaña completa, crea un mundo nuevo. La base de esta entrega es la 0.16.0.
+
+## 0.16.0 · Tribunal Popular y Comisión de Control Obrero
 
 Tras aprobar la constitución, abre **Comuna → Gobierno → Tribunal Popular**. Puedes elegir o nombrar jueces, investigar privilegios, presentar pruebas, recurrir condenas y gestionar la administración. En Control, audita el plan y publica informes. Las crisis dependen de la confianza, las vacantes, la concentración de poder y las organizaciones de la fortaleza.
 
@@ -69,10 +81,10 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Empezar una campaña con la 0.16.0
+## Empezar una campaña con la 0.18.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Abre el [instalador o el ZIP manual de la 0.16.0](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.16.0). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
+2. Abre el [instalador o el ZIP manual de la 0.18.0](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.18.0). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Congreso** en la imprenta, convoca el pleno anual y elige una candidatura.

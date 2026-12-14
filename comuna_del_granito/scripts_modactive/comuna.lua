@@ -94,6 +94,10 @@ local function updateCalendar()
         stock=stock or economy.stocks()
         chronicler.observe(state,book,day,stock)
     end
+    if df.global.plotinfo and df.global.plotinfo.invasions and (not state.defense or state.defense.last~=day) then
+        reqscript('internal/comuna/defensa_df').daily(context(),roll,stock)
+        save()
+    end
     academy.daily(roll,stock)
     if board and board.d.last~=day then
         groups.organize(state,roll,day)
@@ -271,6 +275,7 @@ end
 
 context=function()
     local ctx={state=state,book=book,day=dayNumber,save=save,voters=voters,choose=chooseCitizen,announce=announce,scan=function() foreign.scan() end}
+    function ctx.defense(tab,back,id) reqscript('internal/comuna/defensa').open(ctx,tab,back,id) end
     function ctx.audit() return planner.audit() end
     function ctx.justice(tab,back,id)
         if not state.charter or state.regime~='commune' then
@@ -364,6 +369,7 @@ local function assembly()
         end
         add('Comisión Estatal de Planificación',function() planner.open(assembly) end)
     end
+    add('Comisariado de Defensa',function() context().defense(1,assembly) end)
     add('Comisariado de Asuntos Exteriores',function() foreign.open(1,assembly) end)
     add('Comercio exterior y caravanas',function() foreign.open(2,assembly) end)
     add('Acogida y ciudadanía',function() foreign.open(3,assembly) end)
@@ -414,7 +420,11 @@ if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
 local offices={exterior=1,comercio=2,acogida=3}
 local benches={tribunal=1,justicia=2,control=3,administracion=4,crisis=5}
-if benches[(...)] then
+local military={defensa=1,escuadras=2,intendencia=3,refugios=4,veteranos=5}
+if military[(...)] then
+    updateCalendar()
+    context().defense(military[(...)],assembly)
+elseif benches[(...)] then
     updateCalendar()
     context().justice(benches[(...)],assembly)
 elseif offices[(...)] then

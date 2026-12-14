@@ -13,7 +13,8 @@ local categories={
     {'Ciencia y planificación',{plan=true,ciencia=true}},
     {'Justicia y control público',{justicia=true,control=true,crisis_politica=true}},
     {'Crisis de abastecimiento',{crisis=true,recuperacion=true,material=true}},
-    {'Población y defensa',{vida=true,llegada=true,victoria=true}},
+    {'Defensa y campañas',{servicio=true,asedio=true,campana=true,victoria=true,derrota=true}},
+    {'Población',{vida=true,llegada=true}},
 }
 local function openEvent(ctx,e,leave)
     local choices={}

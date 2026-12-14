@@ -62,7 +62,7 @@ function attach(state,dayNumber,save,assess,announce,managed,shortages)
         model.sample(p,log,day,stock)
         local previous=log.status or {}
         log.status=orders.dispatch(p,log,day,stock,reactions,managed and managed(),state.charter and state.charter.laws,state.science and state.science.done,
-            state.justice and state.justice.delay and day%2==1)
+            state.justice and state.justice.delay and day%2==1,state.defense)
         if shortages then shortages(day,p,previous,log.status) end
         flush()
     end

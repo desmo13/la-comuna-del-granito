@@ -324,3 +324,59 @@ draw.arc((11,6,26,21),180,290,paper)
 stroke([(15,13),(18,16),(23,11)],cyan,2)
 stroke([(16,13),(18,15),(22,11)],paper)
 save('control')
+
+# Defensa civil. Baluarte de granito y estandarte del Comisariado.
+badge()
+rect(14,3,15,16,light,dark)
+poly([(16,3),(25,4),(22,7),(25,10),(16,9)],red,maroon)
+rect(17,4,19,6,light)
+rect(7,14,24,21,grey,dark)
+for x in (7,18):
+    rect(x,10,x+6,21,steel,dark)
+    rect(x+2,10,x+4,11,blue)
+    rect(x+3,14,x+4,17,iron)
+    stroke([(x+1,19),(x+5,19)],grey)
+rect(14,17,17,21,maroon,dark)
+stroke([(7,22),(24,22)],light)
+save('defensa')
+
+# Capote de paño, cuello vuelto, cinturón y doble botonadura.
+canvas()
+poly([(11,3),(20,3),(27,7),(30,21),(25,23),(23,16),(25,28),(6,28),(8,16),(6,23),(1,21),(4,7)],ruby,dark)
+poly([(9,7),(15,12),(15,26),(8,26)],red)
+poly([(11,3),(21,3),(16,12)],iron,dark)
+for x in (10,20):
+    stroke([(x,4),(16,12)],light,2)
+    rect(x+1,16,x+2,25,maroon)
+for y in (12,15,21,24):
+    for x in (13,18): rect(x,y,x+1,y+1,light)
+rect(8,17,23,19,brown,dark)
+rect(14,17,17,19,wood,light)
+save('capote')
+
+# Cuero remachado sobre un forro de paño.
+canvas()
+poly([(7,3),(12,3),(14,7),(18,7),(20,3),(25,3),(24,11),(27,15),(24,27),(16,30),(7,27),(5,15),(8,11)],wood,dark)
+poly([(7,14),(15,17),(15,27),(8,25)],brown)
+stroke([(8,5),(11,5),(15,10),(18,10),(21,5),(24,5)],light)
+for y in (13,18,23):
+    stroke([(7,y),(16,y+3),(25,y)],dark,2)
+    for x in (9,21): rect(x,y,x+1,y+1,gold)
+poly([(16,12),(20,16),(16,21),(12,16)],red,light)
+save('coraza')
+
+# Mochila de marcha y manta enrollada.
+canvas()
+rect(5,7,26,28,wood,dark)
+rect(2,15,6,25,brown,dark)
+rect(25,15,29,25,brown,dark)
+rect(8,12,23,18,oak,brown)
+rect(8,19,23,26,brown,dark)
+rect(3,3,28,11,teal,dark)
+rect(4,4,27,6,cyan)
+draw.ellipse((22,3,29,11),blue,dark)
+draw.ellipse((24,5,27,9),teal,cyan)
+for x in (9,19):
+    rect(x,3,x+2,27,ruby,maroon)
+    rect(x-1,15,x+3,18,brown,light)
+save('mochila')

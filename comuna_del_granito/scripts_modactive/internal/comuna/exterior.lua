@@ -10,7 +10,7 @@ function country(d,p) return p.parent and d.partners[p.parent] or p end
 function blocked(d,p,day)
     if not p then return true end
     local c=country(d,p)
-    return not c or not p.live or not c.live or c.war or c.embargo or p.embargo
+    return not c or not p.live or not c.live or c.war or c.front or c.embargo or p.embargo
         or (c.freeze or 0)>day or (p.freeze or 0)>day
 end
 function agreement(d,p,key,day)
@@ -103,6 +103,7 @@ function decide(s,id,yes,day,emit)
     local p=d.partners[c.partner]
     local body
     if c.kind=='corona' then
+        d.rejectedCrown=not yes
         if yes then
             d.concession=day+84
             body='Se reserva la mitad de cada expedición automática durante 84 días como concesión a la corona.'

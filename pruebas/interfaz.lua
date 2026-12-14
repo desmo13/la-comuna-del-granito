@@ -29,7 +29,7 @@ local env=setmetatable({
                 assert(file=='mod/graphics/images/'..(w==32 and 'mapa_' or '')..'instituciones.png')
                 loads=loads+1
                 local handles={}
-                for i=1,736*32//w//h do handles[i]=i end
+                for i=1,864*32//w//h do handles[i]=i end
                 return handles
             end,
             getTexposByHandle=identity,
@@ -41,12 +41,12 @@ load('internal/comuna/tablero')
 modules['internal/comuna/tablero']=env
 load('internal/comuna/graficos')
 modules['internal/comuna/graficos']=env
-assert(env.icon('memoria')==1 and env.icon('tribunal')==5 and env.icon('control')==23)
+assert(env.icon('memoria')==1 and env.icon('tribunal')==5 and env.icon('control')==23 and env.icon('defensa')==24 and env.icon('mochila')==27)
 local t=env.heading('comision','Primero\nSegundo')
-assert(t[1].tile==5 and t[6].tile==97 and t[9].tile==100 and t[10]=='  Segundo')
-assert(env.icon('leyes')==6 and env.icon('bienestar')==7 and env.heading('textil','Tela')[9].tile==124)
-assert(env.icon('academia')==9 and env.heading('rama_gestion','Censo')[9].tile==152)
-assert(env.icon('archivo')==4 and env.icon('prensa')==16 and env.heading('congreso','Pleno')[9].tile==160)
+assert(t[1].tile==5 and t[6].tile==113 and t[9].tile==116 and t[10]=='  Segundo')
+assert(env.icon('leyes')==6 and env.icon('bienestar')==7 and env.heading('textil','Tela')[9].tile==140)
+assert(env.icon('academia')==9 and env.heading('rama_gestion','Censo')[9].tile==168)
+assert(env.icon('archivo')==4 and env.icon('prensa')==16 and env.heading('congreso','Pleno')[9].tile==176)
 assert(env.icon('exterior')==18 and env.icon('comercio')==19 and env.icon('acogida')==20)
 assert(loads==2)
 graphics=false
@@ -70,7 +70,7 @@ for name,widget in pairs(overlays) do
         end})
     end
 end
-for _,name in ipairs({'actas','secretario','politica','memoria','reservas','fundicion','sindicatos','textil','leyes','bienestar','academia','archivo','prensa','congreso','facciones','exterior','comercio','acogida','tribunal','control','administracion'}) do assert(opened[name]) end
+for _,name in ipairs({'actas','secretario','politica','memoria','reservas','fundicion','sindicatos','textil','leyes','bienestar','academia','archivo','prensa','congreso','facciones','exterior','comercio','acogida','tribunal','control','administracion','defensa','refugios','intendencia'}) do assert(opened[name]) end
 assert(not overlays.sala.attrs.visible() and not overlays.imprenta.attrs.visible())
 zone={type=87,location_id=-1}
 building={getType=function() return 1 end,getCustomType=function() return 2 end}

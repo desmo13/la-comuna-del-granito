@@ -8,11 +8,13 @@ local function contains(vector,id)
     for _,value in ipairs(vector) do if value==id then return true end end
 end
 -- Una victoria de la civilización matriz en otra región no es una victoria local.
-function victory(e,site,group,figures)
+function victory(e,site,group,figures,loser)
     local side
     if e.outcome==df.battle_outcome_type.ATTACKER_WON then side='attacker'
     elseif e.outcome==df.battle_outcome_type.DEFENDER_WON then side='defender'
     else return end
+    if loser then side=side=='attacker' and 'defender' or 'attacker' end
+    if not e[side..'_hf'] then return end
     local involved=contains(e[side..'_squad_sites'],site) or contains(e[side..'_civ'],group)
     local people={}
     for _,hf in ipairs(e[side..'_hf']) do
@@ -20,7 +22,7 @@ function victory(e,site,group,figures)
     end
     if involved or #people>0 then return people end
 end
-local function battles(t,b,day,figures)
+local function battles(t,b,day,figures,state)
     local all=df.global.world.history.event_collections.all
     local function inspect(e)
         if not df.history_event_collection_battlest:is_instance(e) then return end
@@ -30,9 +32,16 @@ local function battles(t,b,day,figures)
         local when=e.end_year*336+e.end_seconds//1200
         if when<t.since or when>day then return end
         local people=victory(e,df.global.plotinfo.site_id,df.global.plotinfo.group_id,figures)
+        local won=people~=nil
+        if not people and state.defense then people=victory(e,df.global.plotinfo.site_id,df.global.plotinfo.group_id,figures,true) end
         if people then
+            if state.defense then reqscript('internal/comuna/ejercito').battle(state,when,e.id,people,won) end
             local name=dfhack.df2utf(dfhack.translation.translateName(e.name))
             if name=='' then name='Batalla '..e.id end
+            if not won then
+                history.add(b,when,'derrota','Derrota · '..name,'El registro de DF identifica al bando derrotado. Batalla '..e.id..'.',people)
+                return
+            end
             history.add(b,when,'victoria','Victoria · '..name,
                 'El registro militar sitúa a fuerzas de la fortaleza en el bando vencedor. Batalla '..e.id..'.',people)
         end
@@ -101,7 +110,7 @@ function observe(state,b,day,stock)
         history.add(b,born,'vida','Nacimientos en la fortaleza',#names>0 and
             'Recién nacidos en el censo del día: '..table.concat(names,', ')..'.' or 'Se ha anunciado un nacimiento entre la ciudadanía.',babies)
     end
-    battles(t,b,day,figures)
+    battles(t,b,day,figures,state)
     t.report=#reports>0 and reports[#reports-1].id or t.report or -1
     t.people,t.day=now,day
     state.observation=t

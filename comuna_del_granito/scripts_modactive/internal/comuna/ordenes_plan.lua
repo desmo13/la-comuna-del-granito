@@ -70,7 +70,7 @@ function spec(key,stock,shops,reactions)
     return order
 end
 -- A igualdad de prioridad, atiende primero el sector más rezagado.
-function dispatch(plan,log,day,stock,reactions,managed,laws,tech,delayed)
+function dispatch(plan,log,day,stock,reactions,managed,laws,tech,delayed,defense)
     tech=tech or {}
     laws=laws or {}
     local emergency=laws.reparto and (stock.foodLow or stock.drinkLow)
@@ -81,15 +81,17 @@ function dispatch(plan,log,day,stock,reactions,managed,laws,tech,delayed)
         if not s.manual and g.auto and g.target>0 then
             local n=model.total(log,s.key,y)
             local target=model.milestone(g.target,y)
+            local priority=defense and reqscript('internal/comuna/intendencia').plan(s.key,defense,day) or 0
             local relief=tech.raciones and ((s.key=='campo' and stock.food<stock.pop)
                 or (s.key=='bebidas' and stock.drink<stock.pop))
             if s.key=='milicia' and laws.servicio then status[s.key]='Servicio voluntario · encargos manuales'
             elseif emergency and s.key~='campo' and s.key~='bebidas' and s.key~='sanidad' then
                 status[s.key]='Turno aplazado por escasez de alimentos o bebidas'
+            elseif priority<0 and n<target then status[s.key]='Turno civil aplazado por movilización económica'
             elseif delayed and s.key~='campo' and s.key~='bebidas' and s.key~='sanidad' and n<target then
                 status[s.key]='Turno aplazado por sobrecarga administrativa'
             elseif n<target or relief then
-                table.insert(waiting,{key=s.key,priority=relief and 4 or g.priority,rate=model.percent(n,target),relief=relief})
+                table.insert(waiting,{key=s.key,priority=relief and 7 or math.max(g.priority,priority),rate=model.percent(n,target),relief=relief})
             else status[s.key]='Hito anual cubierto' end
         end
     end

@@ -109,11 +109,11 @@ function supplyReport(b,day,number,sectors,previous,current)
     end
     return changed
 end
-local conflict={justicia=true,control=true,crisis_politica=true,material=true,crisis=true,huelga=true,accidente=true,demanda=true}
+local conflict={asedio=true,campana=true,derrota=true,justicia=true,control=true,crisis_politica=true,material=true,crisis=true,huelga=true,accidente=true,demanda=true}
 local interests={
-    consejos={huelga=5,demanda=5,congreso=3},central={comercio=4,plan=5,ciencia=4,gobierno=4},
+    consejos={huelga=5,demanda=5,congreso=3},central={asedio=6,campana=5,servicio=4,comercio=4,plan=5,ciencia=4,gobierno=4},
     anarquia={control=5,crisis_politica=5,huelga=5,accidente=5,crisis=4},reforma={justicia=5,control=4,acogida=4,ley=5,eleccion=4,demanda=2},
-    corona={diplomacia=5,gobierno=5,victoria=5,eleccion=4},apolitico={vida=5,crisis=5,llegada=4},
+    corona={campana=7,derrota=5,diplomacia=5,gobierno=5,victoria=5,eleccion=4},apolitico={vida=5,crisis=5,llegada=4},
 }
 local opinion={
     consejos='Que los talleres tengan voz en la próxima decisión.',

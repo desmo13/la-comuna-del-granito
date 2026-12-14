@@ -139,6 +139,10 @@ function attach(state,dayNumber,save,announce)
             book.records[id]=rec
             local k,p=member(v,rec,day,reactions)
             if k then
+                local d=state.defense
+                if d and d.economy and (k=='metal' or k=='industria' or k=='transporte' or k=='sanidad') then
+                    p.support=math.max(0,p.support-math.min(18,3+d.burden//5))
+                end
                 table.insert(members[k],p)
                 if p.injured then announce(model.names[k]..' · Posible accidente laboral','accidente',k,nil,v) end
             end

@@ -47,6 +47,12 @@ function organize(state,roll,day)
         g.support=g.support//#g.members
         local program=programs[k]
         if g.need>0 and not law.active(state,'reparto') then g.demand='reparto' end
+        local d=state.defense
+        if not g.demand and d and d.general and (k=='anarquia' or k=='reforma') and not law.active(state,'servicio') then
+            g.demand='servicio'
+        elseif not g.demand and d and d.economy and k=='consejos' and not law.active(state,'jornada') then
+            g.demand='jornada'
+        end
         for _,id in ipairs(program.laws) do
             if not g.demand and not law.active(state,id) then g.demand=id end
         end

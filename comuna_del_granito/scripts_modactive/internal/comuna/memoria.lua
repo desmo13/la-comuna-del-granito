@@ -23,6 +23,13 @@ local function archive(state, save)
             dirty = true
         end
     end
+    for _,r in pairs(state.defense and state.defense.records or {}) do
+        if r.medal or r.funeral then
+            remember(r.hf)
+            local p=data.leaders[tostring(r.hf)]
+            if p then p.service=r.funeral and 'funeral civil' or 'veterano' end
+        end
+    end
     for _,record in ipairs(state.science and state.science.history or {}) do
         for _,author in ipairs(record.authors) do
             remember(author.hf)
@@ -207,7 +214,7 @@ function open(state,save,leave,selected,ctx,hf)
     for _,leader in pairs(data.leaders) do
         local fig = df.historical_figure.find(leader.id)
         if fig then
-            local status = a and a.histfig == fig.id and 'titular actual' or leader.scientist and 'investigación' or 'antiguo titular'
+            local status = a and a.histfig == fig.id and 'titular actual' or leader.service or leader.scientist and 'investigación' or 'antiguo titular'
             table.insert(choices,row(figureName(fig) .. '  (' .. status .. ')',function() portrait(data,leader,save,refresh,office,ctx) end))
         end
     end

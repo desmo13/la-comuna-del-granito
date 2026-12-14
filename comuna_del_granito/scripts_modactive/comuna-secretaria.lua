@@ -8,6 +8,9 @@ local guidm=require('gui.dwarfmode')
 local enc=dfhack.utf2df
 
 local actions={
+    defensa={'W','Defensa'},
+    refugios={'Z','Refugios'},
+    intendencia={'N','Intendencia'},
     tribunal={'T','Tribunal'},
     control={'A','Control'},
     administracion={'Q','Administración'},
@@ -150,9 +153,9 @@ SecretariaOverlay=defclass(SecretariaOverlay,overlay.OverlayWidget)
 SecretariaOverlay.ATTRS{
     desc=enc('Secretaría del partido, reservas y leyes.'),
     viewscreens={'dwarfmode/Info/WORK_ORDERS/Default','dwarfmode/Info/ADMINISTRATORS'},
-    default_enabled=true,default_pos={x=2,y=-5},frame={w=132,h=4},
+    default_enabled=true,default_pos={x=2,y=-5},frame={w=158,h=4},
 }
-function SecretariaOverlay:init() buttons(self,{'secretario','reservas','leyes','comercio','control','administracion'}) end
+function SecretariaOverlay:init() buttons(self,{'secretario','reservas','leyes','comercio','control','administracion','intendencia'}) end
 
 PoblacionOverlay=defclass(PoblacionOverlay,overlay.OverlayWidget)
 PoblacionOverlay.ATTRS{
@@ -254,6 +257,20 @@ function ComercioOverlay:onRenderFrame()
     if mod.foreign then mod.foreign.observe() end
 end
 
-OVERLAY_WIDGETS={justicia=JusticiaOverlay,comercio=ComercioOverlay,barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
+DefensaOverlay=defclass(DefensaOverlay,overlay.OverlayWidget)
+DefensaOverlay.ATTRS{
+    desc=enc('Comisariado de Defensa, alerta civil y suministros.'),
+    viewscreens={'dwarfmode/Squads/Default','dwarfmode/Squads/Equipment/Default','dwarfmode/Squads/Schedule'},
+    default_enabled=true,default_pos={x=2,y=-6},frame={w=68,h=4},
+}
+function DefensaOverlay:init() buttons(self,{'defensa','refugios','intendencia'}) end
+FronterasOverlay=defclass(FronterasOverlay,overlay.OverlayWidget)
+FronterasOverlay.ATTRS{
+    desc=enc('Frentes y relaciones internacionales.'),
+    viewscreens={'world/NORMAL','world/CIVILIZATIONS','world/MISSIONS_LIST'},
+    default_enabled=true,default_pos={x=2,y=-6},frame={w=46,h=4},
+}
+function FronterasOverlay:init() buttons(self,{'defensa','exterior'}) end
+OVERLAY_WIDGETS={defensa=DefensaOverlay,fronteras=FronterasOverlay,justicia=JusticiaOverlay,comercio=ComercioOverlay,barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
     sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay,fundicion=FundicionOverlay,textil=TextilOverlay}
 if not dfhack_flags.module then dfhack.run_script('comuna','secretario') end

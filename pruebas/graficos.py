@@ -36,6 +36,9 @@ for index, building in enumerate(("COMUNA_IMPRENTA", "COMUNA_ARSENAL")):
     for stage in range(2):
         for dy in range(2):
             assert stages[building, stage, 0, dy] == (index*2 + stage, dy)
+for stage in range(2):
+    for dy in range(2):
+        assert stages['COMUNA_SOCORRO',stage,0,dy] == (5+stage,dy)
 assert "[TOOL_GRAPHICS:COMUNA_TALLERES:4:1:ITEM_TOOL_COMUNA_HOJA]" in refs
 assert pages['COMUNA_MILICIA'] == (3,1)
 for token,x in [('WEAPON_GRAPHICS_DEFAULT',0),('WEAPON_GRAPHICS_MATERIAL',0),
@@ -48,3 +51,36 @@ with Image.open(graphics/'images/milicia.png') as sheet:
 with Image.open(graphics/'images/instituciones.png') as atlas:
     assert atlas.size == (864,32)
 print("OK: dimensiones, arte editable, fases, coordenadas y páginas de instituciones.")
+
+# El atlas de criaturas se utiliza tanto en DF como en el catálogo de la Comuna.
+import importlib.util
+spec = importlib.util.spec_from_file_location('fronteras',root/'arte/fronteras.py')
+fronteras = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fronteras)
+objects = mod/'objects'
+creatures = (objects/'creature_comuna_fronteras.txt').read_text('ascii')
+entities = (objects/'entity_comuna_fronteras.txt').read_text('ascii')
+refs = (graphics/'graphics_comuna_fronteras.txt').read_text('ascii')
+sheet = (graphics/'tile_page_comuna_fronteras.txt').read_text('ascii')
+assert '[PAGE_DIM_PIXELS:288:32]' in sheet
+def codes(text,kind):
+    return re.findall(r'\['+kind+r':(CG19_\w+)\]',text)
+all_ids=['CG19_'+row[0] for row in fronteras.PEOPLE]
+assert len(set(all_ids))==9 and codes(creatures,'CREATURE')==codes(refs,'CREATURE_GRAPHICS')==all_ids
+assert codes(entities,'ENTITY')==codes(entities,'CREATURE')==all_ids[:5]
+assert '[SELECT_ENTITY:' not in entities and entities.count('[MAX_STARTING_CIV_NUMBER:1]')==5
+with Image.open(graphics/'images/fronteras.png') as atlas:
+    assert atlas.mode=='RGBA' and atlas.size==(288,32)
+    tiles=set()
+    for i,row in enumerate(fronteras.PEOPLE):
+        assert fronteras.creature(row) in creatures
+        if i<5: assert fronteras.polity(row,fronteras.POLITIES[i]) in entities
+        for kind in ('LIST_ICON','DEFAULT'):
+            assert f'[{kind}:CG19_FRONTERAS:{i}:0:AS_IS]' in refs
+        sprite=fronteras.sprite(row)
+        tile=Image.new('RGBA',(32,32))
+        tile.paste(sprite,((32-sprite.width)//2,32-sprite.height))
+        assert tile.tobytes()==atlas.crop((i*32,0,i*32+32,32)).tobytes()
+        tiles.add(tile.tobytes())
+    assert len(tiles)==9
+print('OK · Nueve criaturas, cinco pueblos, iconos, códigos aislados y atlas reproducible.')

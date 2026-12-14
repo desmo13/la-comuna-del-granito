@@ -1,6 +1,6 @@
 # Academia de Ciencias · Investigación v1
 
-La versión 0.13.0 concentra la investigación en **tres ramas y nueve tecnologías**. Crea un mundo nuevo con esta versión. Los registros de la Academia de la 0.12.0 tienen otra estructura y no se migran.
+La versión 0.19.0 incluye **cuatro ramas y doce tecnologías**. Crea un mundo nuevo con esta versión. Los registros de la Academia de la 0.12.0 tienen otra estructura y no se migran.
 
 ## Primer proyecto
 
@@ -16,7 +16,7 @@ La versión 0.13.0 concentra la investigación en **tres ramas y nueve tecnolog�
 
 Cada fila avanza de izquierda a derecha. Las tecnologías avanzadas pueden requerir proyectos de otras ramas. Al seleccionar un nodo aparecen sus requisitos y su efecto. La ficha da acceso directo a los requisitos pendientes.
 
-![Árbol con tres ramas. Reconstrucción de la interfaz](vista-arbol.png)
+![Árbol histórico de la 0.13.0. Reconstrucción anterior a la cuarta rama](vista-arbol.png)
 
 | Rama | Proyecto | Jornadas básicas | Muestra | Aplicación |
 |---|---|---:|---|---|
@@ -29,6 +29,9 @@ Cada fila avanza de izquierda a derecha. Las tecnologías avanzadas pueden reque
 | Administración y planificación | Censo de almacenes | 2 | 1 mesa | Reserva de cajones de transporte y puesto de contabilidad |
 | | Revisión del quinquenio | 5 | 2 cajones | Permite cambiar prioridades en un plan ya aprobado |
 | | Nivelación de cargas | 9 | 3 cofres | Los sectores más rezagados se adelantan en talleres compartidos. Requiere Piezas |
+| Defensa y logística militar | Intendencia de campaña | 3 | 2 cajones | Capotes y mochilas. Requiere Censo |
+| | Puestos de socorro | 5 | 2 cubos | Férulas y reposición en el puesto |
+| | Turnos de retaguardia | 8 | 2 cofres | Suplencias y reposición de mochilas. Requiere Piezas |
 
 **Cómo leer el progreso.** Un porcentaje mide el estudio. «Muestra» indica que el estudio ha terminado y falta producción. «Pausa» conserva las aportaciones y las muestras terminadas. Una orden ya emitida sigue en el gestor. Para reanudar, elige una prioridad. Los proyectos pausados siguen accesibles en el árbol y en su rama.
 
@@ -65,7 +68,7 @@ La agenda se actualiza a diario. El jugador decide qué investigar. **Prioridad 
 - La prioridad sectorial más alta con cuota aporta 20, 40 o 60. La escasez añade 60 a abastecimiento. La república centralizada añade 25 a industria, la comuna libertaria a abastecimiento y la parlamentaria a administración.
 - Cada demanda científica aporta 30 al proyecto solicitado, con 30 adicionales bajo la república de consejos, 20 con autonomía sindical y 40 por compromiso firmado. Si persiste el empate decide el identificador de catálogo.
 
-Los consejos con afiliados pueden solicitar un proyecto disponible cuando exista sede. Las urgencias tienen preferencia. Con un objetivo sectorial alto pueden pedirlo de inmediato. En otro caso esperan 14 días desde la elección. La petición tiene un plazo inicial de 28 días, admite negociación y requiere tres revisiones diarias de cumplimiento. El incumplimiento puede llevar a una huelga. Mineros, metalúrgicos, artesanos y milicia se interesan por industria. Agricultores y sanitarios por abastecimiento. Constructores y transportistas por administración.
+Los consejos con afiliados pueden solicitar un proyecto disponible cuando exista sede. Las urgencias tienen preferencia. Con un objetivo sectorial alto pueden pedirlo de inmediato. En otro caso esperan 14 días desde la elección. La petición tiene un plazo inicial de 28 días, admite negociación y requiere tres revisiones diarias de cumplimiento. El incumplimiento puede llevar a una huelga. Mineros, metalúrgicos y artesanos se interesan por industria. La milicia solicita proyectos de Defensa. En movilización, centralistas y consejistas respaldan esta rama al desempatar la cola. Agricultores y sanitarios por abastecimiento. Constructores y transportistas por administración.
 
 ## Ampliación
 

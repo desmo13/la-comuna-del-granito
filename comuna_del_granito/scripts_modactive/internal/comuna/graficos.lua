@@ -2,7 +2,7 @@
 --@ module=true
 local columns={memoria=0,comision=1,sindicatos=2,archivo=3,tribunal=4,leyes=5,bienestar=6,textil=7,
     academia=8,rama_metal=9,rama_campo=10,rama_sanidad=11,rama_vivienda=12,rama_ciencia=13,rama_gestion=14,prensa=15,congreso=16,
-    exterior=17,comercio=18,acogida=19,actas=20,reservas=21,control=22,defensa=23,capote=24,coraza=25,mochila=26}
+    exterior=17,comercio=18,acogida=19,actas=20,reservas=21,control=22,defensa=23,capote=24,coraza=25,mochila=26,rama_defensa=23,intendencia=25,socorro=6}
 local widthPixels=864
 
 -- Las páginas exclusivas de la interfaz no reciben identificadores de DF.

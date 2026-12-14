@@ -4,6 +4,7 @@ branches={
     {key='metal',name='Industria y metalurgia',skill='SMELT',label='Fundición'},
     {key='campo',name='Agricultura y abastecimiento',skill='PLANT',label='Agricultura'},
     {key='gestion',name='Administración y planificación',skill='ORGANIZATION',label='Organización'},
+    {key='defensa',name='Defensa y logística militar',skill='LEADERSHIP',label='Liderazgo'},
 }
 -- Tarea, producto, taller, nombre en castellano y recurso.
 recipes={
@@ -38,6 +39,9 @@ add(2,'raciones','Raciones por habitante','Raciones',8,'molino',1,'El plan repon
 add(3,'censo','Censo de almacenes','Censo',2,'mesa',1,'Reserva automática de cajones de transporte.','cajon')
 add(3,'revision','Revisión del quinquenio','Revisión',5,'cajon',2,'Permite cambiar prioridades con el plan en marcha.')
 add(3,'ritmo','Nivelación de cargas','Ritmo',9,'arcon',3,'Asigna antes los encargos con mayor retraso relativo.',nil,'series')
+add(4,'intendencia','Intendencia de campaña','Intendencia',3,'cajon',2,'Habilita el capote y la mochila de marcha.',nil,'censo')
+add(4,'socorro','Puestos de socorro','Socorro',5,'cubo',2,'Repone férulas según pacientes y reservas del puesto.')
+add(4,'relevo','Turnos de retaguardia','Relevos',8,'arcon',2,'Coordina relevos y repone mochilas de reserva.',nil,'series')
 -- Recetas de conjunto. El gestor produce las piezas mediante trabajos nativos.
 kits={
     series={name='Almacén de piezas',items={'cajon','arcon'}},
@@ -46,8 +50,8 @@ kits={
 }
 preferences={consejos='gestion',central='metal',anarquia='campo',reforma='gestion',corona='metal',apolitico='campo'}
 interests={minas='metal',metal='metal',campo='campo',industria='metal',vivienda='gestion',
-    transporte='gestion',sanidad='campo',milicia='metal'}
-local sectors={metal={'metal','minas','industria'},campo={'campo','bebidas'},gestion={'vivienda','sanidad'}}
+    transporte='gestion',sanidad='campo',milicia='defensa'}
+local sectors={defensa={'milicia'},metal={'metal','minas','industria'},campo={'campo','bebidas'},gestion={'vivienda','sanidad'}}
 local governments={central='metal',anarquia='campo',reforma='gestion'}
 -- Las urnas y los pactos desempatan las prioridades fijadas por el jugador.
 function agenda(state,roll,shortage)
@@ -58,6 +62,8 @@ function agenda(state,roll,shortage)
     local plan=state.planning and state.planning.active
     for _,v in ipairs(roll) do
         local k=preferences[v.profile.ideology]
+        local d=state.defense
+        if d and (d.general or d.economy) and (v.profile.ideology=='central' or v.profile.ideology=='consejos') then k='defensa' end
         if k and vote[k] then vote[k]=vote[k]+1 end
     end
     local result={urgent=shortage and laws.reparto or false,shortage=shortage,branches={},petitions={}}
@@ -86,7 +92,7 @@ function agenda(state,roll,shortage)
 end
 function backing(d,p)
     local a=d.agenda
-    if not a then return 0 end
+    if not a or not a.branches[p.branch] then return 0 end
     return a.branches[p.branch].score+(a.petitions[p.key] or 0)
 end
 function new()

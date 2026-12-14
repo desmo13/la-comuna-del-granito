@@ -13,12 +13,31 @@ function important(d)
     return next(d.native)~=nil or d.active and d.active.phase=='guerra' and
         (d.active.size>=10 or d.active.round>0)
 end
+difficulties={
+    {name='Diplomática',factor=0,wait=0,grace=0,pop=0},
+    {name='Cauta',factor=70,wait=252,grace=168,pop=35},
+    {name='Ordinaria',factor=100,wait=168,grace=84,pop=20},
+    {name='Exigente',factor=125,wait=112,grace=84,pop=20},
+}
+function difficulty(d) return difficulties[d.difficulty] or difficulties[3] end
+function configure(e,i)
+    if not difficulties[i] then return 'Nivel desconocido.' end
+    e.d.difficulty=i
+    e.log('campana','Dificultad · '..difficulty(e.d).name,'La decisión se aplica a nuevas campañas simuladas.')
+    return 'Dificultad actualizada para futuros frentes.'
+end
 local profiles={
+    EVIL={'Goblins',2,2,5,'Contingentes mixtos'},SKULKING={'Kobolds',1,3,2,'Compañías dispersas'},
+    CG19_ORCO={'Orcos del pedregal',2,3,5,'Clanes de temporada'},
+    CG19_RATA={'Rateros de la sal',4,2,4,'Casas mercantes'},
+    CG19_UMBRIO={'Enanos de la escoria',5,4,2,'Liga de fundidores'},
+    CG19_KOBOLD={'Kobolds de las postas',3,4,1,'Consejos de correos'},
+    CG19_SAURIO={'Saurios del estuario',2,4,3,'Ciudades fluviales'},
     MOUNTAIN={'Enanos',4,4,2,'Cuerpos regulares'},DARK_FORTRESS={'Goblins',2,2,5,'Contingentes mixtos'},
     FOREST={'Elfos',2,4,3,'Compañías pequeñas'},PLAINS={'Humanos',3,3,4,'Levas regionales'},
 }
 -- Una estimación logística para la campaña. Nunca altera atributos de criaturas.
-function profile(code,sites,seen)
+function profile(code,sites,seen,resources)
     local p=profiles[code] or {'Otra civilización',2,3,2}
     local economy=math.min(8,sites)
     local strength=p[2]+p[3]+math.min(5,p[4]+sites//3)+economy
@@ -34,6 +53,10 @@ function profile(code,sites,seen)
         x.weight=clamp(strength//2+seen.experience//2+seen.discipline//3+
             (seen.armored*5+seen.creatures*3)//seen.total,3,30)
     end
+    if resources then
+        x.resources=resources
+        x.weight=x.weight+math.min(4,resources.metals//4+resources.pack//2)
+    end
     return x
 end
 function pressure(d,p,a)
@@ -43,7 +66,8 @@ function pressure(d,p,a)
     local enmity=clamp((55-p.relation)//2,0,28)
     local past=math.min(12,(d.calls[p.key] or 0)*3)
     local score=clamp(x.pop//3+wealth+industry+enmity+past+(p.war and 16 or 0),0,100)
-    local size=clamp(2+score*(a.weight+a.volume)//80,2,math.max(2,x.pop//3))
+    local difficultyFactor=difficulty(d).factor
+    local size=clamp((2+score*(a.weight+a.volume)//80)*difficultyFactor//100,2,math.max(2,x.pop//3))
     return score,size,math.max(84,252-score*2)
 end
 local function start(e,p,a)
@@ -167,8 +191,9 @@ function review(e)
         return
     end
     -- Protección de la colonia y de la primera etapa de la república.
-    if s.regime~='commune' or not s.foreign.independence or d.stock.pop<20 or
-        e.day-s.foreign.independence<84 or e.day-d.since<84 or next(d.native) or
+    local settings=difficulty(d)
+    if settings.factor==0 or s.regime~='commune' or not s.foreign.independence or d.stock.pop<settings.pop or
+        e.day-s.foreign.independence<settings.grace or e.day-d.since<settings.grace or next(d.native) or
         d.lastSiege and e.day-d.lastSiege<84 then return end
     local best,highest
     for key,p in pairs(s.foreign.partners) do
@@ -183,7 +208,7 @@ function review(e)
     end
     if best and e.day>=(d.nextFront or 0) then
         start(e,best,e.profiles[best.key])
-        d.nextFront=e.day+168
+        d.nextFront=e.day+settings.wait
     end
 end
 

@@ -420,10 +420,10 @@ if dfhack_flags.module then return end
 if not attached_site then qerror('Abre una fortaleza con La Comuna del Granito activa.') end
 local offices={exterior=1,comercio=2,acogida=3}
 local benches={tribunal=1,justicia=2,control=3,administracion=4,crisis=5}
-local military={defensa=1,escuadras=2,intendencia=3,refugios=4,veteranos=5}
+local military={socorro=3,defensa=1,escuadras=2,intendencia=3,refugios=4,veteranos=5}
 if military[(...)] then
     updateCalendar()
-    context().defense(military[(...)],assembly)
+    context().defense(military[(...)],assembly,(...)=='socorro' and 'socorro' or nil)
 elseif benches[(...)] then
     updateCalendar()
     context().justice(benches[(...)],assembly)

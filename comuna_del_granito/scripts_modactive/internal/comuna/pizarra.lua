@@ -167,14 +167,17 @@ function Board:draw(dc)
         local n=g.width-2
         local value=row.value
         local extra=row.percent and 16 or value and math.min(24,#value+1) or 0
-        local text=pad((self.selected==i and '> ' or '  ')..(row.unit and '  ' or '')..row.text,n-extra)
+        local text=pad((self.selected==i and '> ' or '  ')..((row.unit or row.sprite) and '  ' or '')..row.text,n-extra)
         draw(1,y,text,fg,bg)
         if row.percent then
             local quality=row.inverse and 100-row.percent or row.percent
             local color=hot and COLOR_BLACK or quality<35 and COLOR_LIGHTRED or quality>=70 and moss or gold
             draw(g.width-17,y,(' %3d%% '):format(row.percent)..layout.bar(row.percent,10),color,bg)
         elseif value then draw(g.width-extra-1,y,pad(' '..value,extra),hot and COLOR_BLACK or COLOR_LIGHTCYAN,bg) end
-        if row.unit then portrait(dc,row.unit,2,y) end
+        if row.unit then portrait(dc,row.unit,2,y)
+        elseif row.sprite and row.sprite>0 and dfhack.screen.inGraphicsMode() then
+            dc:seek(3,y):tile(32,row.sprite,ivory)
+        end
         table.insert(self.hit,{x=1,y=y,w=n,fn=function() self:choose(i) end})
     end
     if w>=78 then draw(w-26,h-1,enc('En pausa'),COLOR_GREY) end

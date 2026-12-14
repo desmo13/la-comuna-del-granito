@@ -104,7 +104,9 @@ local function enemies(e)
             local entity=df.historical_entity.find(p.civ)
             if entity and entity.entity_raw then
                 local seen=e.d.observed and e.d.observed[key]
-                e.profiles[key]=fronts.profile(entity.entity_raw.code,sites[key] or 0,seen)
+                local res=entity.resources
+                e.profiles[key]=fronts.profile(entity.entity_raw.code,sites[key] or 0,seen,
+                    {metals=#res.metals,pack=#res.animals.pack_animal_races,mounts=#res.animals.mount_races})
             end
         end
     end
@@ -221,6 +223,21 @@ function release(e,id)
     e.log('servicio','Desmovilización',ui.name(u)..' regresa al trabajo civil.',{{id=id,hf=entry.hf,name=ui.name(u)}})
     return 'Baja confirmada en DF.'
 end
+local function relief(e)
+    e.operators={}
+    for _,v in ipairs(e.roll) do
+        local u=v.unit
+        local free=not injured(u) and not u.job.current_job and u.military.squad_id<0
+            and not u.flags1.caged and not u.flags1.chained and v.profile.signals.mood>=2
+        e.operators[tostring(v.id)]={id=v.id,name=v.name,free=free}
+    end
+    for _,b in ipairs(df.global.world.buildings.other.WORKSHOP_ANY) do
+        if b:getType()==df.building_type.Workshop and b:getCustomType()>=0 and b:getBuildStage()==b:getMaxBuildStage() then
+            local def=df.building_def_workshopst.find(b:getCustomType())
+            if def and def.code=='COMUNA_SOCORRO' then e.post=b.id;break end
+        end
+    end
+end
 function snapshot(ctx,roll,stock)
     local s,day=ctx.state,ctx.day()
     local d=fronts.init(s,day)
@@ -235,12 +252,13 @@ function snapshot(ctx,roll,stock)
     garrison(e,people)
     enemies(e)
     alerts(e)
+    relief(e)
     if stock then
         local industry=0
         for _,b in ipairs(df.global.world.buildings.other.FURNACE_ANY) do
             if b:getBuildStage()==b:getMaxBuildStage() then industry=industry+1 end
         end
-        e.stock={pop=stock.pop,wealth=df.global.plotinfo.tasks.wealth.total,metal=stock.metal,industry=industry,
+        e.stock={splints=stock.splints,packs=stock.packs,pop=stock.pop,wealth=df.global.plotinfo.tasks.wealth.total,metal=stock.metal,industry=industry,
             short=stock.foodLow or stock.drinkLow,food=stock.food,drink=stock.drink,cloth=stock.cloth,
             thread=stock.thread,wood=stock.wood,leather=stock.leather}
     else e.stock=d.stock end
@@ -250,5 +268,8 @@ function daily(ctx,roll,stock)
     local d=fronts.init(ctx.state,ctx.day())
     if d.last==ctx.day() then return end
     local e=snapshot(ctx,roll,stock or reqscript('internal/comuna/economia_df').stocks())
-    army.service(e)
+    if army.service(e) and d.automatic then
+        local supply=reqscript('internal/comuna/intendencia')
+        d.supplyStatus=supply.coordinate(e,supply.order)
+    end
 end

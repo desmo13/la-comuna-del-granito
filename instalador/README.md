@@ -2,7 +2,7 @@
 
 El ejecutable WinForms y el ZIP manual comparten exactamente la misma carga. El instalador solo consulta la red cuando se solicitan las versiones oficiales o se abre un enlace externo. Se ejecuta con los permisos del usuario. No necesita extraer ni ejecutar el instalador de NUXX-G.
 
-## Entradas de la 0.18.0
+## Entradas de la 0.19.0
 
 - Windows x64, compilador de .NET Framework 4.7.1 o superior, PowerShell, Python 3.10 con Pillow y Git.
 - Código limpio de [Urist Habla Español v1.1.1](https://github.com/NUXX-G/Urist-Habla-Espaniol/tree/v1.1.1), en la revisión fijada en `preparar.py`. Revisa las licencias y el glosario antes de cambiarlo.
@@ -12,8 +12,8 @@ El ejecutable WinForms y el ZIP manual comparten exactamente la misma carga. El 
 Desde la raíz del proyecto y con las entradas descargadas en un directorio de trabajo separado, ajusta las rutas y ejecuta estos comandos.
 
 ```powershell
-python -X utf8 instalador/preparar.py --urist C:\fuentes\urist --paquete C:\fuentes\UristHablaEspaniol.exe --po C:\fuentes\es.po --juego "E:\SteamLibrary\steamapps\common\Dwarf Fortress" --salida C:\entregas\0.18.0
-.\instalador\compilar.ps1 -Salida C:\entregas\0.18.0
+python -X utf8 instalador/preparar.py --urist C:\fuentes\urist --paquete C:\fuentes\UristHablaEspaniol.exe --po C:\fuentes\es.po --juego "E:\SteamLibrary\steamapps\common\Dwarf Fortress" --salida C:\entregas\0.19.0
+.\instalador\compilar.ps1 -Salida C:\entregas\0.19.0
 ```
 
 El archivo ICO intermedio envuelve la insignia original de las actas. Publica el EXE y el ZIP con sus sumas SHA-256.

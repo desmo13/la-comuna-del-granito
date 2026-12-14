@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 MOD = HERE.parent / "comuna_del_granito"
 PAGES = {
     "milicia": (32, ["fusil", "cartuchos", "cartuchos_diagonal"]),
-    "talleres": (64, ["obra_imprenta", "imprenta", "obra_arsenal", "arsenal", "hoja"]),
+    "talleres": (64, ["obra_imprenta", "imprenta", "obra_arsenal", "arsenal", "hoja", "obra_socorro", "socorro"]),
     "instituciones": (32, ["memoria", "comision", "sindicatos", "archivo", "tribunal",
                            "leyes", "bienestar", "textil", "academia", "rama_metal", "rama_campo",
                            "rama_sanidad", "rama_vivienda", "rama_ciencia", "rama_gestion", "prensa", "congreso", "exterior", "comercio", "acogida", "actas", "reservas", "control", "defensa", "capote", "coraza", "mochila"]),

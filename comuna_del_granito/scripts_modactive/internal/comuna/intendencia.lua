@@ -1,13 +1,13 @@
 --@ module=true
 -- Lotes propios de la comuna. Cada orden produce un objeto nativo de DF.
 lots={
-    {key='uniforme',name='Capote de brigada',icon='capote',tech='censo',job='MakeArmor',shop='Clothiers',
+    {key='uniforme',name='Capote de brigada',icon='capote',tech='intendencia',job='MakeArmor',shop='Clothiers',
         sub='ITEM_ARMOR_COAT',material='cloth',item='CLOTH',cost='Una pieza de tela vegetal',effect='Vestir el capote suma 3 de preparación.'},
     {key='proteccion',name='Coraza de la comuna',icon='coraza',tech='series',job='MakeArmor',shop='Leatherworks',
         sub='ITEM_ARMOR_LEATHER',material='leather',item='SKIN_TANNED',cost='Una piel curtida',effect='Protección nativa de cuero. La armadura equipada suma 8 de preparación.'},
-    {key='mochila',name='Equipo de marcha',icon='mochila',tech='silos',job='MakeBackpack',shop='Leatherworks',
+    {key='mochila',name='Equipo de marcha',icon='mochila',tech='intendencia',job='MakeBackpack',shop='Leatherworks',
         material='leather',item='SKIN_TANNED',cost='Una piel curtida',effect='Mochila nativa para víveres. Llevarla suma 4 de preparación.'},
-    {key='sanidad',name='Reserva de férulas',icon='bienestar',tech='revision',job='ConstructSplint',shop='Carpenters',
+    {key='sanidad',name='Reserva de férulas',icon='bienestar',tech='socorro',job='ConstructSplint',shop='Carpenters',
         material='wood',item='WOOD',cost='Una unidad de madera',effect='Material de inmovilización para el hospital de DF.'},
 }
 local replacement={Cama='ConstructBed',Puerta='ConstructDoor',Mesa='ConstructTable',Asiento='ConstructThrone',Cofre='ConstructChest'}
@@ -70,4 +70,52 @@ function order(e,lot)
         end
     end
     return 'No se confirmó la orden en el gestor.'
+end
+
+-- El puesto coordina talleres nativos. No hay un almacén ficticio.
+function duty(e)
+    local d=e.d
+    local staff=d.staff or {}
+    local first
+    local allowed=e.s.science.done.relevo and 2 or 1
+    if not e.post then return nil,'Construye un puesto de socorro.' end
+    for i=1,allowed do
+        local k=staff[i]
+        local person=k and e.operators[tostring(k)]
+        if person and person.free then
+            if not first or i==1+e.day%allowed then first=person end
+        end
+    end
+    if not first then return nil,'Falta un responsable disponible.' end
+    return first
+end
+function targets(e)
+    local stock=e.stock
+    local n=math.min(12,math.max(1,(stock.pop+39)//40,e.civil.wounded))
+    local m=math.min(10,((e.d.deployed or 0)+3)//4)
+    return n,m
+end
+function coordinate(e,submit)
+    local d=e.d
+    if not d.automatic then return 'Reposición desactivada.' end
+    if not e.s.science.done.socorro then return 'Investiga Puestos de socorro.' end
+    local operator,reason=duty(e)
+    if not operator then return reason end
+    if d.lastSupply==e.day then return d.supplyStatus end
+    local n,m=targets(e)
+    local lot
+    if (e.stock.splints or 0)<n then
+        if e.stock.wood<=5 then return 'Se conservan cinco troncos para la población.' end
+        lot=lots[4]
+    elseif e.s.science.done.relevo and (e.stock.packs or 0)<m then
+        if e.stock.leather<=2 then return 'Se conservan dos pieles para la población.' end
+        lot=lots[3]
+    else return 'Reservas cubiertas.' end
+    local msg,ok=submit(e,lot)
+    if ok then
+        d.lastSupply=e.day
+        d.supplyStatus=operator.name..' · '..msg
+        return d.supplyStatus
+    end
+    return msg
 end

@@ -11,6 +11,7 @@ local actions={
     defensa={'W','Defensa'},
     refugios={'Z','Refugios'},
     intendencia={'N','Intendencia'},
+    socorro={'S','Puesto de socorro'},
     tribunal={'T','Tribunal'},
     control={'A','Control'},
     administracion={'Q','Administración'},
@@ -79,6 +80,10 @@ local function buttons(self,names)
                 if names[1]=='fundicion' or names[1]=='textil' then
                     local b=dfhack.gui.getSelectedBuilding(true)
                     if b then text='Taller '..b.id end
+                elseif names[1]=='socorro' then
+                    local mod=reqscript('comuna')
+                    local d=mod.state and mod.state.defense
+                    if d then text=enc(d.automatic and (d.supplyStatus or 'Revisión al cambiar el día') or 'Reposición desactivada') end
                 elseif names[1]=='comercio' then
                     local mod=reqscript('comuna')
                     local d=mod.state and mod.state.foreign
@@ -257,6 +262,19 @@ function ComercioOverlay:onRenderFrame()
     if mod.foreign then mod.foreign.observe() end
 end
 
+SocorroOverlay=defclass(SocorroOverlay,overlay.OverlayWidget)
+SocorroOverlay.ATTRS{
+    desc=enc('Intendencia y refugios desde el puesto de socorro.'),
+    viewscreens={'dwarfmode/ViewSheets/BUILDING/Workshop'},default_enabled=true,
+    default_pos={x=2,y=-5},frame={w=58,h=4},
+    visible=function()
+        local b=dfhack.gui.getSelectedBuilding(true)
+        if not b or b:getType()~=df.building_type.Workshop or b:getCustomType()<0 then return false end
+        local def=df.building_def_workshopst.find(b:getCustomType())
+        return def and def.code=='COMUNA_SOCORRO' or false
+    end,
+}
+function SocorroOverlay:init() buttons(self,{'socorro','refugios'}) end
 DefensaOverlay=defclass(DefensaOverlay,overlay.OverlayWidget)
 DefensaOverlay.ATTRS{
     desc=enc('Comisariado de Defensa, alerta civil y suministros.'),
@@ -271,6 +289,6 @@ FronterasOverlay.ATTRS{
     default_enabled=true,default_pos={x=2,y=-6},frame={w=46,h=4},
 }
 function FronterasOverlay:init() buttons(self,{'defensa','exterior'}) end
-OVERLAY_WIDGETS={defensa=DefensaOverlay,fronteras=FronterasOverlay,justicia=JusticiaOverlay,comercio=ComercioOverlay,barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
+OVERLAY_WIDGETS={socorro=SocorroOverlay,defensa=DefensaOverlay,fronteras=FronterasOverlay,justicia=JusticiaOverlay,comercio=ComercioOverlay,barra=BarraOverlay,panel=SecretariaOverlay,poblacion=PoblacionOverlay,
     sala=SalaOverlay,memoria=MemoriaOverlay,imprenta=ImprentaOverlay,fundicion=FundicionOverlay,textil=TextilOverlay}
 if not dfhack_flags.module then dfhack.run_script('comuna','secretario') end

@@ -1,0 +1,8 @@
+tile_page_comuna_fronteras
+
+[OBJECT:TILE_PAGE]
+
+[TILE_PAGE:CG19_FRONTERAS]
+[FILE:images/fronteras.png]
+[TILE_DIM:32:32]
+[PAGE_DIM_PIXELS:288:32]

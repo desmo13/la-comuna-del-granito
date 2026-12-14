@@ -1,6 +1,12 @@
 # Créditos y condiciones de distribución
 
-La Comuna del Granito 0.18.0 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
+La Comuna del Granito 0.19.0 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
+
+## Pueblos de frontera y puesto de socorro
+
+Los pueblos, el diseño de los personajes, las ilustraciones de 32 píxeles, los estados del puesto y el código de la 0.19.0 son aportaciones de La Comuna del Granito. Los archivos de criaturas solicitan al juego anatomías instaladas de Bay 12 Games mediante sus identificadores. No se distribuyen archivos de datos ni texturas extraídos de Dwarf Fortress.
+
+Se consultaron como referencias [Fantastic Fantasy Fortress, de chipathingy](https://steamcommunity.com/workshop/filedetails/?id=2905522743), [DF Mod Pack, de ChrisCarucci y los autores que acredita](https://github.com/ChrisCarucci/DF_Mod_Pack) y [High Adventure, de magnus-ISU](https://github.com/magnus-ISU/dfhack-commands/tree/master/content-mods). Sus archivos, nombres de facción, ilustraciones y código quedan fuera de esta distribución. Las autorizaciones del instalador conjunto no se han extendido a esos proyectos.
 
 ## Urist Habla Español
 

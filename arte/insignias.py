@@ -380,3 +380,38 @@ for x in (9,19):
     rect(x,3,x+2,27,ruby,maroon)
     rect(x-1,15,x+3,18,brown,light)
 save('mochila')
+
+# Puesto de socorro. Fachada de piedra y toldo de lona con estrella de cobre.
+for phase in (0,1):
+    im=Image.new('RGBA',(32,64))
+    draw=ImageDraw.Draw(im)
+    rect(1,54,30,62,iron,dark)
+    for x in range(2,29,6):
+        rect(x,56,x+4,60,grey)
+    for x in (4,24):
+        rect(x,33,x+3,57,wood,dark)
+        rect(x,36,x+1,55,oak)
+    if phase:
+        rect(8,36,23,55,blue,dark)
+        rect(8,48,23,55,brown)
+        rect(1,47,30,49,oak,dark)
+        poly([(1,36),(5,26),(26,26),(30,36)],teal,dark)
+        rect(1,36,30,39,blue,dark)
+        for x in range(5,28,6):
+            stroke([(x,27),(x-2,35)],cyan,2)
+        rect(10,25,21,36,paper,dark)
+        rect(14,27,17,34,teal)
+        rect(12,29,19,32,teal)
+        rect(11,42,19,46,paper,brown)
+        rect(15,42,16,46,gold)
+        rect(7,51,17,59,wood,dark)
+        rect(8,54,16,56,gold,dark)
+        rect(20,51,29,59,teal,dark)
+        rect(21,52,28,53,cyan)
+        rect(24,52,25,58,paper)
+        rect(22,54,27,55,paper)
+    else:
+        stroke([(5,53),(26,36)],dark,4)
+        stroke([(5,53),(26,36)],oak,2)
+        for y in (50,54,58):rect(8,y,24,y+3,wood,dark)
+    save('socorro' if phase else 'obra_socorro')

@@ -157,6 +157,7 @@ do
     local e,d=setup()
     for _,lot in ipairs(supply.lots) do
         local x={[lot.material]=1}
+        e.s.science.done[lot.tech]=nil
         assert(not supply.spec(e.s,lot,x,false,3,true))
         e.s.science.done[lot.tech]=13
         assert(not supply.spec(e.s,lot,x,true,3,true))
@@ -172,3 +173,78 @@ do
     assert(not supply.spec(e.s,supply.lots[1],{cloth=1},false,3,false))
 end
 print('OK · Intendencia, requisitos, existencias, prioridad y exclusión de duplicados.')
+
+do
+    local e,d,p=setup()
+    local baseline=fronts.difficulty(d)
+    assert(baseline.factor==100)
+    fronts.configure(e,1)
+    e.day=420
+    fronts.review(e)
+    assert(not d.active)
+    e.day=421
+    fronts.configure(e,2)
+    local _,small=fronts.pressure(d,p,e.profiles.c1)
+    d.stock.pop=34
+    fronts.review(e)
+    assert(not d.active)
+    d.stock.pop=60
+    fronts.configure(e,4)
+    local _,large=fronts.pressure(d,p,e.profiles.c1)
+    assert(small<large)
+    e.day=422
+    fronts.review(e)
+    local f=assert(d.active)
+    fronts.configure(e,1)
+    assert(f==d.active and f.size==large)
+    for _,key in ipairs{'ORCO','RATA','UMBRIO','KOBOLD','SAURIO'} do
+        local code='CG19_'..key
+        local a=fronts.profile(code,2)
+        local b=fronts.profile(code,2,nil,{metals=8,pack=2,mounts=3})
+        assert(a.name~='Otra civilización' and b.weight==a.weight+3 and not b.seen)
+    end
+    assert(fronts.profile('EVIL',1).name=='Goblins')
+    local w,v=setup()
+    v.lastSiege=83
+    fronts.review(w)
+    assert(not v.active)
+    w.day=167
+    fronts.review(w)
+    assert(v.active)
+end
+do
+    local e,d=setup()
+    d.staff={1,2}
+    e.operators={['1']={name='Urist',free=true},['2']={name='Nina',free=true}}
+    e.civil={wounded=3}
+    e.stock.wood,e.stock.leather=6,3
+    d.deployed=8
+    local count=0
+    local function submit(ctx,lot)
+        count=count+1
+        return lot.key,true
+    end
+    assert(supply.coordinate(e,submit):find('desactivada'))
+    d.automatic=true
+    assert(supply.coordinate(e,submit):find('Investiga'))
+    e.s.science.done.socorro=20
+    assert(supply.coordinate(e,submit):find('Construye'))
+    e.post=45
+    e.operators['1'].free=false
+    assert(supply.coordinate(e,submit):find('responsable'))
+    e.s.science.done.relevo=40
+    assert(supply.coordinate(e,submit)=='Nina · sanidad' and count==1)
+    supply.coordinate(e,submit)
+    assert(count==1)
+    e.day=85
+    e.stock.wood=5
+    assert(supply.coordinate(e,submit):find('troncos'))
+    e.stock.splints=3
+    assert(supply.coordinate(e,submit)=='Nina · mochila' and count==2)
+    e.operators['1'].free=true
+    e.day=86
+    assert(supply.duty(e).name=='Urist')
+    e.stock.packs=2
+    assert(supply.coordinate(e,submit):find('cubiertas') and count==2)
+end
+print('OK · Configuración, perfiles, recuperación tras asedio, turnos y reservas de socorro.')

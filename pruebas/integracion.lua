@@ -9,7 +9,7 @@ local lab=reqscript('internal/comuna/laboratorio')
 local art=reqscript('internal/comuna/graficos')
 local d=assert(s.science)
 local saved=dfhack.persistent.getSiteData('comuna_del_granito')
-assert(#science.branches==3 and d.version==1)
+assert(#science.branches==4 and d.version==1)
 local seen,areas={},{}
 for i,r in ipairs(d.history) do
     local p=assert(science.projects[r.key])

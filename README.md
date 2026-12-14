@@ -2,11 +2,23 @@
 
 Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigir una colonia del reino a organizar una imprenta, elegir la secretaría del partido y someter la independencia a votación. La milicia puede equiparse con fusiles de cerrojo fabricados en su propio arsenal.
 
-## 0.18.0 · Comisariado de Defensa
+## 0.19.0 · Pueblos de frontera y socorro
 
-[Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.18.0/Instalar-La-Comuna-0.18.0.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.18.0/La-Comuna-del-Granito-0.18.0.zip) · [Guía de instalación y restauración](INSTALACION.md)
+[Instalador para Windows x64](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.0/Instalar-La-Comuna-0.19.0.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.0/La-Comuna-del-Granito-0.19.0.zip) · [Guía de instalación y restauración](INSTALACION.md)
 
 El instalador permite elegir la campaña, **Urist Habla Español 1.1.1**, el corrector, los nombres y los complementos. Incluye la fuente CP850 y protege el cargador compartido. La Comuna requiere DFHack 53.17. Urist funciona también por separado. La distribución es gratuita y sin explotación comercial.
+
+Crea un **mundo nuevo** para incorporar las cinco civilizaciones y las nueve criaturas. En **Defensa → Frentes** abre el Atlas de la frontera y elige la dificultad de las campañas locales. La cuarta rama de la Academia desbloquea el abastecimiento de la milicia y los turnos del puesto de socorro.
+
+[Qué incluye la 0.19.0 y cómo probarla](comuna_del_granito/documentacion/fronteras.md) · [Registro de cambios](CHANGELOG.md)
+
+![Atlas abierto en Dwarf Fortress tras generar un mundo de prueba](pruebas/capturas/pueblos-0.19.0.png)
+
+Captura real de la generación de un mundo de prueba con los archivos de frontera cargados en una copia aislada. El número de pueblos presentes varía según el mundo.
+
+[Árbol de investigación](pruebas/capturas/arbol-0.19.0.png) · [Dificultad de los frentes](pruebas/capturas/defensa-0.19.0.png) · [Puesto de socorro](pruebas/capturas/intendencia-0.19.0.png)
+
+## 0.18.0 · Comisariado de Defensa
 
 Abre **Comuna → Gobierno → Comisariado de Defensa** o ejecuta `comuna defensa`. Consulta la preparación de tus escuadras, organiza refugios y revisa los suministros. Tras la independencia podrás afrontar ultimátums y negociar la paz. Las campañas diplomáticas se simulan en el mod. Los asedios, las heridas y el combate del mapa siguen a cargo de Dwarf Fortress.
 
@@ -59,7 +71,7 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 
 ## Academia de Ciencias
 
-**Investigación v1** reúne nueve tecnologías en tres ramas. Pulsa **Ctrl+G** para abrir la Academia. Elige una zona de reunión con mesa, designa investigadores y encarga las muestras. El equipo dedica jornadas de estudio a un proyecto cada vez. Las decisiones políticas, los pactos sindicales y el abastecimiento influyen en el orden de trabajo.
+**La Academia** reúne doce tecnologías en cuatro ramas. Pulsa **Ctrl+G** para abrir la Academia. Elige una zona de reunión con mesa, designa investigadores y encarga las muestras. El equipo dedica jornadas de estudio a un proyecto cada vez. Las decisiones políticas, los pactos sindicales y el abastecimiento influyen en el orden de trabajo.
 
 ![Reconstrucción del árbol tecnológico a partir de las celdas del juego](comuna_del_granito/documentacion/vista-arbol.png)
 
@@ -81,10 +93,10 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Empezar una campaña con la 0.18.0
+## Empezar una campaña con la 0.19.0
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Abre el [instalador o el ZIP manual de la 0.18.0](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.18.0). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
+2. Abre el [instalador o el ZIP manual de la 0.19.0](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.19.0). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Congreso** en la imprenta, convoca el pleno anual y elige una candidatura.
@@ -107,7 +119,7 @@ Ejecuta `lua pruebas/vida_publica.lua` para probar las facciones, las votaciones
 
 ## Desarrollo
 
-Con Lua 5.3, `lua pruebas/ciencia.lua` recorre las nueve tecnologías y las tres recetas. `pruebas/integracion.lua` se ejecuta en DFHack con la fortaleza en pausa.
+Con Lua 5.3, `lua pruebas/ciencia.lua` recorre las doce tecnologías y las tres recetas. `pruebas/integracion.lua` se ejecuta en DFHack con la fortaleza en pausa.
 
 Ejecuta `lua pruebas/constitucion.lua` para verificar debates, derogaciones, mayorías, mandatos y efectos sobre el plan. Con `lua pruebas/bienestar.lua` se prueban el reparto de vivienda, la protección de trabajos activos, los descansos y las órdenes textiles.
 

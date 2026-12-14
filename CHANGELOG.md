@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 0.19.0 · Pueblos de frontera y socorro
+
+- Cinco civilizaciones con códigos independientes, nueve criaturas y gráficos originales. El Atlas de la frontera usa las especies cargadas y los contactos de Exteriores.
+- Dificultad diplomática, cauta, ordinaria o exigente para nuevos frentes locales. El cálculo considera además los recursos del catálogo de cada entidad. Se corrige el código de la civilización goblin de DF.
+- Nueva rama de Defensa y logística militar con tres proyectos, requisitos cruzados, peticiones de la milicia y prioridad del plan. La Academia alcanza doce proyectos.
+- Puesto de socorro construible, dos estados gráficos, personal con suplencias y encargos de férulas y mochilas en talleres nativos. Se protegen existencias civiles y órdenes previas.
+- Instalador conjunto y ZIP con Urist 1.1.1. Se requiere un mundo nuevo para los pueblos y edificios. Las invasiones y el combate siguen en manos de DF. Esta entrega no añade armamento ni máquinas de asedio operativas.
+- [Guía y comprobaciones de la 0.19.0](comuna_del_granito/documentacion/fronteras.md).
+
 ## 0.18.0 · Ejército Popular y defensa civil
 
 - Comisariado de Defensa con cinco pestañas, cuatro insignias nuevas y accesos en Escuadras, Equipo, producción y mapa mundial.

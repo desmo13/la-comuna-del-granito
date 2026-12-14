@@ -1,4 +1,6 @@
-# Comisariado de Defensa · 0.18.0
+# Comisariado de Defensa
+
+Consulta las [novedades de la 0.19.0](fronteras.md), incluidos los niveles de dificultad y el puesto de socorro.
 
 Abre **Comuna → Gobierno → Comisariado de Defensa** o escribe `comuna defensa`. Las flechas laterales y Tab cambian de sección. La tecla O cambia la ordenación y la barra inclinada abre el buscador. Para esta entrega usa un mundo nuevo con La Comuna activada.
 
@@ -28,7 +30,7 @@ Las invasiones solapadas comparten un censo. Una ausencia puede deberse a una mi
 
 La [orden force](https://docs.dfhack.org/en/stable/docs/tools/force.html) no ofrece un método para convocar asedios de una civilización concreta. Por estabilidad el mod mantiene las campañas políticas separadas del mapa. No crea invasores, modifica el comportamiento de sus unidades ni escribe tratados en la diplomacia nativa. El tamaño y la frecuencia adaptativos afectan a los **frentes simulados**.
 
-- Tras la independencia se requieren 20 habitantes y al menos 84 días de república y de seguimiento. Una estación tras un asedio queda libre de nuevos ultimátums militares. Esto no bloquea invasiones de DF.
+- En dificultad ordinaria, tras la independencia se requieren 20 habitantes y al menos 84 días de república y de seguimiento. Una estación tras un asedio queda libre de nuevos ultimátums militares. Esto no bloquea invasiones de DF.
 - La corona debe seguir sin reconocer la independencia tras el rechazo de su demanda. Para un conflicto de frontera se requiere otra civilización con asentamientos conocidos y una guerra de DF, o un embargo con relación de 20 o inferior.
 - Población, riqueza, hornos, metal, hostilidad e historial de conflictos determinan presión y espera. Hay un único frente local. El tamaño estimado se limita a un tercio de la población. Las diferencias iniciales de volumen, cohesión y logística entre enanos, goblins, elfos, humanos y otros pueblos son hipótesis de diseño. Las observaciones de DF actualizan esos valores.
 - Dispones de 14 días para responder. El silencio acepta la reducción de exportaciones automáticas por 84 días. Rechazar interrumpe el comercio bilateral del mod y abre balances cada 28 días. Un aliado con amistad vigente y relación de 55 o superior puede aportar apoyo logístico a cambio de 5 de relación.
@@ -43,14 +45,14 @@ Son programas de suministro con insignias propias. Cada encargo produce una unid
 
 | Programa | Investigación | Insumo y taller | Función |
 | --- | --- | --- | --- |
-| Capote de brigada | Censo de almacenes | Tela vegetal en confección | El capote vestido aporta 3 de preparación |
+| Capote de brigada | Intendencia de campaña | Tela vegetal en confección | El capote vestido aporta 3 de preparación |
 | Coraza de la comuna | Piezas normalizadas | Piel curtida en marroquinería | La armadura equipada aporta 8 de preparación |
-| Equipo de marcha | Conservación de cosechas | Piel curtida en marroquinería | La mochila equipada aporta 4 de preparación |
-| Reserva de férulas | Revisión del quinquenio | Madera en carpintería | Provisión para la atención hospitalaria de DF |
+| Equipo de marcha | Intendencia de campaña | Piel curtida en marroquinería | La mochila equipada aporta 4 de preparación |
+| Reserva de férulas | Puestos de socorro | Madera en carpintería | Provisión para la atención hospitalaria de DF |
 
 Los beneficios de preparación son locales. No cambian el daño ni las estadísticas de los objetos de DF. El distintivo identifica el programa en el panel y el objeto fabricado conserva el aspecto nativo.
 
-## Verificación
+## Verificación histórica de la 0.18.0
 
 **Dentro del juego.** Dwarf Fortress 53.17 de Windows con DFHack 53.17-r1, sin Urist, copia portátil de una partida con siete habitantes en pausa y scripts de desarrollo cargados desde DFHack. Se comprobaron las cinco pestañas, las texturas, dos civilizaciones, los datos de reservas, la negativa a activar la alerta sin zonas y la lectura del historial en la persistencia del asentamiento. DFHack registró los dos overlays nuevos. Se preparó una escuadra temporal sin mando mediante la API de DFHack. Se probaron la incorporación mediante esa API y la baja desde el adaptador del mod con el registro del puesto preparado. El gestor aceptó nueve especificaciones como órdenes generales con requisitos preparados para la prueba. La copia se cerró sin guardar.
 

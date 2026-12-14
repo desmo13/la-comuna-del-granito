@@ -30,6 +30,11 @@ local function intelligence(p,a,back)
     local rows={info('Relación diplomática',tostring(p.relation)),info('Estado en DF',p.war and 'En guerra' or 'Sin guerra conocida'),
         info('Peso logístico estimado',tostring(a.weight))}
     if p.crown then body[#body+1]='Corona de origen de la fortaleza.' end
+    if a.resources then
+        rows[#rows+1]=info('Tipos de metal conocidos',tostring(a.resources.metals),'Catálogo de recursos de la entidad. No mide las existencias.')
+        rows[#rows+1]=info('Animales de carga',tostring(a.resources.pack),'Especies del catálogo, sin inferir su presencia en el mapa.')
+        rows[#rows+1]=info('Monturas',tostring(a.resources.mounts),'Especies conocidas por la civilización.')
+    end
     if a.estimate then
         rows[#rows+1]=info('Organización estimada',a.estimate,'Referencia de la simulación. Se revisa con observaciones locales.')
     end
@@ -83,6 +88,19 @@ local function frontsPage(e,add,line,home)
         line('Las invasiones del mapa dependen de DF.')
     end
     line('Civilizaciones · '..count(e.profiles))
+    add('Dificultad de los frentes',function()
+        local options={}
+        for i,k in ipairs(fronts.difficulties) do
+            local msg=k.factor==0 and 'Sin nuevos ultimátums militares simulados.' or
+                ('Mínimo de %d habitantes y %d días de gracia. Tamaño estimado al %d%%.'):format(k.pop,k.grace,k.factor)
+            options[#options+1]=board.item(k.name,function() home(fronts.configure(e,i)) end,msg,
+                {value=k==fronts.difficulty(d) and 'Actual' or ''})
+        end
+        modal('Dificultad de los frentes',{'Solo afecta a futuras campañas simuladas. Los frentes abiertos y las invasiones de DF se mantienen.'},options,home)
+    end,'Configura la presión diplomática de futuras campañas.',{value=fronts.difficulty(d).name})
+    add('Pueblos y criaturas',function()
+        reqscript('internal/comuna/pueblos').open(home,e.profiles,e.s.foreign.partners)
+    end,'Consultar las especies cargadas y los contactos de la fortaleza.')
     add('Consultar escuadras',function() home(nil,2) end,'Plantillas y preparación del Ejército Popular.')
     add('Alerta y defensa civil',function() home(nil,4) end,'Refugios, hospitales y daños.')
     for _,p in ipairs(sorted(e.s.foreign.partners)) do
@@ -145,7 +163,7 @@ local function squadPage(ctx,e,q,back)
         a.practice=(a.practice or 0)>0 and 0 or 7
         refresh()
     end,'Aparta la unidad del frente simulado hasta observar siete días de prácticas en DF. La movilización o un asedio anulan la exención.')
-    if q.places>0 and not q.away and q.orders==0 then
+    if leader~='Sin identificar' and q.places>0 and not q.away and q.orders==0 then
         add('Cubrir vacante en DF',function()
             local choices={}
             for _,v in ipairs(e.roll) do
@@ -169,6 +187,46 @@ local function squadPage(ctx,e,q,back)
         'Prácticas pendientes · '..(a.practice or 0),'Entrenamiento previsto · '..q.months..'/12 meses','Fuera del censo · '..(q.absent or 0),
         'El mando y el calendario se editan en Escuadras de DF.'},rows,back)
 end
+local function station(e,home)
+    local d=e.d
+    d.staff=d.staff or {}
+    local n,m=supply.targets(e)
+    local person,reason=supply.duty(e)
+    local body={e.post and 'Puesto terminado · '..e.post or 'Falta un puesto terminado.',
+        'Férulas libres · '..(e.stock.splints or 0)..' / '..n,
+        e.s.science.done.relevo and 'Mochilas libres · '..(e.stock.packs or 0)..' / '..m or 'Mochilas · investiga Turnos de retaguardia.',
+        person and 'De turno · '..person.name or reason,
+        d.automatic and (d.supplyStatus or 'Revisión al cambiar el día.') or 'Reposición desactivada.'}
+    local rows={}
+    rows[1]=board.item(d.automatic and 'Detener reposición' or 'Activar reposición',function()
+        if not d.automatic and not e.s.science.done.socorro then return home('Investiga Puestos de socorro en la Academia.') end
+        d.automatic=not d.automatic
+        d.supplyStatus=nil
+        home(d.automatic and 'Reposición activada.' or 'Reposición detenida. Se conservan las órdenes pendientes.')
+    end,'Hasta un encargo diario. Primero férulas, después mochilas. Se protegen cinco troncos y dos pieles.')
+    for i=1,((e.s.science.done.relevo and d.staff[1]) and 2 or 1) do
+        local who=e.operators[tostring(d.staff[i])]
+        rows[#rows+1]=board.item((i==1 and 'Responsable · ' or 'Suplente · ')..(who and who.name or 'Vacante'),function()
+            local choices={}
+            if d.staff[i] then
+                choices[#choices+1]=board.item('Dejar vacante',function()
+                    table.remove(d.staff,i)
+                    home('Turno actualizado.')
+                end)
+            end
+            for _,p in ipairs(sorted(e.operators)) do
+                if p.id~=d.staff[3-i] then
+                    choices[#choices+1]=board.item(p.name,function()
+                        d.staff[i]=p.id
+                        home('Responsable asignado · '..p.name)
+                    end,'Solo coordina cuando está libre, con buen ánimo y fuera de una escuadra.',{unit=p.id,value=p.free and 'Disponible' or 'Ocupado'})
+                end
+            end
+            modal('Personal de Intendencia',{'El suplente y el titular alternan por días. Si falta uno, cubre el otro.'},choices,home)
+        end,'Elegir un ciudadano para coordinar los encargos.')
+    end
+    modal('Puesto de socorro',body,rows,home,'bienestar')
+end
 local function quartermaster(e,add,line,home)
     local d=e.d
     line(d.economy and 'Economía movilizada' or 'Economía ordinaria')
@@ -179,6 +237,8 @@ local function quartermaster(e,add,line,home)
     end
     add(d.economy and 'Restablecer economía civil' or 'Activar economía de guerra',function() home(fronts.mobilize(e,true)) end,
         'Prioriza sanidad y metalurgia, protege reservas y retrasa la industria civil. Requiere un conflicto importante.')
+    add('Puesto de socorro',function() station(e,home) end,'Personal, turnos y reposición automática.',
+        {value=d.automatic and (supply.duty(e) and 'Activo' or 'En espera') or 'Manual'})
     for _,lot in ipairs(supply.lots) do
         local t=science.projects[lot.tech]
         local unlocked=e.s.science.done[lot.tech]
@@ -233,6 +293,7 @@ function open(ctx,tab,back,id,notice)
         if message or to then ctx.save() end
         open(ctx,to or tab,back,nil,message)
     end
+    if id=='socorro' then return station(e,home) end
     if id and d.records[tostring(id)] then
         return dossier(ctx,e,d.records[tostring(id)],function(msg)
             ctx.save()

@@ -12,7 +12,7 @@ end
 local people={person(42,0),person(43,8)}
 local d=m.new()
 d.hall={id=11}
-assert(#m.branches==3 and m.slots(d,2)==2)
+assert(#m.branches==4 and m.slots(d,2)==2)
 assert(not m.request(d,'ritmo',3) and not m.request(d,'inexistente',2))
 assert(not m.request(d,'silos',nil) and not m.request(d,'series',2.1))
 assert(m.request(d,'silos',2) and m.request(d,'series',2))
@@ -98,7 +98,16 @@ for _,b in ipairs(m.branches) do
         if p.reserve then assert(m.recipes[p.reserve]) end
     end
 end
-assert(size==9)
+assert(size==12)
+local military=m.new()
+military.hall={id=5}
+assert(not m.request(military,'intendencia',1))
+military.done.censo=1
+assert(m.petition(military,'milicia')=='intendencia')
+assert(m.request(military,'intendencia',2))
+assert(not m.request(military,'relevo',3))
+local vote=m.agenda({defense={general=true},planning={active={goals={milicia={target=5,priority=3}}}}},roll,false)
+assert(vote.branches.defensa.votes==1 and vote.branches.defensa.level==3)
 for n=1,size do
     local nextKey
     for id,p in pairs(m.projects) do
@@ -124,7 +133,7 @@ book2.draft.ciencia.auto=true
 assert(not plan.approve(book2,'commune',1))
 book2.draft.ciencia.auto=false
 assert(plan.approve(book2,'commune',1))
-print('OK: 9 proyectos, costes, tiempo, pausa, prioridades, autoría, constitución, escasez y pactos científicos.')
+print('OK: 12 proyectos, costes, tiempo, pausa, prioridades, autoría, constitución, escasez y pactos científicos.')
 
 local jobs,orders={},{}
 local raw={job_type={},workshop_type={[0]='Carpenters'},building_type={Workshop=1},

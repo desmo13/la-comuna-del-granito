@@ -10,4 +10,4 @@ tile_page_comuna
 [TILE_PAGE:COMUNA_TALLERES]
     [FILE:images/talleres.png]
     [TILE_DIM:32:32]
-    [PAGE_DIM_PIXELS:160:64]
+    [PAGE_DIM_PIXELS:224:64]

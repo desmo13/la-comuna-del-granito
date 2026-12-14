@@ -67,7 +67,7 @@ end
 
 local edible={FOOD=true,MEAT=true,FISH=true,CHEESE=true,EGG=true}
 local plants={PLANT=true,PLANT_GROWTH=true}
-local materials={FIGURINE='craft',AMULET='craft',BRACELET='craft',CROWN='craft',RING='craft',EARRING='craft',SCEPTER='craft',WOOD='wood',SKIN_TANNED='leather',CLOTH='cloth',THREAD='thread',DRINK='drink'}
+local materials={SPLINT='splints',BACKPACK='packs',FIGURINE='craft',AMULET='craft',BRACELET='craft',CROWN='craft',RING='craft',EARRING='craft',SCEPTER='craft',WOOD='wood',SKIN_TANNED='leather',CLOTH='cloth',THREAD='thread',DRINK='drink'}
 local function available(item)
     local f=item.flags
     return not (f.forbid or f.dump or f.trader or f.garbage_collect or f.removed or f.rotten or f.on_fire
@@ -85,7 +85,7 @@ function accessible(item)
     end
 end
 function stocks(visit)
-    local s={craft=0,food=0,drink=0,wood=0,stone=0,ore=0,metal=0,fuel=0,leather=0,cloth=0,thread=0,
+    local s={splints=0,packs=0,craft=0,food=0,drink=0,wood=0,stone=0,ore=0,metal=0,fuel=0,leather=0,cloth=0,thread=0,
         containers=0,brewable=0,pop=0,hungry=0,thirsty=0}
     for _,u in ipairs(dfhack.units.getCitizens(true,true)) do
         s.pop=s.pop+1

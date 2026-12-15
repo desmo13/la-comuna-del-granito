@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Comuna del Granito · Comparativa 0.19.2</title>
+<style>
+*{box-sizing:border-box}body{background:#121920;color:#ebd9b2;margin:auto;max-width:1850px;font:16px/1.45 system-ui;padding:20px}h1{font-size:clamp(22px,3vw,34px);line-height:1.2;margin:5px 0}
+header{margin-bottom:15px}main{display:grid;grid-template-columns:244px minmax(0,1fr);gap:16px}
+aside{background:#232d35;padding:15px;align-self:start}p,small{color:#c6c5ba}
+button{color:#f5e1be;background:#303940;padding:9px 13px;border:1px solid #576067;border-radius:4px;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#82382f;border-color:#e8996b;color:white}button:hover{border-color:white}
+img,figure{image-rendering:pixelated}figure{margin:4px;display:inline-block}article{padding:10px 0;border-bottom:1px solid #525964}input{width:205px}
+nav,.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar{justify-content:space-between;margin-bottom:10px}
+#panel{overflow:auto;max-height:80vh;border:1px solid #394348}img{display:block}img.fit{max-width:100%;image-rendering:auto}
+#legend{margin-top:0;font-size:15px}.tag{color:#e19471;font-weight:bold;letter-spacing:2px;font-size:13px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{order:2}body{padding:10px}}
+</style>
+<header><div class="tag">LA COMUNA DEL GRANITO &nbsp; / &nbsp; 0.19.2</div>
+<h1>Revisión de arte</h1>
+<p>Las cinco láminas reúnen la versión anterior, el dibujo final y su ampliación. Las cuatro vistas de Arena son capturas reales de DF 53.17 con DFHack.</p>
+<nav id="tabs" aria-label="Láminas y capturas"></nav></header>
+<main><aside><b>Dwarf Fortress Premium</b><div id="refs"></div>
+<p>Referencias de tu instalación. Si no se ven, selecciona la carpeta <code>data/vanilla</code>.</p>
+<input aria-label="Carpeta vanilla" type="file" id="local" webkitdirectory multiple>
+<p><small>Lectura local de los PNG de referencia. No se suben archivos.</small></p></aside>
+<section><div class="bar"><strong id="name"></strong><button id="scale"></button></div>
+<p id="legend"></p>
+<div id="panel" tabindex="0"><img id="sheet" alt="Lámina de revisión"></div></section></main>
+<script>
+const el=id=>document.getElementById(id), sheet=el('sheet'),base='file:///E:/SteamLibrary/steamapps/common/Dwarf%20Fortress/data/vanilla/';
+const captions={
+'Habitantes':'Las cinco culturas de frontera y sus cuatro vecinos. La altura del gigante llega a la casilla superior.',
+'Guardianes':'Seis máquinas y ocho criaturas. El autómata conserva el tamaño de un habitante pequeño.',
+'Objetos':'Sellos, equipo, gemas, corazones y artículos de la edición anterior. Las dos orientaciones se exportan por separado.',
+'Talleres':'Tres talleres en obras y acabados, junto con la hoja de la imprenta.',
+'Instituciones':'Los 27 emblemas que comparten los paneles y los marcadores de mapa.',
+'Arena':'Las 23 especies en el juego. De arriba abajo se ven los pueblos, los habitantes mayores, las máquinas y dos filas de criaturas.',
+'Convivencia':'Una casilla equivale a 32 píxeles en la captura original. A la izquierda se ven los objetos, en el centro las especies junto a las del juego base y a la derecha los talleres en dos fases sobre tres talleres de referencia.',
+'Sin-manto':'Observa los cinco habitantes de la fila superior y alterna con la vista con manto.',
+'Con-manto':'La misma escena con capas de algodón equipadas. El tejido asoma por detrás de cada cuerpo.'};
+function update(){el('scale').textContent=sheet.classList.contains('fit')?'Ver píxeles 1:1':'Ajustar al ancho'}
+el('scale').onclick=()=>{sheet.classList.toggle('fit');update()};
+for(const [f,text] of Object.entries(captions)){
+ let b=document.createElement('button');b.textContent=f.replace('-',' ');
+ b.onclick=()=>{for(const t of el('tabs').children)t.setAttribute('aria-pressed',String(t===b));
+ sheet.src=f+'.png';sheet.alt=text;el('name').textContent=b.textContent;el('legend').textContent=text;
+ el('panel').scrollTo(0,0);update()};el('tabs').append(b)
+}
+sheet.classList.add('fit');el('tabs').firstChild.click();
+const files={};
+function show(){
+ const refs=el('refs');refs.replaceChildren()
+ for(let [label,pack,name,areas] of [
+ ['Pueblos','creatures','creatures_animal_people',[[0,0],[0,2],[0,6],[0,10]]],
+ ['Gigantes','creatures','creatures_megabeast',[[0,0,3,2],[0,2,3,2],[0,12,3,2]]],
+ ['Equipo','items','item_weapons',[[0,0],[0,1],[0,2],[0,3]]],
+ ['Talleres','buildings','workshops',[[0,0,3,3],[3,0,3,3]]]]){
+ let a=document.createElement('article');a.textContent=label;a.append(document.createElement('br'));refs.append(a)
+ for(const [x,y,w=1,h=1] of areas){let fig=document.createElement('figure');let path='vanilla_'+pack+'_graphics/graphics/images/'+name+'.png';fig.style.cssText='width:'+32*w+'px;height:'+32*h+'px;background:url("'+(files[path]||base+path)+'") no-repeat '+(-32*x)+'px '+(-32*y)+'px';a.append(fig)}
+ }
+}
+show();el('local').onchange=e=>{for(const f of e.target.files)if(/(creatures_animal_people|creatures_megabeast|item_weapons|workshops)\.png$/.test(f.name))files[f.webkitRelativePath.split('/').slice(1).join('/')]=URL.createObjectURL(f);show()}
+</script></html>

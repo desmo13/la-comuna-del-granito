@@ -1,6 +1,12 @@
 # Créditos y condiciones de distribución
 
-La Comuna del Granito 0.19.1 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
+La Comuna del Granito 0.19.2 es un proyecto gratuito de desmo13. El instalador conjunto, su identidad gráfica, la campaña y la integración son parte de La Comuna del Granito. Esta distribución se ofrece gratuitamente y sin explotación comercial, de acuerdo con la autorización comunicada por el responsable del proyecto. Se mantienen las licencias y los avisos originales de cada componente. El acuerdo para esta distribución no altera las condiciones de las licencias originales.
+
+## Renovación gráfica de la 0.19.2
+
+Dirección y selección de arte de La Comuna del Granito. Las ocho láminas de referencia propias se crearon con el generador de imágenes de OpenAI para esta revisión. Se separaron, ajustaron y revisaron a la resolución de juego con Pillow. Se conservan los originales en el repositorio. Las imágenes de las ediciones anteriores se muestran para comparar la evolución visual.
+
+Dwarf Fortress Premium pertenece a sus respectivos titulares. Las texturas de la instalación de Bay 12 Games y Kitfox Games se consultaron como referencia. El visor comparativo las lee en el equipo del jugador. Los atlas distribuidos contienen solo gráficos de la Comuna. No se han importado gráficos de otros mods.
 
 ## El yunque de la Academia
 

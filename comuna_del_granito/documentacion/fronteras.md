@@ -46,7 +46,7 @@ Las [notas de Bay 12 para DF 53](https://www.bay12games.com/dwarves/) describen 
 
 La 0.19.0 conserva el combate y los objetos anteriores. No incorpora las diez armas solicitadas, máquinas de asedio operativas, munición nueva ni equipamiento industrial de invasores. No se ha comprobado el uso de máquinas personalizadas por ejércitos enemigos. Los balances de campaña, la organización de los pueblos y las decisiones de movilización son cálculos locales.
 
-Las nueve especies tienen identificadores propios y usan referencias a anatomías instaladas. No se han importado recursos de otros paquetes. Las fuentes consultadas están en [Créditos](https://github.com/desmo13/la-comuna-del-granito/blob/v0.19.0/CREDITS.md). Para ampliar el catálogo, edita `arte/fronteras.py`, regenera los archivos con Python y Pillow y actualiza las tablas de `pueblos.lua` y `frentes.lua`. Los datos de frontera se agrupan en archivos separados con el prefijo CG19. El puesto y los artículos de Intendencia conservan identificadores independientes para futuras cadenas productivas.
+Las nueve especies tienen identificadores propios y usan referencias a anatomías instaladas. No se han importado recursos de otros paquetes. Las fuentes consultadas están en [Créditos](https://github.com/desmo13/la-comuna-del-granito/blob/v0.19.0/CREDITS.md). Para ampliar el catálogo, edita `arte/fronteras.py`, prepara los PNG de mapa y ficha, regenera las referencias con Python y monta los atlas según la [guía de arte](renovacion.md) y actualiza las tablas de `pueblos.lua` y `frentes.lua`. Los datos de frontera se agrupan en archivos separados con el prefijo CG19. El puesto y los artículos de Intendencia conservan identificadores independientes para futuras cadenas productivas.
 
 ## Verificación
 

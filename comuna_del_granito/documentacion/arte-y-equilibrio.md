@@ -1,10 +1,12 @@
 # Arte y equilibrio de la versión 0.9.0
 
-![Muestrario de la Comuna](muestrario.png)
+Para los atlas nuevos consulta la [renovación de la 0.19.2](renovacion.md). El muestrario siguiente es histórico.
+
+![Muestrario histórico de la Comuna](muestrario.png)
 
 ## Vida pública · 0.14.0
 
-El archivo usa la columna 3 que se había reservado para esta institución. El pliego de prensa y el estrado del congreso ocupan las columnas 15 y 16. Las facciones comparten el estrado. La lámina de cabeceras mide 544 × 32 y la de mapa 32 × 544. Los dos dibujos nuevos se generan con `arte/insignias.py`. Ejecuta después `python arte/atlas.py` para reunir las piezas.
+El archivo, la prensa y el congreso mantienen sus columnas. Las 27 cabeceras forman un atlas horizontal de 864 × 32 y uno vertical de 32 × 864 para DFHack.
 
 ## Investigación v1 · 0.13.0
 
@@ -16,7 +18,7 @@ La Academia se identifica por el observatorio con telescopio y estandarte. Cada 
 
 ## Insignias de la versión 0.11.0
 
-El libro de leyes, la casa con corazón y el carrete identifican las cabeceras de Legislación, Bienestar y Producción automática. Son paneles, por lo que no requieren edificios físicos nuevos. Las columnas 5, 6 y 7 del atlas original de 256 × 32 píxeles contienen los dibujos. Para regenerarlos ejecuta `python arte/insignias.py` y luego `python arte/atlas.py` desde la raíz con Pillow instalado. Las fuentes de 32 × 32 están en `arte/edificios`.
+El código de leyes, el corazón sostenido entre dos manos y el telar identifican las cabeceras de Legislación, Bienestar y Producción automática. Ocupan las columnas 5, 6 y 7 del atlas. Los originales a 32 × 32 están en `arte/edificios`.
 
 ## Qué cambia en el mapa
 
@@ -66,6 +68,6 @@ La prueba compara definiciones. El resultado de cada combate también depende de
 
 ## Exteriores e interfaz de la versión 0.15.0
 
-Las columnas 17 a 21 corresponden a Exteriores, comercio, acogida, actas y reservas. Cada insignia ocupa 32 × 32 píxeles. La lámina de paneles mide 704 × 32 y la de mapa, 32 × 704. El Comisariado es una zona de reunión identificada por un emblema cuando se selecciona. Los retratos y las texturas personales pertenecen a los ciudadanos del juego.
+Las columnas 17 a 21 corresponden a Exteriores, comercio, acogida, actas y reservas. Cada insignia ocupa 32 × 32 píxeles. La lámina actual de paneles mide 864 × 32 y la de mapa, 32 × 864. El Comisariado es una zona de reunión identificada por un emblema cuando se selecciona. Los retratos y las texturas personales pertenecen a los ciudadanos del juego.
 
-Para añadir otro emblema, dibújalo en `arte/insignias.py`, actualiza el índice y el ancho en `graficos.lua` y las dimensiones esperadas en las pruebas gráficas. Regenera las dos láminas y comprueba la textura en ambas escalas. Los paneles usan `graficos.paint` para las cabeceras y `graficos.icon` para el mapa.
+Para añadir otro emblema, guarda el PNG bajo `arte/edificios`, añádelo a `arte/atlas.py`, actualiza el índice y el ancho en `graficos.lua` y las dimensiones esperadas en las pruebas gráficas. Regenera las dos láminas y comprueba la textura en ambas escalas. Los paneles usan `graficos.paint` para las cabeceras y `graficos.icon` para el mapa.

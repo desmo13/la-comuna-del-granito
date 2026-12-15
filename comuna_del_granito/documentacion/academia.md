@@ -77,6 +77,6 @@ Los consejos con afiliados pueden solicitar un proyecto disponible cuando exista
 
 El catálogo y las reglas residen en `scripts_modactive/internal/comuna/ciencia.lua`. Registra una clave estable con `add`. El orden de alta enlaza cada proyecto con el anterior. El último argumento permite un requisito cruzado. Las tablas `recipes` y `kits` describen muestras y conjuntos. Los efectos especiales se consultan mediante `state.science.done[clave]`. Actualiza los límites y pruebas del plan si amplías el catálogo.
 
-La capa nativa vive en `laboratorio.lua`. Los menús y el mapa interactivo están en `academia.lua` y `arbol.lua`. Añadir una rama requiere habilidad, abreviatura, relaciones políticas y distintivo. Los gráficos se regeneran desde el repositorio con `python arte/insignias.py` y `python arte/atlas.py`. Se conservan en el atlas los emblemas retirados para futuras ampliaciones.
+La capa nativa vive en `laboratorio.lua`. Los menús y el mapa interactivo están en `academia.lua` y `arbol.lua`. Añadir una rama requiere habilidad, abreviatura, relaciones políticas y distintivo. Los gráficos se regeneran desde el repositorio con `python arte/atlas.py` desde los PNG editables. Se conservan en el atlas los emblemas retirados para futuras ampliaciones.
 
 [Comprobaciones dentro del juego, simulaciones y lista de verificación visual](pruebas-0.13.md)

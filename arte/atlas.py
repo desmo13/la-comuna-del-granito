@@ -51,4 +51,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     for page, (page_height, sprites) in PAGES.items():
         build(page, page_height, sprites, args.comprobar)
+    import talla
+    talla.build(args.comprobar)
     print("Atlas comprobados." if args.comprobar else "Atlas reconstruidos.")

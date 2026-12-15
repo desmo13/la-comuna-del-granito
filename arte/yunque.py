@@ -2,7 +2,7 @@
 Los valores son unidades internas del juego. No modelan mecanismos físicos.
 """
 from pathlib import Path
-from PIL import Image, ImageDraw
+
 
 MOD=Path(__file__).resolve().parents[1]/'comuna_del_granito'
 PREFIX='CG191_'
@@ -142,8 +142,11 @@ def build():
     [AMMO_GRAPHICS_DIAGONAL_DEFAULT:CG191_TALLA:{j+2}:0]""")
     for i,row in enumerate(MOVILES+ESPECIES):
         key,name,_,_,_,_,_,_,cost=row
+        idx=4+i-int(i>7)
+        x,y=idx%3*3,idx//3*2
+        place='CG192_MAPA:5:0' if key=='AUTOMATA' else f'CG192_GRANDES:LARGE_IMAGE:{x}:{y}:{x+2}:{y+1}'
         graphics.append(f"""[CREATURE_GRAPHICS:CG191_{key}]
-    [DEFAULT:CG191_GUARDIANES:{i}:0:AS_IS]
+    [DEFAULT:{place}:AS_IS]
     [LIST_ICON:CG191_GUARDIANES:{i}:0:AS_IS]""")
         if cost:
             items.append(tool('ANIMA_'+key,'corazón de '+name))

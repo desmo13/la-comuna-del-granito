@@ -2,6 +2,16 @@
 
 Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigir una colonia del reino a organizar una imprenta, elegir la secretaría del partido y someter la independencia a votación. La milicia puede equiparse con fusiles de cerrojo fabricados en su propio arsenal.
 
+## 0.19.2 · Renovación gráfica en pruebas
+
+Los cinco pueblos y sus vecinos, los guardianes y las máquinas estrenan siluetas propias. La Comuna conserva las mecánicas de la 0.19.1. Los talleres muestran dos fases y los objetos, las insignias y las fichas reciben nuevos gráficos. La actualización requiere seleccionar esta versión al crear el mundo para ver todo el arte.
+
+[Comparativa de habitantes](pruebas/arte/Habitantes.png) · [Guardianes](pruebas/arte/Guardianes.png) · [Talleres](pruebas/arte/Talleres.png) · [Objetos](pruebas/arte/Objetos.png) · [Instituciones](pruebas/arte/Instituciones.png) · [Guía de arte](comuna_del_granito/documentacion/renovacion.md)
+
+[Arena con las 23 especies](pruebas/arte/Arena.png) · [Objetos, criaturas y talleres a escala 1:1](pruebas/arte/Convivencia.png) · [Sin manto](pruebas/arte/Sin-manto.png) · [Con manto](pruebas/arte/Con-manto.png)
+
+En una copia local del repositorio abre [Comparativa.html](pruebas/arte/Comparativa.html) para consultar las referencias de tu instalación de DF Premium junto a las láminas. El navegador muestra las texturas originales desde el disco del jugador.
+
 ## 0.19.1 · Arsenal y guardianes en pruebas
 
 La Academia incorpora la rama **Arsenal de la milicia**. El taller cuenta con 18 encargos propios. Los constructos tienen cuerpo, sprite y acciones del motor. El mapa de pruebas permite verlos en movimiento. Quedan pendientes el ciclo completo en fortaleza y las invasiones naturales. Necesitas un mundo nuevo.

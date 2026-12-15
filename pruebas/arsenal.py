@@ -8,7 +8,7 @@ from PIL import Image
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'arte'))
 import yunque as y
-from talla import sprite
+from talla import layout
 
 mod=y.MOD
 with tempfile.TemporaryDirectory() as tmp:
@@ -62,7 +62,9 @@ for name,count in [('guardianes',14),('talla',25)]:
         tiles=set()
         for i in range(count):
             tile=im.crop((i*32,0,i*32+32,32))
-            assert tile.tobytes()==sprite(i,name=='guardianes').tobytes()
+            folder,keys,*_=layout()[name]
+            with Image.open(root/'arte'/folder/(keys[i]+'.png')) as source:
+                assert tile.tobytes()==source.tobytes()
             tiles.add(tile.tobytes())
         assert len(tiles)==count
 print('OK · Catálogo reproducible, 21 objetos, 18 recetas, 14 unidades, 9 permisos de entidad y 39 imágenes distintas.')

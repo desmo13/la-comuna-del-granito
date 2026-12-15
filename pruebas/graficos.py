@@ -47,7 +47,7 @@ for token,x in [('WEAPON_GRAPHICS_DEFAULT',0),('WEAPON_GRAPHICS_MATERIAL',0),
     assert f'[{token}:COMUNA_MILICIA:{x}:0]' in refs
 with Image.open(graphics/'images/milicia.png') as sheet:
     areas = [sheet.crop((x,0,x+32,32)).getchannel('A').histogram()[255] for x in (0,32,64)]
-    assert areas[0] < min(areas[1:]), 'Revisar las siluetas del fusil y de los cartuchos'
+    assert min(areas)>30 and len(set(areas))==3, 'Revisar el objeto y sus orientaciones'
 with Image.open(graphics/'images/instituciones.png') as atlas:
     assert atlas.size == (864,32)
 print("OK: dimensiones, arte editable, fases, coordenadas y páginas de instituciones.")
@@ -75,12 +75,9 @@ with Image.open(graphics/'images/fronteras.png') as atlas:
     for i,row in enumerate(fronteras.PEOPLE):
         assert fronteras.creature(row) in creatures
         if i<5: assert fronteras.polity(row,fronteras.POLITIES[i]) in entities
-        for kind in ('LIST_ICON','DEFAULT'):
-            assert f'[{kind}:CG19_FRONTERAS:{i}:0:AS_IS]' in refs
-        sprite=fronteras.sprite(row)
-        tile=Image.new('RGBA',(32,32))
-        tile.paste(sprite,((32-sprite.width)//2,32-sprite.height))
-        assert tile.tobytes()==atlas.crop((i*32,0,i*32+32,32)).tobytes()
-        tiles.add(tile.tobytes())
+        assert f'[LIST_ICON:CG19_FRONTERAS:{i}:0:AS_IS]' in refs
+        with Image.open(root/'arte/fichas'/('CG19_'+row[0]+'.png')) as tile:
+            assert tile.tobytes()==atlas.crop((i*32,0,i*32+32,32)).tobytes()
+            tiles.add(tile.tobytes())
     assert len(tiles)==9
-print('OK · Nueve criaturas, cinco pueblos, iconos, códigos aislados y atlas reproducible.')
+print('OK · Nueve criaturas, cinco pueblos e iconos independientes.')

@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 0.19.2 · Renovación gráfica en pruebas
+
+- 23 cuerpos y 23 iconos de lista independientes. Los habitantes pequeños usan una celda. Las figuras de mayor tamaño se componen en una región de 3 × 2.
+- Capas de vestuario para los cinco pueblos, sin cambios de inventario.
+- Tres talleres con fases de obra y acabado. También se renovaron la hoja impresa, los objetos del arsenal, los sellos, los corazones y las 27 insignias.
+- Ocho láminas originales separadas de los PNG de edición y de los atlas instalados. Comparativa y comprobaciones en la [guía de arte](comuna_del_granito/documentacion/renovacion.md).
+- Se conservan las mecánicas y permisos de la 0.19.1, Urist Habla Español y las licencias. Siguen pendientes las comprobaciones en fortaleza indicadas en la edición anterior.
+
 ## 0.19.1 · Arsenal y guardianes · Versión de prueba
 
 - Cuatro objetos individuales, cuatro clases de gemas, diez corazones, tres sellos persistentes como objetos del mapa y 18 recetas del arsenal.

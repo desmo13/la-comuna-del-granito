@@ -1,4 +1,8 @@
-# Instalación conjunta · La Comuna del Granito 0.19.1
+# Instalación conjunta · La Comuna del Granito 0.19.2
+
+## Renovación gráfica
+
+Este paquete actualiza el arte de la 0.19.1. Selecciona La Comuna del Granito 0.19.2 en **Mods** al crear un mundo nuevo o una arena. La copia de un mod que DF conserva en un mundo existente puede seguir usando los atlas antiguos. Conserva esa copia y tus guardados. Las láminas de trabajo se incluyen únicamente en el repositorio.
 
 ## Antes de empezar
 
@@ -8,7 +12,7 @@ Para la campaña, instala [DFHack en Steam](https://store.steampowered.com/app/2
 
 ## Instalador recomendado
 
-1. Utiliza **Instalar-La-Comuna-0.19.1.exe** del paquete de pruebas local. Es un ejecutable sin firma digital. Comprueba su SHA-256 con el archivo SHA256SUMS.txt adjunto. El ZIP no es necesario para usar el instalador.
+1. Utiliza **Instalar-La-Comuna-0.19.2.exe** del paquete de pruebas local. Es un ejecutable sin firma digital. Comprueba su SHA-256 con el archivo SHA256SUMS.txt adjunto. El ZIP no es necesario para usar el instalador.
 2. Revisa la ruta detectada. Si tienes varias bibliotecas, utiliza **Examinar** para elegir la carpeta que contiene `Dwarf Fortress.exe`. Si pegas la ruta, pulsa **Detectar**.
 3. En **Instalar o actualizar** marca solo los componentes principales que quieras gestionar. El instalador conserva los demás. Cuando seleccionas Urist, sus casillas representan la configuración que quedará activa. Desmarcar el corrector desactiva también la revisión de párrafos.
 4. Si falta dfhooks, marca el cargador. Si ya existe, se conserva. El enlace de DFHack abre su página de Steam. Si solicitas la Comuna y falta DFHack, también puedes abrir la instalación en Steam tras confirmarlo. Steam gestiona su instalación y sus actualizaciones.
@@ -21,7 +25,7 @@ La traducción general se aplica al juego desde el arranque. Los mundos guardado
 
 | Componente | Función |
 | --- | --- |
-| La Comuna del Granito | Campaña de DFHack en castellano. Incluye la rama experimental del arsenal y catorce nuevas unidades de fantasía. Crea un mundo nuevo con la versión 0.19.1. |
+| La Comuna del Granito | Campaña de DFHack en castellano. Incluye la rama experimental del arsenal y catorce nuevas unidades de fantasía. Crea un mundo nuevo con la versión 0.19.2. |
 | Urist Habla Español | Diccionario de dfint y NUXX-G, módulo 1.1.1, configuración, tabla y fuente CP850. |
 | Corrector y párrafos | Reglas en tiempo real para texto generado, leyendas, conversaciones, combates y descripciones. El resultado depende del tipo de texto que entregue el juego. |
 | Nombres compuestos | Ajusta las palabras del generador de nombres. |

@@ -6,13 +6,13 @@ Este paquete actualiza el arte de la 0.19.1. Selecciona La Comuna del Granito 0.
 
 ## Antes de empezar
 
-Usa Windows de 64 bits, .NET Framework 4.7.1 o posterior y **Dwarf Fortress 53.17 de Steam**. Se admite la compilación Windows x64 cuya huella figura en [la documentación técnica](https://github.com/desmo13/la-comuna-del-granito/tree/v0.19.0/instalador). Si cambia el ejecutable, espera un paquete compatible. Cierra el juego antes de instalar, actualizar, retirar o restaurar.
+Usa Windows de 64 bits, .NET Framework 4.7.1 o posterior y **Dwarf Fortress 53.17 de Steam**. Se admite la compilación Windows x64 cuya huella figura en [la documentación técnica](https://github.com/desmo13/la-comuna-del-granito/tree/v0.19.2/instalador). Si cambia el ejecutable, espera un paquete compatible. Cierra el juego antes de instalar, actualizar, retirar o restaurar.
 
 Para la campaña, instala [DFHack en Steam](https://store.steampowered.com/app/2346660/) de la rama 53.17 y ejecútalo con el juego una vez. La referencia de desarrollo es 53.17-r1. La traducción puede instalarse sin DFHack. El cargador compartido dfhooks y DFHack son componentes distintos.
 
 ## Instalador recomendado
 
-1. Utiliza **Instalar-La-Comuna-0.19.2.exe** del paquete de pruebas local. Es un ejecutable sin firma digital. Comprueba su SHA-256 con el archivo SHA256SUMS.txt adjunto. El ZIP no es necesario para usar el instalador.
+1. Descarga [**Instalar-La-Comuna-0.19.2.exe**](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.2/Instalar-La-Comuna-0.19.2.exe). Es un ejecutable sin firma digital. Comprueba su SHA-256 con el archivo SHA256SUMS.txt adjunto. El ZIP no es necesario para usar el instalador.
 2. Revisa la ruta detectada. Si tienes varias bibliotecas, utiliza **Examinar** para elegir la carpeta que contiene `Dwarf Fortress.exe`. Si pegas la ruta, pulsa **Detectar**.
 3. En **Instalar o actualizar** marca solo los componentes principales que quieras gestionar. El instalador conserva los demás. Cuando seleccionas Urist, sus casillas representan la configuración que quedará activa. Desmarcar el corrector desactiva también la revisión de párrafos.
 4. Si falta dfhooks, marca el cargador. Si ya existe, se conserva. El enlace de DFHack abre su página de Steam. Si solicitas la Comuna y falta DFHack, también puedes abrir la instalación en Steam tras confirmarlo. Steam gestiona su instalación y sus actualizaciones.

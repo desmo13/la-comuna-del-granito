@@ -1,0 +1,33 @@
+1 ciudadanos 7 96 98 130
+1 obra Carpenters 1 90 95 130
+1 obra Mechanics 2 99 94 130
+1 obra Masons 3 100 101 130
+1 orden ConstructTable 3
+1 orden ConstructBlocks 3
+1 orden ConstructMechanisms 2
+6201 obra Custom 4 93 101 130
+6201 obra Table 5 92 104 130
+6201 mesa 5
+6201 obra Table 6 92 103 130
+6201 mesa 6
+6201 obra Table 7 94 104 130
+6201 mesa 7
+6701 Academia 8 3
+6701 estudio censo Tandas encargadas: 1
+9301 estudio intendencia Muestras en serie. Cada tanda se valida por separado.
+12601 estudio alba Tandas encargadas: 1
+14801 estudio series Tandas encargadas: 1
+16101 estudio eco Muestras en serie. Cada tanda se valida por separado.
+19701 estudio socorro Muestras en serie. Cada tanda se valida por separado.
+22401 estudio relevo Muestras en serie. Cada tanda se valida por separado.
+25801 estudio anima Muestras en serie. Cada tanda se valida por separado.
+31301 final 8
+31301 sello alba Sello n.º 748 entregado junto a Sigun Tanmörul.
+31301 sello eco Sello n.º 749 entregado junto a Sigun Tanmörul.
+31301 sello anima Sello n.º 750 entregado junto a Sigun Tanmörul.
+31301 orden ConstructMechanisms 4
+31301 orden CG191_REVOLVER 1
+31301 orden CG191_GEMA_REVOLVER 1
+31301 orden CG191_ANIMA_AUTOMATA 1
+37601 corazon 765 Ha despertado autómata ametrallador.
+37601 segunda El corazón ya no está disponible.

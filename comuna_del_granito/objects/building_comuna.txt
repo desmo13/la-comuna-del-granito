@@ -28,8 +28,8 @@ building_comuna
     [COLOR:0:1:7:0:0]
     [TILE:1:1:240]
     [COLOR:1:1:6:0:1]
-    [BUILD_ITEM:2:BLOCKS:NONE:NONE:NONE]
-    [BUILD_ITEM:1:TRAPPARTS:NONE:NONE:NONE]
+    [BUILD_ITEM:4:BLOCKS:NONE:NONE:NONE]
+    [BUILD_ITEM:2:TRAPPARTS:NONE:NONE:NONE]
     [TOOLTIP:Abastece a las escuadras de la fortaleza con fusiles y cartuchos.]
 
 [BUILDING_WORKSHOP:COMUNA_SOCORRO]

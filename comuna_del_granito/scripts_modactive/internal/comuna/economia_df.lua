@@ -96,7 +96,8 @@ function stocks(visit)
     for _,item in ipairs(df.global.world.items.other.IN_PLAY) do
         local typ=df.item_type[item:getType()]
         local k=materials[typ] or (edible[typ] and 'food')
-        if (k or plants[typ] or typ=='BAR' or typ=='BOULDER' or typ=='BARREL' or typ=='TOOL') and accessible(item) then
+        if (k or plants[typ] or typ=='BAR' or typ=='BOULDER' or typ=='BARREL'
+            or (typ=='TOOL' and item:hasToolUse(df.tool_uses.FOOD_STORAGE))) and accessible(item) then
             if plants[typ] or typ=='BAR' or typ=='BOULDER' then
                 local m=dfhack.matinfo.decode(item)
                 if typ=='PLANT' and m then
@@ -115,8 +116,7 @@ function stocks(visit)
                     elseif m.material.id=='COAL' then k='fuel' end
                 end
             elseif typ=='BARREL' or typ=='TOOL' then
-                if (typ=='BARREL' or item:hasToolUse(df.tool_uses.FOOD_STORAGE))
-                    and #dfhack.items.getContainedItems(item)==0 then k='containers' end
+                if #dfhack.items.getContainedItems(item)==0 then k='containers' end
             end
             if k then
                 s[k]=s[k]+item:getStackSize()

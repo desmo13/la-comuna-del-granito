@@ -195,6 +195,7 @@ function review(e)
     if settings.factor==0 or s.regime~='commune' or not s.foreign.independence or d.stock.pop<settings.pop or
         e.day-s.foreign.independence<settings.grace or e.day-d.since<settings.grace or next(d.native) or
         d.lastSiege and e.day-d.lastSiege<84 then return end
+    if e.prepareProfiles then e.prepareProfiles(e) end
     local best,highest
     for key,p in pairs(s.foreign.partners) do
         local crown=p.crown and s.foreign.rejectedCrown and not p.recognition

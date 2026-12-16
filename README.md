@@ -2,6 +2,14 @@
 
 Campaña en castellano para el modo Fortaleza de Dwarf Fortress. Pasas de dirigir una colonia del reino a organizar una imprenta, elegir la secretaría del partido y someter la independencia a votación. La milicia puede equiparse con fusiles de cerrojo fabricados en su propio arsenal.
 
+## 0.19.3 · Equilibrio y estabilidad
+
+[**Instalador de Windows x64**](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.3/Instalar-La-Comuna-0.19.3.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.3/La-Comuna-del-Granito-0.19.3.zip) · [Pruebas, capturas y resultados](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.3/Ensayos-0.19.3.zip) · [SHA-256](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.3/SHA256SUMS.txt) · [Instalación](INSTALACION.md)
+
+El arsenal requiere metal y trabajo de taller. La Academia conserva los sellos. El límite de guardianes depende de la población adulta y los pueblos fronterizos usan umbrales de población para los asedios. Se conservan todos los gráficos de la 0.19.2. **Crea un mundo nuevo** con esta versión.
+
+Consulta el [informe de equilibrio](comuna_del_granito/documentacion/equilibrio-193.md) para ver las cantidades, los 424 duelos, las pruebas en Fortaleza y sus límites. La generación de aliados militares se ha observado en el mundo de prueba. Sigue pendiente observar una invasión espontánea.
+
 ## 0.19.2 · Renovación gráfica
 
 [**Descargar instalador para Windows x64**](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.2/Instalar-La-Comuna-0.19.2.exe) · [ZIP manual](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.2/La-Comuna-del-Granito-0.19.2.zip) · [Comparativa y capturas](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.2/Comparativa-0.19.2.zip) · [SHA-256](https://github.com/desmo13/la-comuna-del-granito/releases/download/v0.19.2/SHA256SUMS.txt) · [Instalación](INSTALACION.md)
@@ -117,10 +125,10 @@ Publica **La Voz del Granito**, elige a quien firma y sigue cómo cambian las po
 
 [Guía de sesiones, consejos y fundidores](comuna_del_granito/README.md#carga-de-partidas)
 
-## Empezar una campaña con la 0.19.2
+## Empezar una campaña con la 0.19.3
 
 1. Instala Dwarf Fortress 53.17 y DFHack 53.17-r1. Si instalas DFHack desde Steam, ábrelo una vez.
-2. Abre el [instalador o el ZIP manual de la 0.19.2](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.19.2). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
+2. Abre el [instalador o el ZIP manual de la 0.19.3](https://github.com/desmo13/la-comuna-del-granito/releases/tag/v0.19.3). Para la campaña, selecciona La Comuna del Granito o copia solo su carpeta en `mods`. [Guía de instalación](INSTALACION.md)
 3. En **Crear mundo → Mods**, activa **La Comuna del Granito** después del contenido base y embarca con una civilización enana.
 4. En **Órdenes de trabajo**, pulsa **Secretaría** para nombrar al provisional y configurar pesca, ordeño, cubos y barriles. Puedes encargar trabajos a mano desde ese mismo panel.
 5. Construye la imprenta y encarga una hoja para abrir el primer congreso. Pulsa **Congreso** en la imprenta, convoca el pleno anual y elige una candidatura.

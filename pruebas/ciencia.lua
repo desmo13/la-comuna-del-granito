@@ -141,6 +141,7 @@ local raw={job_type={},workshop_type={[0]='Carpenters'},building_type={Workshop=
         {id=31,jobs={},getType=function() return 1 end,getSubtype=function() return 0 end,
          getBuildStage=function() return 1 end,getMaxBuildStage=function() return 1 end}
     }}}}}
+raw.global.world.buildings.other={WORKSHOP_ANY=raw.global.world.buildings.all,FURNACE_ANY={}}
 local stock={wood=1}
 local submitted={}
 local lab=module('laboratorio',{df=raw,require=function() return {listpairs=ipairs} end,

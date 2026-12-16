@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 0.19.3 · Equilibrio y estabilidad
+
+- La construcción del arsenal exige cuatro bloques y dos mecanismos. Los encargos avanzados consumen barras, conservan el sello y reducen los lotes. La producción de corazones requiere además mecanismos y bloques.
+- Los constructos pierden inmunidades, reducen su movilidad y dejan de producir estatuas magistrales al caer. La capacidad de la colonia es un guardián más uno por cada 25 adultos, hasta ocho. El despertar admite productos terminados que esperan transporte en el arsenal.
+- Se escalonan los umbrales de población de los cinco pueblos y se revisan sus permisos militares. Los asedios pertenecen al motor de DF.
+- Defensa evita preparar información de pantalla durante el parte diario. Academia y planes trabajan con saldos independientes. Intendencia reutiliza el inventario diario.
+- Se conservan los gráficos, el instalador conjunto, Urist y sus licencias. Se requiere un mundo nuevo. [Pruebas y limitaciones](comuna_del_granito/documentacion/equilibrio-193.md).
+
 ## 0.19.2 · Renovación gráfica en pruebas
 
 - 23 cuerpos y 23 iconos de lista independientes. Los habitantes pequeños usan una celda. Las figuras de mayor tamaño se componen en una región de 3 × 2.

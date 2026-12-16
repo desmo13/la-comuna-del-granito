@@ -33,7 +33,7 @@ env.dfhack={world={isFortressMode=yes},df2utf=function(s)return s end,
     units={getCitizens=function()return {citizen} end,isAdult=yes,getVisibleName=yes,
         getCasteRaw=function()return {caste_name={[0]='guardián'}} end,
         create=function() if broken then error('Fallo de la API') end
-            return {pos={assign=yes},flags1={}} end}}
+            return {race=1,pos={assign=yes},flags1={}} end,isDead=function(u)return u.dead end}}
 env.reqscript=function()return {facilities=function()return 1 end,accessible=function()return not blocked end} end
 run('yunque')
 env.issue(state,'alba')
@@ -62,4 +62,34 @@ env.wake(state,2)
 env.wake(state,2)
 assert(#active==1 and active[1].civ_id==3 and active[1].flags1.tame and occ.unit)
 assert(it.flags.removed and #env.hearts()==0)
+local another=tool(3,8)
+assert(env.capacity()==1)
+assert(env.wake(state,3):find('Cupo') and not another.flags.removed)
+active[1].dead=true
+occ.unit=false
+env.wake(state,3)
+assert(another.flags.removed and #active==2)
+-- Un producto terminado sigue en el taller hasta que un porteador lo retire.
+local shop={centerx=4,centery=4,z=0,getType=function()return 3 end,getCustomType=function()return 4 end}
+env.df.building_type={Workshop=3}
+env.df.building_def_workshopst={find=function()return {code='COMUNA_ARSENAL'} end}
+env.dfhack.items.getHolderBuilding=function() return shop end
+env.dfhack.items.getContainer=function() return nil end
+env.dfhack.maps.isValidTilePos=yes
+env.dfhack.maps.canWalkBetween=yes
+local fresh=tool(4,8)
+fresh.flags.on_ground=false
+active[2].dead=true
+assert(#env.hearts()==1 and env.wake(state,4):find('Despeja') and not fresh.flags.removed)
+occ.unit=false
+assert(env.wake(state,4):find('despertado') and fresh.flags.removed and #active==3)
+assert(env.wake(state,4):find('disponible') and #active==3)
+local function limit(n)
+    local list={}
+    for i=1,n do list[i]=citizen end
+    env.dfhack.units.getCitizens=function()return list end
+    local _,max=env.capacity()
+    return max
+end
+assert(limit(24)==1 and limit(25)==2 and limit(100)==5 and limit(200)==8)
 print('OK · Simulación del sello, reserva, bloqueo del estudio, casilla, fallo de creación y consumo único.')

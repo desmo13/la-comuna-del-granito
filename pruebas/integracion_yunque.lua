@@ -23,7 +23,9 @@ for _,e in ipairs(raws.entities.all) do
     local count,objects=0,0
     for _,a in ipairs(e.animal) do
         if a.token:match('^CG191_') then
-            assert(a.flags.ALWAYS_SIEGE and a.flags.ALWAYS_PRESENT)
+            assert(a.flags.ALWAYS_PRESENT)
+            assert(e.code:match('^CG19_') and a.flags.ALWAYS_SIEGE or
+                   not e.code:match('^CG19_') and a.flags.NEVER_SIEGE,e.code)
             count=count+1
         end
     end
@@ -50,7 +52,7 @@ end
 assert(rights==9,'Faltan permisos de entidades.')
 for i,r in ipairs(raws.reactions.reactions) do
     if r.code:match('^CG191_') then
-        assert(permitted[i] and #r.reagents==2 and #r.products==1,r.code)
+        assert(permitted[i] and #r.reagents==(r.code:match('^CG191_ANIMA_') and 4 or r.code:match('^CG191_GEMA_') and 2 or 3) and #r.products==1,r.code)
         local seal=r.reagents[0]
         assert(seal.flags.PRESERVE_REAGENT and seal.item_subtype>=0,r.code)
         local p=r.products[0]

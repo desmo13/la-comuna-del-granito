@@ -44,22 +44,23 @@ function spec(s,lot,stock,busy,shop,fiber)
 end
 function order(e,lot)
     local shop
-    for _,b in ipairs(df.global.world.buildings.all) do
+    for _,b in ipairs(df.global.world.buildings.other.WORKSHOP_ANY) do
         if b:getType()==df.building_type.Workshop and df.workshop_type[b:getSubtype()]==lot.shop
             and b:getBuildStage()==b:getMaxBuildStage() then shop=b.id;break end
     end
     local id=df.job_type[lot.job]
     if not id then return 'Trabajo no disponible en esta versión.' end
-    local busy=false
+    if not shop then return "Falta un taller terminado." end
     for _,o in ipairs(df.global.world.manager_orders.all) do
-        if o.job_type==id then busy=true;break end
+        if o.job_type==id then return 'Ya existe una orden o un trabajo de este tipo.' end
     end
     for _,j in require('utils').listpairs(df.global.world.jobs.list) do
-        if j.job_type==id then busy=true;break end
+        if j.job_type==id then return 'Ya existe una orden o un trabajo de este tipo.' end
     end
-    local stock=reqscript('internal/comuna/economia_df').stocks()
+    -- El parte del día ya contiene el inventario. La orden manual requiere lectura actual.
+    local stock=e.currentStock or reqscript('internal/comuna/economia_df').stocks()
     local fiber=lot.material~='cloth' or reqscript('internal/comuna/textiles_df').stock().fabric.cloth>0
-    local o,msg=spec(e.s,lot,stock,busy,shop,fiber)
+    local o,msg=spec(e.s,lot,stock,false,shop,fiber)
     if not o then return msg end
     local ok=pcall(reqscript('workorder').create_orders,{o},true)
     if not ok then return 'El gestor rechazó la orden.' end

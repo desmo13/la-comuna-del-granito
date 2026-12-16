@@ -1,8 +1,8 @@
 param([Parameter(Mandatory=$true)][string]$Salida)
 $ErrorActionPreference = 'Stop'
 $destino = (Resolve-Path -LiteralPath $Salida).Path
-$zip = Join-Path $destino 'La-Comuna-del-Granito-0.19.2.zip'
-$exe = Join-Path $destino 'Instalar-La-Comuna-0.19.2.exe'
+$zip = Join-Path $destino 'La-Comuna-del-Granito-0.19.3.zip'
+$exe = Join-Path $destino 'Instalar-La-Comuna-0.19.3.exe'
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $refs = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 if (!(Test-Path -LiteralPath $zip)) {throw 'Primero genera el ZIP con preparar.py.'}

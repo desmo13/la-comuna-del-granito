@@ -1,5 +1,7 @@
 # El yunque de la Academia · 0.19.1 en pruebas
 
+> Documento histórico. Consulta los [costes y las pruebas de la 0.19.3](equilibrio-193.md) para jugar con la edición 22.
+
 **Usa un mundo nuevo con La Comuna activada y DFHack 53.17-r1.** Hay dos ensayos reales en la arena. Faltan una partida completa en fortaleza, la persistencia tras guardar y una invasión espontánea. Conserva tus partidas de la 0.19.0 con su versión original.
 
 ## De la Academia al taller

@@ -13,7 +13,8 @@ local catalog={
 }
 local function workplaces()
     local result={}
-    for _,b in ipairs(df.global.world.buildings.all) do
+    for _,group in ipairs({'ACTIVITY_ZONE','WORKSHOP_ANY','FURNACE_ANY'}) do
+      for _,b in ipairs(df.global.world.buildings.other[group]) do
         local t=b:getType()
         if t==df.building_type.Civzone then
             if b.type==df.civzone_type.ClayCollection and b.spec_sub_flag.active then result.clay=true end
@@ -23,6 +24,7 @@ local function workplaces()
             local key=enum[b:getSubtype()]
             if key and not result[key] then result[key]=b.id end
         end
+      end
     end
     return result
 end
@@ -102,6 +104,9 @@ function dispatch(plan,log,day,stock,reactions,managed,laws,tech,delayed,defense
         if a.rate~=b.rate then return a.rate<b.rate end
         return a.key<b.key
     end)
+    local balance={}
+    for k,v in pairs(stock) do balance[k]=v end
+    stock=balance
     local shops,busy=workplaces(),inProgress(reactions)
     local assigned={}
     local remainingDays=336-(day-plan.start)%336
@@ -118,13 +123,20 @@ function dispatch(plan,log,day,stock,reactions,managed,laws,tech,delayed,defense
                 order.amount_total=w.relief and 1 or math.min(32767,(deficit+remainingDays-1)//remainingDays)
                 local resource=catalog[k].resource
                 if resource then order.amount_total=math.min(order.amount_total,stock[resource]) end
+                -- En DF una cantidad cero significa repetir indefinidamente.
+                if order.amount_total<1 then
+                    status[k]='No hay material libre para otra tanda'
+                    goto siguiente
+                end
                 local ok,err=pcall(reqscript('workorder').create_orders,{order},true)
+                if ok and resource then stock[resource]=stock[resource]-order.amount_total end
                 status[k]=ok and (order.amount_total==1 and 'Tanda encargada' or ('%d tandas encargadas'):format(order.amount_total))
                     or 'El gestor rechazó la orden'
                 if not ok then dfhack.printerr(err) end
                 assigned[order.workshop_id]=ok
             end
         end
+        ::siguiente::
     end
     return status
 end

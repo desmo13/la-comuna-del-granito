@@ -77,14 +77,19 @@ local function available(state,now)
     return list
 end
 local function inventory(stock)
-    local s={stock=stock or economy.stocks(),busy={},shops={},products={}}
-    for _,b in ipairs(df.global.world.buildings.all) do
+    -- Reservar prototipos en un saldo privado, sin descontar dos veces del plan.
+    local balance={}
+    for k,v in pairs(stock or economy.stocks()) do balance[k]=v end
+    local s={stock=balance,busy={},shops={},products={}}
+    for _,group in ipairs({'WORKSHOP_ANY','FURNACE_ANY'}) do
+      for _,b in ipairs(df.global.world.buildings.other[group]) do
         local kind=b:getType()
         if (kind==df.building_type.Workshop or kind==df.building_type.Furnace) and finished(b) then
             local e=kind==df.building_type.Workshop and df.workshop_type or df.furnace_type
             local k=e[b:getSubtype()]
             if k and #b.jobs==0 then s.shops[k]=b.id end
         end
+      end
     end
     local function mark(job)
         local k=df.job_type[job.job_type]

@@ -74,7 +74,7 @@ df={job_type=enum({'PrepareMeal','CustomReaction','Dig','SmeltOre','MakeCrafts',
     job_type_class=enum({'Manufacture','Hauling','Medicine'}),item_type=enum({'NONE','DRINK','FOOD'}),
     logic_condition_type={LessThan=7},building_type={Civzone=1,Workshop=2,Furnace=3},
     workshop_type=enum({'Carpenters','Kitchen','Still','Leatherworks'}),furnace_type=enum({'Smelter','Kiln'}),
-    civzone_type={ClayCollection=89},global={cur_year=1,cur_year_tick=0,world={manager_orders={all={}},jobs={list={}},buildings={all={}}}}}
+    civzone_type={ClayCollection=89},global={cur_year=1,cur_year_tick=0,world={manager_orders={all={}},jobs={list={}},buildings={other={ACTIVITY_ZONE={},WORKSHOP_ANY={},FURNACE_ANY={}}}}}}
 df.job_type.attrs={}
 for i=1,11 do df.job_type.attrs[i]={type=1,item=1} end
 df.job_type.attrs[df.job_type.Suture].type=3
@@ -88,7 +88,7 @@ assert(not native.sector({job_type=9},reactions))
 local orders=loadModule('ordenes_plan',{require=function() return {listpairs=ipairs} end})
 local created={}
 modules.workorder={create_orders=function(spec) table.insert(created,copy(spec[1])) end}
-df.global.world.buildings.all={{id=21,getType=function() return 2 end,getSubtype=function() return 1 end,
+df.global.world.buildings.other.WORKSHOP_ANY={{id=21,getType=function() return 2 end,getSubtype=function() return 1 end,
     getBuildStage=function() return 3 end,getMaxBuildStage=function() return 3 end}}
 local production={goals=model.goals(),years={},start=0}
 for _,k in ipairs({'industria','vivienda','sanidad'}) do production.goals[k]={auto=true,target=5,priority=1} end
@@ -103,6 +103,7 @@ assert(#created==0 and delay.vivienda:find('sobrecarga') and delay.sanidad:find(
 assert(manual.amount_total==9)
 local status=orders.dispatch(production,log2,10,stock,reactions)
 assert(#created==1 and created[1].job=='ConstructBed' and created[1].amount_total==1 and created[1].frequency=='OneTime')
+assert(stock.wood==10,'El plan ha modificado el inventario diario')
 assert(manual.amount_total==9 and manual.item_conditions[1]==nil and status.industria:find('Ya hay',1,true))
 df.global.world.manager_orders.all[2]={job_type=df.job_type.ConstructBed,item_conditions={}}
 orders.dispatch(production,log2,11,stock,reactions)
@@ -120,7 +121,7 @@ assert(orders.spec('metal',stock,{Smelter=6},reactions).material==stock.oreToken
 assert(orders.spec('milicia',stock,{Leatherworks=2},reactions).item_conditions[1].item_type=='SKIN_TANNED')
 df.global.world.manager_orders.all={}
 df.global.world.jobs.list={}
-df.global.world.buildings.all[2]={id=22,getType=function() return 2 end,getSubtype=function() return 4 end,
+df.global.world.buildings.other.WORKSHOP_ANY[2]={id=22,getType=function() return 2 end,getSubtype=function() return 4 end,
     getBuildStage=function() return 1 end,getMaxBuildStage=function() return 1 end}
 production.goals.milicia={auto=true,target=100,priority=1}
 production.goals.industria.target=100
@@ -135,7 +136,7 @@ production.goals.sanidad.auto=false
 local nextOrder=#created+1
 orders.dispatch(production,log2,335,stock,reactions,false,{}, {ritmo=1})
 assert(created[nextOrder].job=='ConstructBed')
-df.global.world.buildings.all[3]={id=23,getType=function() return 2 end,getSubtype=function() return 2 end,
+df.global.world.buildings.other.WORKSHOP_ANY[3]={id=23,getType=function() return 2 end,getSubtype=function() return 2 end,
     getBuildStage=function() return 1 end,getMaxBuildStage=function() return 1 end}
 modules['comuna-reservas']={planBatch=function(id) return {workshop_id=id,job='PrepareMeal'} end}
 production.goals.campo={auto=true,target=1,priority=1}

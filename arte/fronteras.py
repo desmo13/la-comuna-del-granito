@@ -45,19 +45,21 @@ def polity(row,settings):
     key=row[0]
     language,biome,season,limit,value=settings
     # Umbrales nativos de progreso. Dependen también de la dificultad del mundo.
-    pop,prod,trade={'KOBOLD':(3,1,1),'RATA':(3,1,2),'ORCO':(4,1,1),
-                    'SAURIO':(4,2,1),'UMBRIO':(5,2,2)}[key]
+    pop,prod,trade={'KOBOLD':(3,0,0),'RATA':(4,0,0),'ORCO':(4,0,0),
+                    'SAURIO':(5,0,0),'UMBRIO':(5,0,0)}[key]
     ethics='REQUIRED' if key in ('ORCO','UMBRIO') else 'ONLY_IF_SANCTIONED'
     lines=[f'[ENTITY:CG19_{key}]',f'[CREATURE:CG19_{key}]',f'[TRANSLATION:{language}]',
            '[FRIENDLY_COLOR:6:0:1]','[DEFAULT_SITE_TYPE:CITY]','[LIKES_SITE:CITY]','[TOLERATES_SITE:CITY]',
            f'[START_BIOME:{biome}]','[BIOME_SUPPORT:ALL_MAIN:1]',f'[ACTIVE_SEASON:{season}]',
            '[MAX_STARTING_CIV_NUMBER:1]','[MAX_POP_NUMBER:1200]',f'[MAX_SITE_POP_NUMBER:{limit}]',
            '[RELIGION:PANTHEON]','[VARIABLE_POSITIONS:ALL]','[SITE_VARIABLE_POSITIONS:ALL]',
-           '[BUILDS_OUTDOOR_FORTIFICATIONS]','[SIEGER]',f'[PROGRESS_TRIGGER_POP_SIEGE:{pop}]',
+           '[STONE_PREF]','[OUTDOOR_WOOD]','[BUILDS_OUTDOOR_FORTIFICATIONS]','[SIEGER]',
+           f'[PROGRESS_TRIGGER_POPULATION:{pop}]','[PROGRESS_TRIGGER_PRODUCTION:0]','[PROGRESS_TRIGGER_TRADE:0]',
+           f'[PROGRESS_TRIGGER_POP_SIEGE:{pop}]',
            f'[PROGRESS_TRIGGER_PROD_SIEGE:{prod}]',f'[PROGRESS_TRIGGER_TRADE_SIEGE:{trade}]',
            f'[VALUE:{value}:35]','[ETHIC:KILL_ENTITY_MEMBER:PUNISH_EXILE]',f'[ETHIC:KILL_NEUTRAL:{ethics}]',
            '[ETHIC:KILL_ENEMY:ACCEPTABLE]','[ETHIC:THEFT:PUNISH_EXILE]','[ETHIC:ASSAULT:PUNISH_EXILE]']
-    lines+=['[PERMITTED_JOB:'+j+']' for j in ('MINER','CARPENTER','MASON','PLANTER','COOK','BREWER','WEAVER','CLOTHIER','LEATHERWORKER','BONE_CARVER','STONECRAFTER','WOODCRAFTER')]
+    lines+=['[PERMITTED_JOB:'+j+']' for j in ('MINER','FURNACE_OPERATOR','CARPENTER','MASON','PLANTER','COOK','BREWER','WEAVER','CLOTHIER','LEATHERWORKER','BONE_CARVER','STONECRAFTER','WOODCRAFTER')]
     return '\n'.join(lines)
 
 def build():

@@ -161,12 +161,14 @@ function open(state,save,back)
                     tell(forge.issue(state,p.key),refresh)
                 end)
                 if p.key=='anima' then
+                    local used,limit=forge.capacity()
+                    body[#body+1]=('Guardianes locales · %d/%d. Uno inicial y otro por cada 25 adultos, hasta ocho.'):format(used,limit)
                     for _,heart in ipairs(forge.hearts()) do
                         rows[#rows+1]=row('Despertar · '..heart.name..' · '..heart.count,function()
                             tell(forge.wake(state,heart.id),refresh)
                         end)
                     end
-                    body[#body+1]='Solo aparecen corazones libres, en el suelo y a la vista.'
+                    body[#body+1]='Corazones libres y visibles en el suelo o en el arsenal.'
                 end
             end
             local kit=science.kits[p.key]

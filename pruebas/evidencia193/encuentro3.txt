@@ -1,0 +1,291 @@
+5500 927 (94,102) heridas 0 activo
+5500 930 (94,103) heridas 0 activo
+5502 927 ataque 48
+5502 930 ataque 1
+5508 930 ataque 2
+5510 927 ataque 49
+5512 930 ataque 5
+5516 930 ataque 6
+5518 927 ataque 51
+5518 930 ataque 9
+5520 930 ataque 10
+5522 930 ataque 11
+5528 930 ataque 13
+5530 930 ataque 14
+5532 930 ataque 15
+5534 930 ataque 16
+5536 930 ataque 17
+5539 930 ataque 19
+5542 930 ataque 21
+5546 930 ataque 22
+5550 927 (93,102) heridas 0 activo
+5550 930 (95,101) heridas 1 activo
+5550 930 ataque 23
+5553 927 ataque 54
+5556 930 ataque 26
+5560 930 ataque 27
+5564 930 ataque 28
+5569 930 ataque 31
+5573 930 ataque 32
+5581 930 ataque 34
+5583 927 ataque 57
+5585 930 ataque 35
+5586 930 ataque 37
+5590 930 ataque 38
+5594 930 ataque 39
+5597 930 ataque 42
+5600 927 (96,101) heridas 0 activo
+5600 930 (98,103) heridas 2 activo
+5604 930 ataque 43
+5605 927 ataque 59
+5616 930 ataque 47
+5626 930 ataque 50
+5630 930 ataque 51
+5634 930 ataque 52
+5638 930 ataque 53
+5640 930 ataque 54
+5642 930 ataque 55
+5646 930 ataque 57
+5650 927 (99,104) heridas 0 activo
+5650 930 (101,105) heridas 3 activo
+5650 930 ataque 58
+5654 930 ataque 62
+5660 930 ataque 63
+5675 930 ataque 67
+5679 930 ataque 68
+5686 930 ataque 70
+5693 930 ataque 73
+5700 927 (101,105) heridas 0 activo
+5700 930 (104,102) heridas 4 activo
+5708 930 ataque 76
+5716 930 ataque 77
+5728 930 ataque 80
+5750 927 (105,104) heridas 0 activo
+5750 930 (106,101) heridas 4 activo
+5800 927 (102,102) heridas 0 activo
+5800 930 (106,101) heridas 4 activo
+5850 927 (98,102) heridas 0 activo
+5850 930 (106,100) heridas 4 activo
+5900 927 (95,102) heridas 0 activo
+5900 930 (107,99) heridas 4 activo
+5950 927 (95,102) heridas 0 activo
+5950 930 (107,99) heridas 4 activo
+6000 927 (95,102) heridas 0 activo
+6000 930 (107,99) heridas 4 activo
+6050 927 (95,102) heridas 0 activo
+6050 930 (107,99) heridas 4 activo
+6100 927 (94,102) heridas 0 activo
+6100 930 (108,99) heridas 4 activo
+6150 927 (94,102) heridas 0 activo
+6150 930 (109,98) heridas 4 activo
+6200 927 (94,102) heridas 0 activo
+6200 930 (109,98) heridas 4 activo
+6250 927 (94,102) heridas 0 activo
+6250 930 (108,99) heridas 4 activo
+6300 927 (92,103) heridas 0 activo
+6300 930 (108,99) heridas 4 activo
+6350 927 (91,104) heridas 0 activo
+6350 930 (108,99) heridas 4 activo
+6400 927 (91,104) heridas 0 activo
+6400 930 (107,100) heridas 4 activo
+6450 927 (91,104) heridas 0 activo
+6450 930 (107,100) heridas 4 activo
+6500 927 (91,102) heridas 0 activo
+6500 930 (107,100) heridas 4 activo
+6550 927 (94,102) heridas 0 activo
+6550 930 (107,100) heridas 4 activo
+6600 927 (93,103) heridas 0 activo
+6600 930 (107,100) heridas 4 activo
+6650 927 (93,103) heridas 0 activo
+6650 930 (107,100) heridas 4 activo
+6700 927 (93,103) heridas 0 activo
+6700 930 (107,100) heridas 4 activo
+6750 927 (93,103) heridas 0 activo
+6750 930 (107,100) heridas 4 activo
+6800 927 (92,103) heridas 0 activo
+6800 930 (107,100) heridas 4 activo
+6850 927 (93,102) heridas 0 activo
+6850 930 (107,100) heridas 4 activo
+6900 927 (95,102) heridas 0 activo
+6900 930 (106,101) heridas 4 activo
+6950 927 (94,101) heridas 0 activo
+6950 930 (106,101) heridas 4 activo
+7000 927 (96,101) heridas 0 activo
+7000 930 (106,101) heridas 4 activo
+7050 927 (95,104) heridas 0 activo
+7050 930 (103,102) heridas 4 activo
+7083 930 ataque 123
+7087 930 ataque 124
+7091 930 ataque 125
+7095 930 ataque 126
+7100 927 (95,104) heridas 0 activo
+7100 930 (100,103) heridas 4 activo
+7102 930 ataque 128
+7106 930 ataque 129
+7114 930 ataque 130
+7121 930 ataque 131
+7128 930 ataque 134
+7146 930 ataque 135
+7148 927 ataque 113
+7150 927 (97,102) heridas 0 activo
+7150 930 (98,101) heridas 4 activo
+7150 930 ataque 136
+7155 927 ataque 115
+7166 930 ataque 141
+7170 930 ataque 142
+7173 927 ataque 117
+7174 930 ataque 144
+7178 930 ataque 145
+7185 930 ataque 149
+7190 930 ataque 151
+7191 927 ataque 121
+7191 930 ataque 153
+7195 927 ataque 122
+7195 930 ataque 154
+7199 930 ataque 155
+7200 927 (98,99) heridas 0 activo
+7200 930 (99,99) heridas 5 activo
+7203 927 ataque 123
+7205 930 ataque 157
+7209 927 ataque 124
+7209 930 ataque 158
+7212 930 ataque 160
+7214 930 ataque 161
+7216 930 ataque 162
+7217 927 ataque 125
+7218 930 ataque 163
+7220 930 ataque 164
+7222 930 ataque 165
+7224 930 ataque 166
+7225 927 ataque 126
+7226 930 ataque 167
+7228 930 ataque 170
+7230 930 ataque 171
+7232 930 ataque 172
+7240 930 ataque 173
+7248 930 ataque 175
+7250 927 (98,100) heridas 0 activo
+7250 930 (99,97) heridas 5 activo
+7252 930 ataque 176
+7256 930 ataque 177
+7258 927 ataque 131
+7258 930 ataque 178
+7259 930 ataque 180
+7261 930 ataque 181
+7262 927 ataque 132
+7263 930 ataque 182
+7264 930 ataque 184
+7268 930 ataque 185
+7270 930 ataque 186
+7277 930 ataque 188
+7278 927 ataque 134
+7279 930 ataque 189
+7281 930 ataque 190
+7283 930 ataque 191
+7285 927 ataque 136
+7285 930 ataque 192
+7287 930 ataque 193
+7290 930 ataque 195
+7294 930 ataque 196
+7298 930 ataque 197
+7300 927 (100,99) heridas 0 activo
+7300 930 (102,99) heridas 5 activo
+7300 930 ataque 198
+7302 927 ataque 138
+7304 930 ataque 199
+7307 930 ataque 202
+7315 930 ataque 204
+7319 930 ataque 205
+7323 927 ataque 140
+7323 930 ataque 206
+7327 927 ataque 141
+7327 930 ataque 207
+7333 927 ataque 142
+7334 930 ataque 209
+7338 930 ataque 210
+7339 927 ataque 143
+7340 930 ataque 211
+7344 930 ataque 212
+7347 927 ataque 144
+7348 930 ataque 213
+7350 927 (102,99) heridas 0 activo
+7350 930 (103,99) heridas 7 activo
+7353 927 ataque 145
+7354 930 ataque 214
+7358 930 ataque 215
+7359 927 ataque 146
+7360 930 ataque 216
+7362 930 ataque 217
+7366 927 ataque 148
+7369 930 ataque 221
+7373 927 ataque 150
+7381 930 ataque 224
+7385 930 ataque 225
+7389 930 ataque 226
+7393 930 ataque 227
+7397 930 ataque 228
+7400 927 (102,99) heridas 0 activo
+7400 930 (104,100) heridas 8 activo
+7401 930 ataque 229
+7405 930 ataque 233
+7409 930 ataque 234
+7417 930 ataque 236
+7421 930 ataque 237
+7425 930 ataque 238
+7429 927 ataque 155
+7429 930 ataque 239
+7431 930 ataque 240
+7433 930 ataque 241
+7435 927 ataque 156
+7441 930 ataque 243
+7445 927 ataque 162
+7445 930 ataque 244
+7449 930 ataque 245
+7450 927 (103,101) heridas 0 activo
+7450 930 (104,101) heridas 8 activo
+7451 930 ataque 246
+7452 927 ataque 164
+7453 930 ataque 248
+7455 930 ataque 249
+7456 927 ataque 165
+7457 930 ataque 251
+7469 927 ataque 168
+7475 927 ataque 169
+7500 927 (104,101) heridas 0 activo
+7500 930 (106,101) heridas 8 activo
+7550 927 (100,102) heridas 0 activo
+7550 930 (107,102) heridas 8 activo
+7600 927 (97,103) heridas 0 activo
+7600 930 (107,102) heridas 8 activo
+7650 927 (94,103) heridas 0 activo
+7650 930 (107,102) heridas 8 activo
+7700 927 (94,103) heridas 0 activo
+7700 930 (107,102) heridas 8 activo
+7750 927 (94,103) heridas 0 activo
+7750 930 (107,102) heridas 8 activo
+7800 927 (94,103) heridas 0 activo
+7800 930 (107,102) heridas 8 activo
+7850 927 (94,103) heridas 0 activo
+7850 930 (107,102) heridas 8 activo
+7900 927 (94,103) heridas 0 activo
+7900 930 (106,102) heridas 8 activo
+7929 930 ataque 266
+7931 930 ataque 267
+7933 930 ataque 268
+7935 930 ataque 269
+7937 930 ataque 270
+7939 930 ataque 271
+7941 930 ataque 272
+7943 930 ataque 273
+7950 927 (94,103) heridas 0 activo
+7950 930 (105,102) heridas 8 activo
+7951 930 ataque 275
+7957 930 ataque 276
+7960 930 ataque 277
+7972 930 ataque 279
+7982 930 ataque 280
+7988 930 ataque 282
+7995 930 ataque 284
+7998 930 ataque 285
+8000 927 (94,103) heridas 0 activo
+8000 930 (104,102) heridas 8 activo

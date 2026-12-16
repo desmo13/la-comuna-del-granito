@@ -37,7 +37,7 @@ for key,*_ in y.EQUIPO:
     for cat,part in [('WEAPON',key),('AMMO','GEMA_'+key)]:
         token=f'ITEM_{cat}_CG191_{part}'
         assert token in ids and token in gfx
-        assert recipes.count(':'+token+':GET_MATERIAL_FROM_REAGENT:roca:NONE]')==1
+        assert recipes.count(':'+token+':GET_MATERIAL_FROM_REAGENT:metal:NONE]')==1
         assert f'[PERMITTED_REACTION:CG191_{part}]' in permissions
 blocks=recipes.split('[REACTION:')[1:]
 assert len(blocks)==recipes.count('[PRESERVE_REAGENT]')==18
@@ -46,7 +46,7 @@ for b in blocks:
     assert permissions.count(f'[PERMITTED_REACTION:{token}]')==1
     assert '[BUILDING:COMUNA_ARSENAL:NONE]' in b and '[REAGENT:sello:1:TOOL:' in b
     assert all(t in ids for t in re.findall(r'ITEM_\w+',b))
-    assert re.search(r'\[REAGENT:roca:[1-9]\d*:BLOCKS:',b)
+    assert re.search(r'\[REAGENT:metal:[1-9]\d*:BAR:',b)
 for i,(k,name,desc,_,size,essence,_,_,cost) in enumerate(y.MOVILES+y.ESPECIES):
     token='CG191_'+k
     assert creatures.count('[CREATURE:'+token+']')==1

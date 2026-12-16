@@ -95,6 +95,8 @@ local function enemies(e)
             v.discipline=v.discipline//math.max(1,v.total)
         end
     end
+end
+local function profiles(e)
     local sites={}
     for _,p in pairs(e.s.foreign.partners) do
         if p.live and p.parent then sites[p.parent]=(sites[p.parent] or 0)+1 end
@@ -238,21 +240,45 @@ local function relief(e)
         end
     end
 end
-function snapshot(ctx,roll,stock)
+-- El parte diario solo necesita identificadores en tiempo de paz.
+-- Los nombres se guardan al abrir un censo real de asedio.
+local function dailyCensus(e)
+    local tracked=next(e.sieges) or next(e.d.native)
+    local wounded=0
+    for _,u in ipairs(dfhack.units.getCitizens(true,true)) do
+        if dfhack.units.isAlive(u) and dfhack.units.isActive(u) then
+            local k=tostring(u.id)
+            e.census[k]=tracked and {id=u.id,hf=u.hist_figure_id,name=ui.name(u)} or true
+            if e.d.automatic and injured(u) then wounded=wounded+1 end
+        end
+    end
+    e.civil={wounded=wounded}
+end
+function snapshot(ctx,roll,stock,dailyOnly)
     local s,day=ctx.state,ctx.day()
     local d=fronts.init(s,day)
     local e={s=s,d=d,day=day,roll=roll,squads={},sieges={},profiles={},census={},zones={},buildings=buildings,alert=ctx.announce}
     function e.log(kind,title,text,people) archive.add(ctx.book,day,kind,title,text,people) end
     function e.dead(id) local u=df.unit.find(id);return u and dfhack.units.isDead(u) end
-    local people=ui.identify(roll)
-    for _,v in ipairs(roll) do
-        local p=v.profile
-        v.willing=p.satisfaction+p.signals.traits.DUTIFULNESS>=110 and p.signals.mood>=2
+    if not dailyOnly or #df.global.plotinfo.main.fortress_entity.squads>0 or d.automatic then
+        local people=ui.identify(roll)
+        for _,v in ipairs(roll) do
+            local p=v.profile
+            v.willing=p.satisfaction+p.signals.traits.DUTIFULNESS>=110 and p.signals.mood>=2
+        end
+        garrison(e,people)
     end
-    garrison(e,people)
     enemies(e)
-    alerts(e)
-    relief(e)
+    if dailyOnly then
+        e.currentStock=stock
+        dailyCensus(e)
+        if d.automatic then relief(e) end
+        e.prepareProfiles=profiles
+    else
+        profiles(e)
+        alerts(e)
+        relief(e)
+    end
     if stock then
         local industry=0
         for _,b in ipairs(df.global.world.buildings.other.FURNACE_ANY) do
@@ -267,7 +293,7 @@ end
 function daily(ctx,roll,stock)
     local d=fronts.init(ctx.state,ctx.day())
     if d.last==ctx.day() then return end
-    local e=snapshot(ctx,roll,stock or reqscript('internal/comuna/economia_df').stocks())
+    local e=snapshot(ctx,roll,stock or reqscript('internal/comuna/economia_df').stocks(),true)
     if army.service(e) and d.automatic then
         local supply=reqscript('internal/comuna/intendencia')
         d.supplyStatus=supply.coordinate(e,supply.order)

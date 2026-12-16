@@ -62,7 +62,7 @@ function open(back,profiles,partners)
         end
     end
     local body={'Especies cargadas · '..#rows..' / '..#list,'Civilizaciones · '..n}
-    if #rows==0 then body[#body+1]='Genera un mundo con la versión 0.19.1 activada.'
+    if #rows==0 then body[#body+1]='Genera un mundo con la versión 0.19.3 activada.'
     else body[#body+1]=profiles and 'Contactos de Asuntos Exteriores.' or 'Registro de generación del mundo.'
         body[#body+1]='El catálogo de especies no confirma avistamientos en la fortaleza.' end
     board.page('Atlas de la frontera',body,rows,back,'exterior',{header='PUEBLOS Y CRIATURAS',subtitle='Comisariado de Defensa',metric='Enclaves'})

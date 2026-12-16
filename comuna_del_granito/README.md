@@ -1,8 +1,8 @@
 # La Comuna del Granito
 
-**Renovación gráfica de la 0.19.2** · [Arte y verificación](documentacion/renovacion.md) · [Arsenal, alcance y comprobaciones pendientes](documentacion/yunque.md)
+**[Equilibrio y pruebas de la 0.19.3](documentacion/equilibrio-193.md)** · [Arte y verificación](documentacion/renovacion.md) · [Arsenal, alcance y comprobaciones pendientes](documentacion/yunque.md)
 
-Versión 0.19.2 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
+Versión 0.19.3 para el modo Fortaleza de Dwarf Fortress 53.17 con DFHack 53.17-r1. Fundas una colonia enana bajo la corona. Los mismos ciudadanos que eligen a la dirección del partido pueden acabar votando por la independencia.
 
 ## Fronteras y socorro
 

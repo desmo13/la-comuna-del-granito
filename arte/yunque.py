@@ -8,13 +8,13 @@ MOD=Path(__file__).resolve().parents[1]/'comuna_del_granito'
 PREFIX='CG191_'
 # Código, nombre, plural, clase de gema, sello, coste del taller, atributos del juego.
 EQUIPO=[
-    ('REVOLVER','revólver de ecos','revólveres de ecos','eco de sal','ALBA',1,260,850,155,4,0,20),
-    ('CARABINA','carabina de aurora','carabinas de aurora','chispa de aurora','ALBA',2,380,1030,185,3,1,16),
-    ('FUSIL','fusil avanzado de runas','fusiles avanzados de runas','runa de zafiro','ECO',3,640,1270,225,2,4,12),
-    ('AMETRALLADORA','ametralladora de centellas','ametralladoras de centellas','centella violeta','ECO',4,980,920,160,5,0,24),
+    ('REVOLVER','revólver de ecos','revólveres de ecos','eco de sal','ALBA',2,260,850,155,4,1,14),
+    ('CARABINA','carabina de aurora','carabinas de aurora','chispa de aurora','ALBA',3,380,1030,185,3,2,12),
+    ('FUSIL','fusil avanzado de runas','fusiles avanzados de runas','runa de zafiro','ECO',4,640,1190,215,3,5,8),
+    ('AMETRALLADORA','ametralladora de centellas','ametralladoras de centellas','centella violeta','ECO',5,980,920,160,6,1,18),
 ]
 # Código, nombre, descripción, referencia a anatomía nativa, tamaño de juego,
-# esencia de la interacción fantástica, alcance en casillas, espera en ticks, coste en bloques.
+# esencia de la interacción fantástica, alcance en casillas, espera en ticks, coste en barras.
 MEC='COLOSSUS_BRONZE'
 MOVILES=[
     ('GATLING','ametralladora Gatling de luciérnagas','Un carro de bronce con ojos de luciérnaga. Despierta con el canto del yunque.',MEC,120000,'OLIVINE',6,85,5),
@@ -37,11 +37,11 @@ ESPECIES=[
 # El territorio y la IA del mundo deciden la presencia real.
 PUEBLOS={
     'MOUNTAIN':([],['GOLEM','ARIETE']),
-    'CG19_UMBRIO':(['FUSIL','AMETRALLADORA'],['UMBRIO','GATLING']),
-    'CG19_ORCO':([],['OGRO']),
+    'CG19_UMBRIO':(['FUSIL','AMETRALLADORA'],['UMBRIO','GATLING','PESADO','MORTERO']),
+    'CG19_ORCO':([],['OGRO','ARIETE']),
     'CG19_RATA':(['REVOLVER'],['AUTOMATA']),
     'CG19_KOBOLD':(['CARABINA'],['BESTIA']),
-    'CG19_SAURIO':([],['ESCARABAJO']),
+    'CG19_SAURIO':([],['ESCARABAJO','VIROTES']),
     'EVIL':([],['OGRO','BESTIA','BASTION']),
     'FOREST':([],['ESCARABAJO']),
     'PLAINS':(['CARABINA'],['ARTILLERO','CAMPO']),
@@ -58,7 +58,7 @@ SELLOS={'ALBA':'alba','ECO':'eco','ANIMA':'ánima'}
 def tool(key,name):
     return f"""[ITEM_TOOL:ITEM_TOOL_CG191_{key}]
     [NAME:{name}:piezas de {name}]
-    [VALUE:20][TILE:15][SIZE:200][HARD_MAT]
+    [VALUE:{1 if key in SELLOS else 8}][TILE:15][SIZE:200][HARD_MAT]
     [NO_DEFAULT_JOB][UNIMPROVABLE]"""
 
 def especie(row):
@@ -67,6 +67,9 @@ def especie(row):
         'ATTACK_TRIGGER','BIOME','LARGE_ROAMING','LARGE_PREDATOR','POPULATION_NUMBER','CLUSTER_NUMBER',
         'ARENA_RESTRICTED','BUILDINGDESTROYER','FREQUENCY','EVIL','SAVAGE','EQUIPS','NOTHOUGHT','PETVALUE',
         'PET','PET_EXOTIC','BODY_SIZE','CHANGE_BODY_SIZE_PERC','TRAINABLE_WAR','TRAINABLE','MOUNT','MOUNT_EXOTIC']
+    if base==MEC:
+        # El coloso deja una estatua magistral y tiene inmunidad al aturdimiento.
+        remove+=['NOSTUN','NOEXERT','ITEMCORPSE','ITEMCORPSE_QUALITY','GAIT','LAIR','EXTRAVISION']
     plural={'ARTILLERO':'colosos artilleros','AUTOMATA':'autómatas ametralladores','BASTION':'bastiones ambulantes',
         'GOLEM':'gólems de asedio','OGRO':'ogros bombarderos','BESTIA':'bestias lanzavirotes','UMBRIO':'colosos umbríos',
         'ESCARABAJO':'escarabajos blindados','GATLING':'ametralladoras Gatling de luciérnagas','CAMPO':'cañones de campaña del alba',
@@ -76,7 +79,11 @@ def especie(row):
     out+=['[APPLY_CURRENT_CREATURE_VARIATION]','[GO_TO_START]',f'[NAME:{name}:{plural}:{name}]',
         f'[CASTE_NAME:{name}:{plural}:{name}]',f'[DESCRIPTION:{desc}]',
         '[CREATURE_CLASS:CG191_FANTASIA]','[GO_TO_END]','[SELECT_CASTE:ALL]',f'[BODY_SIZE:0:0:{size}]',
-        '[PET_EXOTIC][PETVALUE:900][TRAINABLE_WAR]']
+        '[PET_EXOTIC][PETVALUE:200][TRAINABLE_WAR]']
+    if base==MEC:
+        speed=1800 if size>=200000 else 1350
+        out+=['[ITEMCORPSE:BLOCKS:NO_SUBTYPE:INORGANIC:MICROCLINE]',
+              f'[APPLY_CREATURE_VARIATION:STANDARD_BIPED_GAITS:{speed}:{speed*3//4}:{speed//2}:{speed//3}:2900:3900]']
     if key in ('GOLEM','ARIETE','BASTION'):out+=['[BUILDINGDESTROYER:2]']
     if base=='GIANT_BEETLE':
         out+=['[ATTACK:BASH:BODYPART:BY_CATEGORY:HEAD]',
@@ -88,7 +95,7 @@ def especie(row):
             f'[CDI:MATERIAL:INORGANIC:{material}:SOLID_GLOB]',
             '[CDI:VERB:invocar un fragmento:invoca un fragmento:NA]',
             '[CDI:TARGET:C:LINE_OF_SIGHT]',f'[CDI:TARGET_RANGE:C:{tiles}]',
-            '[CDI:MAX_TARGET_NUMBER:C:1]',f'[CDI:WAIT_PERIOD:{wait}]']
+            '[CDI:MAX_TARGET_NUMBER:C:1]',f'[CDI:WAIT_PERIOD:{wait*3//2}]']
     return '\n'.join(out)
 
 def write(folder,stem,kind,values):
@@ -99,13 +106,19 @@ def build():
     items,reactions,graphics=[],[],[]
     def reaction(key,desc,seal,kind,cost,count=1):
         product=f'{kind}:ITEM_{kind}_CG191_{key}'
+        # Una barra equivale a 150 unidades. El sello es reutilizable.
+        material='COPPER' if kind=='AMMO' else 'BRONZE' if kind=='TOOL' else 'IRON'
+        parts=0 if kind=='AMMO' else (1 if kind=='WEAPON' else 1+cost//4)
+        extras=f'\n    [REAGENT:maquina:{parts}:TRAPPARTS:NONE:NONE:NONE]' if parts else ''
+        if kind=='TOOL':
+            extras+=f'\n    [REAGENT:base:{cost//2}:BLOCKS:NONE:NONE:NONE]'
         reactions.append(f"""[REACTION:CG191_{key}]
     [NAME:{desc}]
     [BUILDING:COMUNA_ARSENAL:NONE]
     [REAGENT:sello:1:TOOL:ITEM_TOOL_CG191_{seal}:NONE:NONE]
         [PRESERVE_REAGENT]
-    [REAGENT:roca:{cost}:BLOCKS:NONE:NONE:NONE]
-    [PRODUCT:100:{count}:{product}:GET_MATERIAL_FROM_REAGENT:roca:NONE]
+    [REAGENT:metal:{150*cost}:BAR:NONE:INORGANIC:{material}]{extras}
+    [PRODUCT:100:{count}:{product}:GET_MATERIAL_FROM_REAGENT:metal:NONE]
     [SKILL:MECHANICS]""")
     def icon(key,x):
         graphics.append(f'[TOOL_GRAPHICS:CG191_TALLA:{x}:0:ITEM_TOOL_CG191_{key}]')
@@ -125,10 +138,10 @@ def build():
 
 [ITEM_AMMO:ITEM_AMMO_CG191_{key}]
     [NAME:{gem}:gemas de {gem}]
-    [CLASS:CG191_{key}][SIZE:{[80,100,140,75][i]}]
-    [ATTACK:BLUNT:{[15,10,8,18][i]}:100:impactar:impacta:NO_SUB:{[750,900,1100,700][i]}]
+    [CLASS:CG191_{key}][SIZE:{[100,110,140,90][i]}]
+    [ATTACK:BLUNT:{[12,10,8,15][i]}:100:impactar:impacta:NO_SUB:{[880,960,1100,800][i]}]
         [ATTACK_PREPARE_AND_RECOVER:3:3]""")
-        reaction(key,'tallar '+name,seal,'WEAPON',cost)
+        reaction(key,'montar '+name,seal,'WEAPON',cost)
         reaction('GEMA_'+key,'tallar gemas de '+gem,seal,'AMMO',1,batch)
         # La clase nativa de munición se comparte solo con el artículo correspondiente.
         items[-1]=items[-1].replace('ITEM_AMMO_CG191_'+key,'ITEM_AMMO_CG191_GEMA_'+key)
@@ -167,7 +180,8 @@ def build():
         for k in gear:
             out+=[f'[WEAPON:ITEM_WEAPON_CG191_{k}]',f'    [AMMO:ITEM_AMMO_CG191_GEMA_{k}]']
         for k in allies:
-            out+=['[ANIMAL]',f'    [ANIMAL_TOKEN:CG191_{k}]','    [ANIMAL_ALWAYS_PRESENT]','    [ANIMAL_ALWAYS_SIEGE]',
+            out+=['[ANIMAL]',f'    [ANIMAL_TOKEN:CG191_{k}]','    [ANIMAL_ALWAYS_PRESENT]',
+                '    [ANIMAL_ALWAYS_SIEGE]' if civ in AJUAR else '    [ANIMAL_NEVER_SIEGE]',
                 '    [ANIMAL_NEVER_MOUNT]','    [ANIMAL_NEVER_WAGON_PULLER]','    [ANIMAL_NEVER_PACK_ANIMAL]','    [ANIMAL_NEVER_PET]']
         entities.append('\n'.join(out))
     write('objects','item_comuna_yunque','ITEM',items)
